@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Bantuan · FatiCare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="assets/css/app.css" />
+</head>
+<body class="bg-latar font-sans text-ink">
+  <!-- HP-10 Bantuan -->
+  <main class="hp-frame bg-latar relative flex flex-col lg:hidden">
+    <!-- Latar header (biru) -->
+    <div class="absolute inset-x-0 top-0 h-[236px] bg-teal rounded-b-[28px]" aria-hidden="true"></div>
+
+    <!-- Topbar HP · Berwarna -->
+    <header class="relative flex items-center justify-between pt-[14px] pb-3 px-5 border-b border-line">
+      <a href="dashboard.html" class="flex items-center gap-2">
+        <img src="assets/img/pita-kanker-topbar.svg" alt="" width="22" height="31" />
+        <span class="text-2xl font-extrabold tracking-[-0.48px] text-white">Fati<span class="text-lavender">Care</span></span>
+      </a>
+      <div class="flex items-center gap-2.5">
+        <p class="text-base font-extrabold text-white" data-jam>09:41</p>
+        <a href="kuis.html" aria-label="Notifikasi" class="relative size-10 rounded-xl border-[1.5px] border-white flex items-center justify-center">
+          <img src="assets/img/icon-bell-putih.svg" alt="" width="20" height="20" />
+          <span class="absolute left-[24.5px] -top-[7.5px] size-5 rounded-[10px] bg-red border-2 border-white flex items-center justify-center text-[11px] font-extrabold text-white">1</span>
+        </a>
+        <a href="akun.html" aria-label="Akun" class="relative size-10 rounded-full bg-abu overflow-hidden">
+          <img src="assets/img/avatar-akun.svg" alt="" width="32" height="32" class="absolute left-1 top-2" />
+        </a>
+      </div>
+    </header>
+
+    <!-- Konten -->
+    <div class="relative flex-1 flex flex-col gap-3.5 pt-5 pb-6 px-5">
+      <div class="flex flex-col gap-1.5 text-white">
+        <h1 class="text-[26px] font-extrabold tracking-[-0.26px]">Bantuan</h1>
+        <p class="text-[15px] leading-normal">Hubungi tim kesehatan Anda kapan pun ada yang terasa tidak biasa.</p>
+      </div>
+
+      <!-- Darurat -->
+      <a href="tel:0274444715" class="bg-red-soft border border-red rounded-[20px] p-4 flex items-center gap-3.5 hover:brightness-[.98] transition">
+        <div class="size-12 rounded-3xl bg-red flex items-center justify-center shrink-0">
+          <img src="assets/img/icon-phone-putih.svg" alt="" width="22" height="22" />
+        </div>
+        <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+          <p class="text-sm font-bold">Darurat</p>
+          <p class="text-[28px] font-extrabold text-red whitespace-nowrap">(0274) 444715</p>
+          <p class="text-[13px] text-ink-2">RSPAU dr. S. Hardjolukito. Untuk keadaan darurat, hubungi nomor ini atau datang ke IGD.</p>
+        </div>
+      </a>
+
+      <!-- Perawat onkologi -->
+      <div class="bg-teal-soft rounded-[20px] p-4 flex flex-col gap-1">
+        <p class="text-[15px] font-extrabold">Perawat onkologi</p>
+        <p class="text-lg font-extrabold">Ruang Camar</p>
+        <p class="text-[13px] text-ink-2">Senin–Sabtu, 08.00–15.00 WIB</p>
+      </div>
+
+      <!-- Tanda bahaya -->
+      <div class="bg-red-soft rounded-[20px] p-4 flex flex-col gap-2">
+        <p class="text-base font-extrabold">Segera hubungi tim kesehatan jika:</p>
+        <ul class="flex flex-col gap-2">
+          <li class="bg-white rounded-xl px-3 py-2.5 flex items-center gap-2.5"><img src="assets/img/icon-alertc-merah.svg" alt="" width="18" height="18" /><span class="flex-1 text-sm font-semibold">Demam 38°C atau lebih</span></li>
+          <li class="bg-white rounded-xl px-3 py-2.5 flex items-center gap-2.5"><img src="assets/img/icon-alertc-merah.svg" alt="" width="18" height="18" /><span class="flex-1 text-sm font-semibold">Sesak napas atau nyeri dada</span></li>
+          <li class="bg-white rounded-xl px-3 py-2.5 flex items-center gap-2.5"><img src="assets/img/icon-alertc-merah.svg" alt="" width="18" height="18" /><span class="flex-1 text-sm font-semibold">Pusing berat atau pingsan</span></li>
+          <li class="bg-white rounded-xl px-3 py-2.5 flex items-center gap-2.5"><img src="assets/img/icon-alertc-merah.svg" alt="" width="18" height="18" /><span class="flex-1 text-sm font-semibold">Lelah tiba-tiba jauh lebih berat</span></li>
+          <li class="bg-white rounded-xl px-3 py-2.5 flex items-center gap-2.5"><img src="assets/img/icon-alertc-merah.svg" alt="" width="18" height="18" /><span class="flex-1 text-sm font-semibold">Perdarahan yang tidak berhenti</span></li>
+          <li class="bg-white rounded-xl px-3 py-2.5 flex items-center gap-2.5"><img src="assets/img/icon-alertc-merah.svg" alt="" width="18" height="18" /><span class="flex-1 text-sm font-semibold">Muntah terus, tidak bisa minum</span></li>
+        </ul>
+      </div>
+
+      <!-- Pertanyaan umum (accordion) -->
+      <h2 class="text-[17px] font-extrabold">Pertanyaan umum</h2>
+      <div class="flex flex-col gap-3.5" data-faq data-faq-hp data-ikon-buka="assets/img/icon-minus.svg" data-ikon-tutup="assets/img/icon-plus.svg">
+        <div class="faq bg-white border border-line rounded-[14px] p-3.5 flex flex-col gap-2">
+          <button type="button" aria-expanded="true" class="flex items-center gap-2.5 w-full text-left">
+            <span class="flex-1 text-[15px] font-bold leading-[1.4]">Apakah rasa lelah ini akan hilang setelah kemoterapi selesai?</span>
+            <img src="assets/img/icon-minus.svg" alt="" width="20" height="20" class="self-start" />
+          </button>
+          <p class="text-sm leading-normal text-ink-2">Pada banyak pasien rasa lelah berangsur membaik setelah pengobatan selesai, tetapi waktunya berbeda-beda. Diskusikan dengan dokter Anda.</p>
+        </div>
+        <div class="faq bg-white border border-line rounded-[14px] p-3.5 flex flex-col gap-2">
+          <button type="button" aria-expanded="false" class="flex items-center gap-2.5 w-full text-left">
+            <span class="flex-1 text-[15px] font-bold leading-[1.4]">Bolehkah saya tetap berolahraga?</span>
+            <img src="assets/img/icon-plus.svg" alt="" width="20" height="20" />
+          </button>
+          <p class="hidden text-sm leading-normal text-ink-2">Boleh. Aktivitas ringan seperti jalan kaki atau peregangan dapat membantu mengurangi rasa lelah. Sesuaikan dengan kondisi tubuh dan tanyakan dulu kepada dokter atau perawat Anda.</p>
+        </div>
+        <div class="faq bg-white border border-line rounded-[14px] p-3.5 flex flex-col gap-2">
+          <button type="button" aria-expanded="false" class="flex items-center gap-2.5 w-full text-left">
+            <span class="flex-1 text-[15px] font-bold leading-[1.4]">Bagaimana cara mengubah biodata atau kata sandi?</span>
+            <img src="assets/img/icon-plus.svg" alt="" width="20" height="20" />
+          </button>
+          <p class="hidden text-sm leading-normal text-ink-2">Ketuk foto profil di kanan atas untuk membuka halaman <a href="akun.html" class="font-bold text-teal-dark">Akun</a>, lalu pilih <strong>Ubah biodata</strong> untuk memperbarui data Anda.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Navigasi Bawah HP · Bantuan -->
+    <nav class="sticky bottom-0 z-20 bg-white border-t border-line h-[84px] flex items-center justify-between pt-2 pb-[18px] px-2.5">
+      <a href="dashboard.html" class="flex-1 flex flex-col items-center gap-1 py-2 rounded-2xl">
+        <img src="assets/img/icon-home.svg" alt="" width="24" height="24" />
+        <span class="text-[11px] font-semibold text-ink-2">Beranda</span>
+      </a>
+      <a href="belajar.html" class="flex-1 flex flex-col items-center gap-1 py-2 rounded-2xl">
+        <img src="assets/img/icon-book.svg" alt="" width="24" height="24" />
+        <span class="text-[11px] font-semibold text-ink-2">Belajar</span>
+      </a>
+      <a href="kuis.html" class="flex-1 flex flex-col items-center gap-1 py-2 rounded-2xl">
+        <img src="assets/img/icon-trophy.svg" alt="" width="24" height="24" />
+        <span class="text-[11px] font-semibold text-ink-2">Kuis</span>
+      </a>
+      <a href="bantuan.html" aria-current="page" class="flex-1 flex flex-col items-center gap-1 py-2 rounded-2xl bg-teal-soft">
+        <img src="assets/img/icon-help-aktif.svg" alt="" width="24" height="24" />
+        <span class="text-[11px] font-bold text-teal-dark">Bantuan</span>
+      </a>
+    </nav>
+  </main>
+
+  <!-- Web-10 Bantuan (Website · Desktop, >= 1024px) -->
+  <div class="web-frame web-skala hidden lg:flex items-stretch bg-latar leading-[normal]">
+    <!-- Sidebar · aktif: Bantuan -->
+    <nav class="web-sidebar shrink-0 w-[104px] bg-white border-r border-line flex flex-col items-center px-2.5 py-6" aria-label="Navigasi utama">
+      <div class="flex flex-col gap-2 items-center w-full">
+        <a href="dashboard.html" class="pb-5" aria-label="FatiCare"><img src="assets/img/web/pita-kanker-sidebar.svg" alt="" width="30" height="42" /></a>
+        <a href="dashboard.html" class="w-full flex flex-col items-center gap-1.5 px-0.5 py-3 rounded-2xl hover:bg-cream transition">
+          <img src="assets/img/web/icon-home.svg" alt="" width="26" height="26" />
+          <span class="text-xs font-semibold text-ink-2">Dashboard</span>
+        </a>
+        <a href="belajar.html" class="w-full flex flex-col items-center gap-1.5 px-0.5 py-3 rounded-2xl hover:bg-cream transition">
+          <img src="assets/img/web/icon-book.svg" alt="" width="26" height="26" />
+          <span class="text-xs font-semibold text-ink-2">Belajar</span>
+        </a>
+        <a href="kuis.html" class="w-full flex flex-col items-center gap-1.5 px-0.5 py-3 rounded-2xl hover:bg-cream transition">
+          <img src="assets/img/web/icon-trophy.svg" alt="" width="26" height="26" />
+          <span class="text-xs font-semibold text-ink-2">Kuis</span>
+        </a>
+        <a href="bantuan.html" aria-current="page" class="w-full flex flex-col items-center gap-1.5 px-0.5 py-3 rounded-2xl bg-teal-soft">
+          <img src="assets/img/web/icon-help-aktif.svg" alt="" width="26" height="26" />
+          <span class="text-xs font-semibold text-teal-dark">Bantuan</span>
+        </a>
+        <a href="akun.html" class="w-full flex flex-col items-center gap-1.5 px-0.5 py-3 rounded-2xl hover:bg-cream transition">
+          <img src="assets/img/web/icon-user.svg" alt="" width="26" height="26" />
+          <span class="text-xs font-semibold text-ink-2">Akun</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- Konten utama -->
+    <div class="relative flex-1 min-w-0 flex flex-col gap-6 px-6 xl:px-10 py-9">
+      <div class="absolute inset-x-0 top-0 h-[158px] bg-teal rounded-b-[32px]" aria-hidden="true"></div>
+
+      <!-- Judul halaman -->
+      <div class="relative flex flex-col gap-1.5 text-white">
+        <h1 class="text-[28px] xl:text-[34px] font-extrabold tracking-[-0.34px]">Bantuan dan informasi kesehatan</h1>
+        <p class="text-[17px]">Hubungi tim kesehatan Anda kapan pun ada yang terasa tidak biasa.</p>
+      </div>
+
+      <!-- Kontak -->
+      <div class="relative flex gap-4 items-stretch">
+        <a href="tel:0274444715" class="flex-1 min-w-0 bg-red-soft border border-red rounded-[22px] p-[22px] flex flex-col gap-2.5 hover:brightness-[.98] transition">
+          <span class="flex items-center gap-2.5">
+            <img src="assets/img/web/bantuan-icon-phone-merah.svg" alt="" width="22" height="22" />
+            <span class="text-[19px] font-extrabold">Darurat</span>
+          </span>
+          <span class="text-[34px] xl:text-[40px] font-extrabold text-red whitespace-nowrap">(0274) 444715</span>
+          <span class="text-[15px] leading-[1.5]">RSPAU dr. S. Hardjolukito. Untuk keadaan darurat, segera hubungi nomor ini atau datang ke IGD.</span>
+        </a>
+        <div class="flex-1 min-w-0 bg-teal-soft rounded-[22px] p-[22px] flex flex-col gap-2.5">
+          <p class="text-[19px] font-extrabold">Perawat onkologi</p>
+          <p class="text-[22px] font-extrabold">Ruang Camar</p>
+          <p class="text-[15px] leading-[1.5]">Senin–Sabtu, 08.00–15.00 WIB</p>
+        </div>
+      </div>
+
+      <!-- Tanda bahaya -->
+      <div class="bg-red-soft rounded-3xl p-6 flex flex-col gap-3.5">
+        <h2 class="text-xl font-extrabold">Segera hubungi tim kesehatan jika Anda mengalami:</h2>
+        <ul class="grid grid-cols-2 xl:grid-cols-3 gap-2.5">
+          <li class="bg-white rounded-[14px] px-3.5 py-3 flex items-center gap-2.5"><img src="assets/img/web/bantuan-icon-alertc-merah.svg" alt="" width="20" height="20" class="shrink-0" /><span class="flex-1 min-w-0 text-[15px] font-semibold">Demam 38°C atau lebih</span></li>
+          <li class="bg-white rounded-[14px] px-3.5 py-3 flex items-center gap-2.5"><img src="assets/img/web/bantuan-icon-alertc-merah.svg" alt="" width="20" height="20" class="shrink-0" /><span class="flex-1 min-w-0 text-[15px] font-semibold">Sesak napas atau nyeri dada</span></li>
+          <li class="bg-white rounded-[14px] px-3.5 py-3 flex items-center gap-2.5"><img src="assets/img/web/bantuan-icon-alertc-merah.svg" alt="" width="20" height="20" class="shrink-0" /><span class="flex-1 min-w-0 text-[15px] font-semibold">Pusing berat atau pingsan</span></li>
+          <li class="bg-white rounded-[14px] px-3.5 py-3 flex items-center gap-2.5"><img src="assets/img/web/bantuan-icon-alertc-merah.svg" alt="" width="20" height="20" class="shrink-0" /><span class="flex-1 min-w-0 text-[15px] font-semibold">Lelah tiba-tiba jauh lebih berat</span></li>
+          <li class="bg-white rounded-[14px] px-3.5 py-3 flex items-center gap-2.5"><img src="assets/img/web/bantuan-icon-alertc-merah.svg" alt="" width="20" height="20" class="shrink-0" /><span class="flex-1 min-w-0 text-[15px] font-semibold">Perdarahan yang tidak berhenti</span></li>
+          <li class="bg-white rounded-[14px] px-3.5 py-3 flex items-center gap-2.5"><img src="assets/img/web/bantuan-icon-alertc-merah.svg" alt="" width="20" height="20" class="shrink-0" /><span class="flex-1 min-w-0 text-[15px] font-semibold">Muntah terus, tidak bisa minum</span></li>
+        </ul>
+      </div>
+
+      <!-- Pertanyaan umum (accordion) -->
+      <div class="flex flex-col gap-2.5" data-faq data-ikon-buka="assets/img/web/bantuan-icon-minus.svg" data-ikon-tutup="assets/img/web/bantuan-icon-plus.svg">
+        <div class="faq bg-white border border-line rounded-2xl px-5 py-4 flex flex-col gap-2">
+          <button type="button" aria-expanded="true" class="flex items-center justify-between gap-4 w-full text-left">
+            <span class="flex-1 min-w-0 text-base font-bold">Apakah rasa lelah ini akan hilang setelah kemoterapi selesai?</span>
+            <img src="assets/img/web/bantuan-icon-minus.svg" alt="" width="22" height="22" class="shrink-0" />
+          </button>
+          <p class="text-[15px] leading-[1.5] text-ink-2">Pada banyak pasien rasa lelah berangsur membaik setelah pengobatan selesai, tetapi waktunya berbeda-beda. Diskusikan dengan dokter Anda.</p>
+        </div>
+        <div class="faq bg-white border border-line rounded-2xl px-5 py-4 flex flex-col gap-2">
+          <button type="button" aria-expanded="false" class="flex items-center justify-between gap-4 w-full text-left">
+            <span class="flex-1 min-w-0 text-base font-bold">Bolehkah saya tetap berolahraga?</span>
+            <img src="assets/img/web/bantuan-icon-plus.svg" alt="" width="22" height="22" class="shrink-0" />
+          </button>
+          <p class="hidden text-[15px] leading-[1.5] text-ink-2">Boleh. Aktivitas ringan seperti jalan kaki atau peregangan dapat membantu mengurangi rasa lelah. Sesuaikan dengan kondisi tubuh dan tanyakan dulu kepada dokter atau perawat Anda.</p>
+        </div>
+        <div class="faq bg-white border border-line rounded-2xl px-5 py-4 flex flex-col gap-2">
+          <button type="button" aria-expanded="false" class="flex items-center justify-between gap-4 w-full text-left">
+            <span class="flex-1 min-w-0 text-base font-bold">Bagaimana cara mengubah biodata atau kata sandi?</span>
+            <img src="assets/img/web/bantuan-icon-plus.svg" alt="" width="22" height="22" class="shrink-0" />
+          </button>
+          <p class="hidden text-[15px] leading-[1.5] text-ink-2">Klik menu <a href="akun.html" class="font-bold text-teal-dark hover:underline">Akun</a> di sidebar kiri, lalu pilih <strong>Ubah biodata</strong> untuk memperbarui data Anda.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Jam real time di topbar (semua elemen [data-jam])
+    (function () {
+      function tick() {
+        var d = new Date();
+        var jam = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+        document.querySelectorAll('[data-jam]').forEach(function (el) { el.textContent = jam; });
+      }
+      tick(); setInterval(tick, 15000);
+    })();
+
+    // Accordion FAQ (tampilan HP dan Web). Ikon plus/minus diambil dari data-ikon-* tiap grup.
+    document.querySelectorAll('[data-faq]').forEach(function (grup) {
+      var ikonBuka = grup.dataset.ikonBuka;
+      var ikonTutup = grup.dataset.ikonTutup;
+      var hp = grup.hasAttribute('data-faq-hp');
+      grup.querySelectorAll('.faq > button').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var buka = btn.getAttribute('aria-expanded') !== 'true';
+          var ikon = btn.querySelector('img');
+          btn.setAttribute('aria-expanded', buka);
+          btn.nextElementSibling.classList.toggle('hidden', !buka);
+          ikon.src = buka ? ikonBuka : ikonTutup;
+          if (hp) ikon.classList.toggle('self-start', buka);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Belajar 3 · Bergerak Perlahan · FatiCare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="assets/css/app.css" />
+  <style>
+    .no-scrollbar { scrollbar-width: none; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+  </style>
+</head>
+<body class="bg-latar font-sans text-ink">
+  <!-- HP-06 Modul 3 - Latihan fisik ringan -->
+  <main class="hp-frame bg-latar flex flex-col lg:hidden">
+    <!-- Header kembali -->
+    <div class="relative">
+      <div class="absolute inset-x-0 top-0 -bottom-2 bg-teal rounded-b-[28px]" aria-hidden="true"></div>
+      <header class="relative flex items-center gap-3 px-5 py-3.5 border-b border-line">
+        <a href="belajar.html" class="shrink-0 size-10 rounded-xl border-[1.5px] border-line flex items-center justify-center" aria-label="Kembali">
+          <img src="assets/img/icon-back-putih.svg" alt="" width="22" height="22" />
+        </a>
+        <div class="flex-1 min-w-0 flex flex-col gap-0.5 text-white">
+          <p class="text-[13px]">Belajar 3</p>
+          <p class="text-base font-extrabold">Bergerak Perlahan</p>
+        </div>
+        <a href="belajar.html" class="shrink-0" aria-label="Daftar modul">
+          <img src="assets/img/icon-list-putih.svg" alt="" width="22" height="22" />
+        </a>
+      </header>
+    </div>
+
+    <!-- Konten -->
+    <section class="relative flex-1 flex flex-col gap-4 pt-4 pb-7 px-5">
+      <div class="flex flex-col gap-1.5">
+        <h1 class="text-[26px] font-extrabold tracking-[-0.26px]">Bergerak Perlahan</h1>
+        <p class="text-[15px] leading-normal text-ink-2">Mari mulai latihan ringan sesuai kemampuan tubuh Anda hari ini.</p>
+      </div>
+
+      <!-- Pilihan gerakan (geser) -->
+      <div class="no-scrollbar -mx-5 px-5 flex gap-2 overflow-x-auto" role="group" aria-label="Pilihan gerakan" data-chip-grup data-kelas-aktif="bg-teal-soft border-2 border-teal" data-kelas-pasif="bg-white border border-line">
+        <button type="button" data-chip aria-pressed="true" class="shrink-0 rounded-full px-3.5 py-2.5 text-sm font-bold whitespace-nowrap bg-teal-soft border-2 border-teal">1. Memutar bahu</button>
+        <button type="button" data-chip aria-pressed="false" class="shrink-0 rounded-full px-3.5 py-2.5 text-sm font-bold whitespace-nowrap bg-white border border-line">2. Mengangkat tangan</button>
+        <button type="button" data-chip aria-pressed="false" class="shrink-0 rounded-full px-3.5 py-2.5 text-sm font-bold whitespace-nowrap bg-white border border-line">3. Menekuk kaki santai</button>
+      </div>
+
+      <div class="h-60 rounded-[20px] bg-teal-soft flex items-center justify-center">
+        <img src="assets/img/web/modul3-ilustrasi-memutar-bahu-pmr.svg" alt="Ilustrasi gerakan memutar bahu" width="228" height="216" class="w-[300px] max-w-full h-auto" data-latihan-img="hp" />
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <h2 class="text-xl font-extrabold" data-latihan-judul>Memutar bahu</h2>
+        <p class="text-sm leading-normal text-ink-2" data-latihan-desc>Mengurangi ketegangan dan membantu melancarkan peredaran darah.</p>
+      </div>
+
+      <ol class="flex flex-col gap-2.5">
+        <li class="flex gap-3 items-start">
+          <span class="shrink-0 size-[30px] rounded-[15px] bg-[#feeee8] border border-orange flex items-center justify-center text-sm font-extrabold text-orange-dark">1</span>
+          <p class="flex-1 pt-1 text-[15px] leading-normal" data-langkah="0">Duduk dengan posisi nyaman dan rileks.</p>
+        </li>
+        <li class="flex gap-3 items-start">
+          <span class="shrink-0 size-[30px] rounded-[15px] bg-[#feeee8] border border-orange flex items-center justify-center text-sm font-extrabold text-orange-dark">2</span>
+          <p class="flex-1 pt-1 text-[15px] leading-normal" data-langkah="1">Putar bahu ke depan perlahan sebanyak 5–10 putaran perlahan.</p>
+        </li>
+        <li class="flex gap-3 items-start">
+          <span class="shrink-0 size-[30px] rounded-[15px] bg-[#feeee8] border border-orange flex items-center justify-center text-sm font-extrabold text-orange-dark">3</span>
+          <p class="flex-1 pt-1 text-[15px] leading-normal" data-langkah="2">Ulangi dengan memutar bahu ke belakang sebanyak 5–10 putaran perlahan.</p>
+        </li>
+      </ol>
+
+
+      <div class="bg-[#fafaf9] border border-line rounded-2xl px-3.5 py-3">
+        <p class="text-sm leading-normal">Manfaat: aktivitas fisik ringan membantu mengurangi rasa lelah, menjaga kekuatan otot, dan memperbaiki suasana hati.</p>
+      </div>
+
+      <div class="bg-red-soft rounded-2xl px-3.5 py-3 flex gap-2.5 items-start">
+        <img src="assets/img/icon-alert-merah.svg" alt="" width="20" height="20" class="shrink-0" />
+        <p class="flex-1 text-sm leading-normal">Hentikan dan beristirahat jika merasa pusing, sesak napas, nyeri, atau mual memuncak.</p>
+      </div>
+    </section>
+
+    <!-- Navigasi Bawah HP (aktif: Belajar) -->
+    <nav class="sticky bottom-0 z-10 h-[84px] bg-white border-t border-line flex items-center justify-between pt-2 pb-[18px] px-2.5">
+      <a href="dashboard.html" class="flex-1 flex flex-col items-center gap-1 py-2 rounded-2xl">
+        <img src="assets/img/icon-home.svg" alt="" width="24" height="24" />
+        <span class="text-[11px] font-semibold text-ink-2">Beranda</span>
+      </a>
+      <a href="belajar.html" aria-current="page" class="flex-1 flex flex-col items-center gap-1 py-2 rounded-2xl bg-teal-soft">
+        <img src="assets/img/icon-book-aktif.svg" alt="" width="24" height="24" />
+        <span class="text-[11px] font-bold text-teal-dark">Belajar</span>
+      </a>
+      <a href="kuis.html" class="flex-1 flex flex-col items-center gap-1 py-2 rounded-2xl">
+        <img src="assets/img/icon-trophy.svg" alt="" width="24" height="24" />
+        <span class="text-[11px] font-semibold text-ink-2">Kuis</span>
+      </a>
+      <a href="bantuan.html" class="flex-1 flex flex-col items-center gap-1 py-2 rounded-2xl">
+        <img src="assets/img/icon-help.svg" alt="" width="24" height="24" />
+        <span class="text-[11px] font-semibold text-ink-2">Bantuan</span>
+      </a>
+    </nav>
+  </main>
+
+  <!-- Web-06 Modul 3 - Latihan fisik ringan (Website · Desktop, >= 1024px) -->
+  <div class="web-frame hidden lg:flex items-stretch bg-latar h-dvh overflow-hidden">
+    <!-- Sidebar · aktif: Belajar -->
+    <nav class="web-sidebar shrink-0 w-[104px] bg-white border-r border-line flex flex-col items-center px-2.5 py-6" aria-label="Navigasi utama">
+      <div class="flex flex-col gap-2 items-center w-full">
+        <a href="dashboard.html" class="pb-5" aria-label="FatiCare"><img src="assets/img/web/pita-kanker-sidebar.svg" alt="" width="30" height="42" /></a>
+        <a href="dashboard.html" class="w-full flex flex-col items-center gap-1.5 px-0.5 py-3 rounded-2xl hover:bg-cream transition">
+          <img src="assets/img/web/icon-home.svg" alt="" width="26" height="26" />
+          <span class="text-xs font-semibold text-ink-2">Dashboard</span>
+        </a>
+        <a href="belajar.html" aria-current="page" class="w-full flex flex-col items-center gap-1.5 px-0.5 py-3 rounded-2xl bg-teal-soft">
+          <img src="assets/img/web/icon-book-aktif.svg" alt="" width="26" height="26" />
+          <span class="text-xs font-semibold text-teal-dark">Belajar</span>
+        </a>
+        <a href="kuis.html" class="w-full flex flex-col items-center gap-1.5 px-0.5 py-3 rounded-2xl hover:bg-cream transition">
+          <img src="assets/img/web/icon-trophy.svg" alt="" width="26" height="26" />
+          <span class="text-xs font-semibold text-ink-2">Kuis</span>
+        </a>
+        <a href="bantuan.html" class="w-full flex flex-col items-center gap-1.5 px-0.5 py-3 rounded-2xl hover:bg-cream transition">
+          <img src="assets/img/web/icon-help.svg" alt="" width="26" height="26" />
+          <span class="text-xs font-semibold text-ink-2">Bantuan</span>
+        </a>
+        <a href="akun.html" class="w-full flex flex-col items-center gap-1.5 px-0.5 py-3 rounded-2xl hover:bg-cream transition">
+          <img src="assets/img/web/icon-user.svg" alt="" width="26" height="26" />
+          <span class="text-xs font-semibold text-ink-2">Akun</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- Konten utama -->
+    <div class="relative flex-1 min-w-0 min-h-0 flex flex-col gap-[clamp(10px,2vh,20px)] px-6 xl:px-12 py-[clamp(16px,3.2vh,32px)]">
+      <div class="absolute inset-x-0 top-0 h-[clamp(128px,20vh,192px)] bg-teal rounded-b-[32px]" aria-hidden="true"></div>
+
+      <p class="relative text-[clamp(12px,1.6vh,14px)] font-semibold text-white whitespace-pre"><a href="belajar.html" class="hover:underline">Belajar</a>  /  Bergerak Perlahan</p>
+
+      <!-- Judul halaman -->
+      <div class="relative flex flex-col gap-[clamp(2px,0.6vh,6px)] text-white">
+        <h1 class="text-[clamp(24px,3.6vh,34px)] font-extrabold tracking-[-0.34px] leading-tight">Bergerak Perlahan</h1>
+        <p class="text-[clamp(14px,1.8vh,17px)]">Mari mulai latihan ringan sesuai kemampuan tubuh Anda hari ini.</p>
+      </div>
+
+      <!-- Pilihan gerakan -->
+      <div class="relative flex gap-2.5" role="group" aria-label="Pilihan gerakan" data-chip-grup data-kelas-aktif="bg-teal-soft border-teal" data-kelas-pasif="bg-white border-line hover:bg-cream">
+        <button type="button" data-chip aria-pressed="true" class="flex-1 min-w-0 rounded-[14px] px-3 py-[clamp(8px,1.4vh,12px)] border-2 text-sm font-bold whitespace-nowrap transition bg-teal-soft border-teal">1. Memutar bahu</button>
+        <button type="button" data-chip aria-pressed="false" class="flex-1 min-w-0 rounded-[14px] px-3 py-[clamp(8px,1.4vh,12px)] border-2 text-sm font-bold whitespace-nowrap transition bg-white border-line hover:bg-cream">2. Mengangkat tangan</button>
+        <button type="button" data-chip aria-pressed="false" class="flex-1 min-w-0 rounded-[14px] px-3 py-[clamp(8px,1.4vh,12px)] border-2 text-sm font-bold whitespace-nowrap transition bg-white border-line hover:bg-cream">3. Menekuk kaki santai</button>
+      </div>
+
+      <!-- Latihan -->
+      <div class="relative flex-1 min-h-0 flex gap-5 xl:gap-6 items-stretch">
+        <div class="flex-1 min-w-0 min-h-0 rounded-3xl bg-teal-soft flex items-center justify-center p-[clamp(12px,2.4vh,24px)]">
+          <img src="assets/img/web/modul3-ilustrasi-memutar-bahu-pmr.svg" alt="Ilustrasi gerakan memutar bahu" width="380" height="360" class="w-full h-full max-w-[560px] object-contain" data-latihan-img="web" />
+        </div>
+
+        <div class="flex-1 min-w-0 min-h-0 overflow-y-auto flex flex-col gap-[clamp(8px,1.6vh,18px)] pr-1">
+          <div class="flex flex-col gap-1">
+            <h2 class="text-[clamp(20px,3vh,26px)] font-extrabold tracking-[-0.26px] leading-tight" data-latihan-judul>Memutar bahu</h2>
+            <p class="text-[clamp(13px,1.7vh,16px)] leading-normal text-ink-2" data-latihan-desc>Mengurangi ketegangan dan membantu melancarkan peredaran darah.</p>
+          </div>
+
+          <ol class="flex flex-col gap-[clamp(6px,1.2vh,12px)]">
+            <li class="flex gap-3.5 items-start">
+              <span class="shrink-0 size-[clamp(26px,3.8vh,34px)] rounded-full bg-orange flex items-center justify-center text-[15px] font-extrabold">1</span>
+              <p class="flex-1 min-w-0 pt-[3px] text-[clamp(14px,1.9vh,17px)] leading-normal" data-langkah="0">Duduk dengan posisi nyaman dan rileks.</p>
+            </li>
+            <li class="flex gap-3.5 items-start">
+              <span class="shrink-0 size-[clamp(26px,3.8vh,34px)] rounded-full bg-orange flex items-center justify-center text-[15px] font-extrabold">2</span>
+              <p class="flex-1 min-w-0 pt-[3px] text-[clamp(14px,1.9vh,17px)] leading-normal" data-langkah="1">Putar bahu ke depan perlahan sebanyak 5–10 putaran perlahan.</p>
+            </li>
+            <li class="flex gap-3.5 items-start">
+              <span class="shrink-0 size-[clamp(26px,3.8vh,34px)] rounded-full bg-orange flex items-center justify-center text-[15px] font-extrabold">3</span>
+              <p class="flex-1 min-w-0 pt-[3px] text-[clamp(14px,1.9vh,17px)] leading-normal" data-langkah="2">Ulangi dengan memutar bahu ke belakang sebanyak 5–10 putaran perlahan.</p>
+            </li>
+          </ol>
+
+          <div class="bg-paper border border-line rounded-[18px] px-[18px] py-[clamp(8px,1.4vh,14px)]">
+            <p class="text-[clamp(13px,1.6vh,15px)] leading-normal">Manfaat: aktivitas fisik ringan membantu mengurangi rasa lelah, menjaga kekuatan otot, dan memperbaiki suasana hati.</p>
+          </div>
+
+          <div class="bg-red-soft rounded-[18px] px-[18px] py-[clamp(8px,1.4vh,16px)] flex gap-3 items-start">
+            <img src="assets/img/web/modul3-icon-alert.svg" alt="" width="22" height="22" class="shrink-0" />
+            <p class="flex-1 min-w-0 text-[clamp(13px,1.6vh,15px)] leading-normal">Hentikan dan beristirahat jika merasa pusing, sesak napas, nyeri, atau mual memuncak.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Data tiap gerakan latihan fisik ringan
+    var LATIHAN = [
+      {
+        judul: 'Memutar bahu',
+        desc: 'Mengurangi ketegangan dan membantu melancarkan peredaran darah.',
+        img: { hp: 'assets/img/web/modul3-ilustrasi-memutar-bahu-pmr.svg', web: 'assets/img/web/modul3-ilustrasi-memutar-bahu-pmr.svg' },
+        langkah: ['Duduk dengan posisi nyaman dan rileks.', 'Putar bahu ke depan perlahan sebanyak 5–10 putaran perlahan.', 'Ulangi dengan memutar bahu ke belakang sebanyak 5–10 putaran perlahan.']
+      },
+      {
+        judul: 'Mengangkat tangan',
+        desc: 'Melemaskan otot lengan dan bahu, serta membantu napas terasa lebih lega.',
+        img: { hp: 'assets/img/web/modul3-ilustrasi-mengangkat-tangan.svg', web: 'assets/img/web/modul3-ilustrasi-mengangkat-tangan.svg' },
+        langkah: ['Duduk tegak bersandar dan kedua kaki menapak di lantai.', 'Angkat kedua tangan perlahan ke atas sambil menarik napas.', 'Turunkan tangan perlahan sambil membuang napas. Ulangi 5–10 kali.']
+      },
+      {
+        judul: 'Menekuk kaki santai',
+        desc: 'Menjaga kelenturan sendi lutut dan membantu melancarkan aliran darah di kaki.',
+        img: { hp: 'assets/img/web/modul3-ilustrasi-menekuk-kaki.svg', web: 'assets/img/web/modul3-ilustrasi-menekuk-kaki.svg' },
+        langkah: ['Duduk di kursi dengan kedua kaki menapak di lantai.', 'Luruskan satu kaki ke arah lantai hingga lurus, tahan 3 detik, lalu tekuk kembali.', 'Lakukan bergantian kiri dan kanan, masing-masing 5–10 kali.']
+      }
+    ];
+
+    // Pilihan gerakan: satu chip aktif, isi latihan ikut berganti.
+    // Berlaku untuk tampilan HP dan Web; pilihan disinkronkan antar-tampilan.
+    (function () {
+      var grup = document.querySelectorAll('[data-chip-grup]');
+      function pilih(idx) {
+        var d = LATIHAN[idx];
+        grup.forEach(function (g) {
+          var aktif = g.dataset.kelasAktif.split(' '), pasif = g.dataset.kelasPasif.split(' ');
+          g.querySelectorAll('[data-chip]').forEach(function (c, i) {
+            var on = i === idx;
+            c.setAttribute('aria-pressed', on);
+            aktif.forEach(function (k) { c.classList.toggle(k, on); });
+            pasif.forEach(function (k) { c.classList.toggle(k, !on); });
+          });
+        });
+        document.querySelectorAll('[data-latihan-img]').forEach(function (img) {
+          img.src = d.img[img.dataset.latihanImg];
+          img.alt = 'Ilustrasi gerakan ' + d.judul.toLowerCase();
+        });
+        document.querySelectorAll('[data-latihan-judul]').forEach(function (el) { el.textContent = d.judul; });
+        document.querySelectorAll('[data-latihan-desc]').forEach(function (el) { el.textContent = d.desc; });
+        document.querySelectorAll('[data-langkah]').forEach(function (el) { el.textContent = d.langkah[+el.dataset.langkah]; });
+      }
+      grup.forEach(function (g) {
+        g.querySelectorAll('[data-chip]').forEach(function (c, i) {
+          c.addEventListener('click', function () { pilih(i); });
+        });
+      });
+      pilih(0);
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kuis Minggu 3 · Menjodohkan · FatiCare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="assets/css/app.css" />
+</head>
+<body class="bg-latar font-sans text-ink">
+  <!-- HP-08c Kuis 3 - Menjodohkan -->
+  <main class="hp-frame bg-latar relative flex flex-col leading-[normal] lg:hidden">
+    <div class="absolute inset-x-0 top-0 h-[213px] bg-red rounded-b-[28px]" aria-hidden="true"></div>
+
+    <!-- Topbar HP (Berwarna) -->
+    <header class="relative flex items-center justify-between px-5 pt-3.5 pb-3 border-b border-line">
+      <a href="dashboard.html" class="flex items-center gap-2">
+        <img src="assets/img/pita-kanker-topbar.svg" alt="" width="22" height="31" />
+        <span class="text-[24px] font-extrabold tracking-[-0.48px] text-white">Fati<span class="text-lavender">Care</span></span>
+      </a>
+      <div class="flex items-center gap-2.5">
+        <p class="text-[16px] font-extrabold text-white">09:41</p>
+        <button type="button" aria-label="Notifikasi" class="relative size-10 rounded-xl border-[1.5px] border-white flex items-center justify-center">
+          <img src="assets/img/icon-bell-putih.svg" alt="" width="20" height="20" />
+          <span class="absolute left-[24.5px] -top-[7.5px] size-5 rounded-[10px] bg-red border-2 border-white flex items-center justify-center text-[11px] font-extrabold text-white">1</span>
+        </button>
+        <a href="akun.html" aria-label="Akun" class="relative size-10 rounded-[20px] bg-abu overflow-hidden">
+          <img src="assets/img/avatar-akun.svg" alt="" width="32" height="32" class="absolute left-1 top-2" />
+        </a>
+      </div>
+    </header>
+
+    <section class="relative flex-1 flex flex-col gap-3.5 px-5 pt-5 pb-6" data-jodoh="hp">
+      <div class="flex flex-col gap-1.5 text-white">
+        <h1 class="text-[26px] font-extrabold tracking-[-0.26px]">Kuis Minggu 3<br />Menjodohkan</h1>
+        <p class="text-[15px] leading-[1.5]">Pasangkan kata dengan artinya.</p>
+      </div>
+
+      <div class="bg-white border border-line rounded-[22px] p-[18px] flex flex-col gap-3.5">
+        <div class="flex items-center justify-between text-[13px] font-bold whitespace-nowrap">
+          <p class="text-ink-2"><span data-jumlah>3</span> dari 10 pasangan</p>
+          <p class="text-teal-dark">Skor: <span data-skor>3</span> benar</p>
+        </div>
+        <div data-indikator class="flex gap-[5px]" aria-hidden="true"></div>
+
+        <h2 class="text-[17px] font-extrabold leading-[1.35]">Pilih kata di Kolom A, lalu pilih artinya di Kolom B.</h2>
+
+        <p class="text-[13px] font-bold text-ink-2">Kolom A</p>
+        <div data-kolom-a class="flex flex-col gap-1.5"></div>
+
+        <p class="text-[13px] font-bold text-ink-2">Kolom B</p>
+        <div data-kolom-b class="flex flex-col gap-1.5"></div>
+
+        <a href="kuis-hasil.html" class="h-14 rounded-2xl bg-red text-white text-[18px] font-bold flex items-center justify-center px-7 hover:brightness-95 transition">Soal berikutnya</a>
+      </div>
+
+      <div class="bg-lavender-soft rounded-[18px] p-4 flex flex-col gap-1">
+        <p class="text-[15px] font-extrabold">Tidak perlu terburu-buru</p>
+        <p class="text-[13px] leading-[1.5]">Kuis ini tanpa batas waktu. Anda bisa berhenti dan melanjutkan kapan saja.</p>
+      </div>
+    </section>
+
+    <!-- Navigasi Bawah HP (aktif: Kuis) -->
+    <nav class="sticky bottom-0 z-10 h-[84px] bg-white border-t border-line flex items-center px-2.5 pt-2 pb-[18px]">
+      <a href="dashboard.html" class="flex-1 flex flex-col items-center gap-1 py-2 rounded-2xl">
+        <img src="assets/img/icon-home.svg" alt="" width="24" height="24" />
+        <span class="text-[11px] font-semibold text-ink-2">Beranda</span>
+      </a>
+      <a href="belajar.html" class="flex-1 flex flex-col items-center gap-1 py-2 rounded-2xl">
+        <img src="assets/img/icon-book.svg" alt="" width="24" height="24" />
+        <span class="text-[11px] font-semibold text-ink-2">Belajar</span>
+      </a>
+      <a href="kuis.html" aria-current="page" class="flex-1 flex flex-col items-center gap-1 py-2 rounded-2xl bg-teal-soft">
+        <img src="assets/img/icon-trophy-aktif.svg" alt="" width="24" height="24" />
+        <span class="text-[11px] font-bold text-teal-dark">Kuis</span>
+      </a>
+      <a href="bantuan.html" class="flex-1 flex flex-col items-center gap-1 py-2 rounded-2xl">
+        <img src="assets/img/icon-help.svg" alt="" width="24" height="24" />
+        <span class="text-[11px] font-semibold text-ink-2">Bantuan</span>
+      </a>
+    </nav>
+  </main>
+
+  <!-- Web-08c Kuis 3 - Menjodohkan (Website · Desktop, >= 1024px) -->
+  <div class="web-frame web-skala hidden lg:flex items-stretch bg-latar leading-[normal]">
+    <!-- Sidebar · aktif: Kuis -->
+    <nav class="web-sidebar shrink-0 w-[104px] bg-white border-r border-line flex flex-col items-center px-2.5 py-6" aria-label="Navigasi utama">
+      <div class="flex flex-col gap-2 items-center w-full">
+        <a href="dashboard.html" class="pb-5" aria-label="FatiCare"><img src="assets/img/web/pita-kanker-sidebar.svg" alt="" width="30" height="42" /></a>
+        <a href="dashboard.html" class="w-full flex flex-col items-center gap-1.5 px-0.5 py-3 rounded-2xl hover:bg-cream transition">
+          <img src="assets/img/web/icon-home.svg" alt="" width="26" height="26" />
+          <span class="text-xs font-semibold text-ink-2">Dashboard</span>
+        </a>
+        <a href="belajar.html" class="w-full flex flex-col items-center gap-1.5 px-0.5 py-3 rounded-2xl hover:bg-cream transition">
+          <img src="assets/img/web/icon-book.svg" alt="" width="26" height="26" />
+          <span class="text-xs font-semibold text-ink-2">Belajar</span>
+        </a>
+        <a href="kuis.html" aria-current="page" class="w-full flex flex-col items-center gap-1.5 px-0.5 py-3 rounded-2xl bg-teal-soft">
+          <img src="assets/img/web/icon-trophy-aktif.svg" alt="" width="26" height="26" />
+          <span class="text-xs font-semibold text-teal-dark">Kuis</span>
+        </a>
+        <a href="bantuan.html" class="w-full flex flex-col items-center gap-1.5 px-0.5 py-3 rounded-2xl hover:bg-cream transition">
+          <img src="assets/img/web/icon-help.svg" alt="" width="26" height="26" />
+          <span class="text-xs font-semibold text-ink-2">Bantuan</span>
+        </a>
+        <a href="akun.html" class="w-full flex flex-col items-center gap-1.5 px-0.5 py-3 rounded-2xl hover:bg-cream transition">
+          <img src="assets/img/web/icon-user.svg" alt="" width="26" height="26" />
+          <span class="text-xs font-semibold text-ink-2">Akun</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- Konten utama -->
+    <div class="relative flex-1 min-w-0 flex flex-col gap-6 px-6 xl:px-10 py-9">
+      <div class="absolute inset-x-0 top-0 h-[158px] bg-red rounded-b-[32px]" aria-hidden="true"></div>
+
+      <!-- Judul halaman -->
+      <div class="relative flex flex-col gap-1.5 text-white">
+        <h1 class="text-[28px] xl:text-[34px] font-extrabold tracking-[-0.34px]">Kuis Minggu 3<br />Menjodohkan</h1>
+        <p class="text-[17px]">Pasangkan kata di Kolom A dengan arti yang tepat di Kolom B.</p>
+      </div>
+
+      <!-- Area kuis -->
+      <div class="relative flex gap-6 items-start" data-jodoh="web">
+        <!-- Kartu soal -->
+        <div class="flex-1 min-w-0 bg-white border border-line rounded-[26px] px-8 xl:px-11 py-9 flex flex-col gap-5">
+          <div class="flex items-center justify-between gap-4">
+            <p class="text-[15px] font-bold text-ink-2 whitespace-nowrap"><span data-jumlah>3</span> dari 10 pasangan terjawab</p>
+            <div data-indikator class="flex gap-1.5" aria-hidden="true"></div>
+          </div>
+          <h2 class="text-xl xl:text-2xl font-extrabold">Pilih kata di Kolom A, lalu pilih artinya di Kolom B.</h2>
+
+          <div class="flex flex-col xl:flex-row gap-6 items-start">
+            <div class="w-full xl:flex-1 min-w-0 flex flex-col gap-2">
+              <p class="text-sm font-bold text-ink-2">Kolom A</p>
+              <div data-kolom-a class="flex flex-col gap-2"></div>
+            </div>
+            <div class="w-full xl:flex-1 min-w-0 flex flex-col gap-2">
+              <p class="text-sm font-bold text-ink-2">Kolom B</p>
+              <div data-kolom-b class="flex flex-col gap-2"></div>
+            </div>
+          </div>
+
+          <div class="flex justify-end">
+            <a href="kuis-hasil.html" class="h-14 px-7 rounded-2xl bg-red text-lg font-bold text-white whitespace-nowrap flex items-center justify-center hover:brightness-95 transition">Soal berikutnya</a>
+          </div>
+        </div>
+
+        <!-- Panel samping -->
+        <div class="sticky top-9 shrink-0 w-[260px] xl:w-[320px] flex flex-col gap-4">
+          <div class="bg-lavender-soft rounded-[22px] p-[22px] flex flex-col gap-1.5">
+            <p class="text-lg xl:text-xl font-extrabold">Tidak perlu terburu-buru</p>
+            <p class="text-[15px] leading-[1.5]">Kuis ini tanpa batas waktu. Anda bisa berhenti dan melanjutkan kapan saja.</p>
+          </div>
+          <div class="bg-[#feeee8] rounded-[22px] p-[22px] flex flex-col gap-1.5 font-extrabold">
+            <p class="text-lg xl:text-xl">Skor sementara</p>
+            <p class="text-[36px] xl:text-[44px]"><span data-skor>3</span> / <span data-jumlah>3</span> benar</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Menjodohkan (tap-to-pair): ketuk kata di Kolom A (kuning = terpilih), lalu ketuk arti di Kolom B.
+    // Ketuk kata yang sudah berpasangan untuk melepas & memilihnya lagi.
+    // Satu keadaan dipakai bersama; dirender ke tampilan HP dan Web ([data-jodoh="hp"|"web"]) dengan gaya masing-masing.
+    (function () {
+      var A = [
+        ['1', 'Jalan kaki', 'C'], ['2', 'Protein', 'E'], ['3', 'Air putih', 'F'], ['4', 'Tidur', 'J'],
+        ['5', 'Keluarga', 'H'], ['6', 'Kemoterapi', 'G'], ['7', 'Istirahat', 'I'], ['8', 'Mual', 'A'],
+        ['9', 'Sayuran dan buah', 'B'], ['10', 'Relaksasi', 'D']
+      ];
+      var B = [
+        ['A', 'Perasaan ingin muntah'], ['B', 'Sumber vitamin'], ['C', 'Aktivitas ringan'],
+        ['D', 'Membuat pikiran lebih tenang'], ['E', 'Sumber energi'], ['F', 'Menjaga cairan tubuh'],
+        ['G', 'Pengobatan kanker'], ['H', 'Orang yang selalu menemani'],
+        ['I', 'Berhenti sejenak dari kegiatan'], ['J', 'Waktu tubuh beristirahat']
+      ];
+      // Keadaan awal sesuai desain: 3 pasangan, "Tidur" sedang dipilih.
+      var pasangan = { '1': 'C', '2': 'E', '3': 'F' };
+      var dipilih = '4';
+
+      // Kelas per tampilan (HP = desain HP lama, Web = desain Website dari Figma).
+      var GAYA = {
+        hp: {
+          item: 'w-full text-left flex items-center gap-2.5 px-2.5 py-2 rounded-[10px] border ',
+          kode: 'size-[26px] shrink-0 rounded-[7px] flex items-center justify-center text-[12px] font-extrabold ',
+          label: 'flex-1 text-[13px] font-semibold',
+          labelPasang: 'flex-1 text-[13px] font-semibold',
+          badge: 'shrink-0 rounded-[7px] px-2 py-[3px] text-[11px] font-bold ',
+          bar: 'flex-1 h-1.5 rounded-[3px] '
+        },
+        web: {
+          item: 'w-full text-left flex items-center gap-3 px-3 py-2.5 rounded-xl border-[1.5px] hover:brightness-[.98] transition ',
+          kode: 'size-[30px] shrink-0 rounded-lg flex items-center justify-center text-[13px] font-extrabold ',
+          label: 'flex-1 min-w-0 text-sm font-semibold',
+          labelPasang: 'flex-1 min-w-0 text-sm font-semibold text-ink-2',
+          badge: 'shrink-0 rounded-lg px-2.5 py-1 text-xs font-bold ',
+          bar: 'w-5 xl:w-7 h-2 rounded '
+        }
+      };
+
+      var tampilan = Array.prototype.map.call(document.querySelectorAll('[data-jodoh]'), function (akar) {
+        return {
+          g: GAYA[akar.dataset.jodoh],
+          kolA: akar.querySelector('[data-kolom-a]'),
+          kolB: akar.querySelector('[data-kolom-b]'),
+          indikator: akar.querySelector('[data-indikator]'),
+          jumlah: akar.querySelectorAll('[data-jumlah]'),
+          skor: akar.querySelectorAll('[data-skor]')
+        };
+      });
+
+      function dipakai() {
+        var s = {};
+        Object.keys(pasangan).forEach(function (k) { s[pasangan[k]] = k; });
+        return s;
+      }
+
+      function render() {
+        var terpakai = dipakai();
+        var n = Object.keys(pasangan).length;
+        var benar = A.filter(function (a) { return pasangan[a[0]] === a[2]; }).length;
+
+        tampilan.forEach(function (t) {
+          var g = t.g;
+          t.kolA.innerHTML = A.map(function (a) {
+            var p = pasangan[a[0]];
+            var aktif = dipilih === a[0];
+            var item = p ? 'bg-teal-soft border-teal' : aktif ? 'bg-lavender-soft border-lavender' : 'bg-white border-line';
+            var kode = p ? 'bg-teal text-white' : 'bg-cream text-ink';
+            var badge = p
+              ? '<span class="' + g.badge + 'bg-white text-teal-dark">' + p + '</span>'
+              : '<span class="' + g.badge + 'bg-cream text-abu">?</span>';
+            return '<button type="button" data-a="' + a[0] + '" aria-pressed="' + aktif + '" class="' + g.item + item + '">' +
+              '<span class="' + g.kode + kode + '">' + a[0] + '</span><span class="' + g.label + '">' + a[1] + '</span>' + badge + '</button>';
+          }).join('');
+
+          t.kolB.innerHTML = B.map(function (b) {
+            var pakai = terpakai[b[0]];
+            var item = pakai ? 'bg-teal-soft border-teal' : 'bg-white border-line';
+            var kode = pakai ? 'bg-teal text-white' : 'bg-cream text-ink';
+            return '<button type="button" data-b="' + b[0] + '" class="' + g.item + item + '">' +
+              '<span class="' + g.kode + kode + '">' + b[0] + '</span><span class="' + (pakai ? g.labelPasang : g.label) + '">' + b[1] + '</span></button>';
+          }).join('');
+
+          t.jumlah.forEach(function (el) { el.textContent = n; });
+          t.skor.forEach(function (el) { el.textContent = benar; });
+          t.indikator.innerHTML = A.map(function (_, i) {
+            var w = i < n ? 'bg-teal' : i === n ? 'bg-orange' : 'bg-cream';
+            return '<div class="' + g.bar + w + '"></div>';
+          }).join('');
+        });
+      }
+
+      tampilan.forEach(function (t) {
+        t.kolA.addEventListener('click', function (e) {
+          var el = e.target.closest('[data-a]');
+          if (!el) return;
+          var id = el.dataset.a;
+          if (pasangan[id]) delete pasangan[id];
+          dipilih = dipilih === id ? null : id;
+          render();
+        });
+
+        t.kolB.addEventListener('click', function (e) {
+          var el = e.target.closest('[data-b]');
+          if (!el || !dipilih) return;
+          var huruf = el.dataset.b;
+          var lama = dipakai()[huruf];
+          if (lama) delete pasangan[lama];
+          pasangan[dipilih] = huruf;
+          // Pilih otomatis kata berikutnya yang belum berpasangan.
+          var berikut = A.filter(function (a) { return !pasangan[a[0]]; })[0];
+          dipilih = berikut ? berikut[0] : null;
+          render();
+        });
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

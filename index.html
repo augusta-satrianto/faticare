@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Selamat Datang · FatiCare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="assets/css/app.css" />
+</head>
+<body class="bg-latar font-sans text-ink">
+  <!-- HP-00 Selamat Datang -->
+  <main class="hp-frame bg-white flex flex-col lg:hidden">
+    <section class="flex flex-col gap-1.5 pt-[60px] px-6">
+      <div class="flex items-center gap-3">
+        <div class="bg-red rounded-[14px] size-12 flex items-center justify-center">
+          <img src="assets/img/pita-kanker.svg" alt="" width="26" height="36" />
+        </div>
+        <p class="text-[40px] font-extrabold tracking-[-0.8px] leading-none">
+          <span class="text-lavender">Fati</span><span class="text-red tracking-[-0.32px]">Care</span>
+        </p>
+      </div>
+      <p class="text-sm font-bold text-teal-dark">Care for Your Energy, Care for Your Life</p>
+      <div class="h-[18px]"></div>
+      <h1 class="text-[26px] font-extrabold">Selamat Datang!</h1>
+      <p class="text-[15px] leading-[1.55] text-ink-2">
+        Masuk atau daftar untuk mulai mengelola rasa lelah dan menjaga energi Anda bersama FatiCare.
+      </p>
+    </section>
+
+    <img src="assets/img/ilustrasi-selamat-datang.svg" alt="" width="390" height="330" class="w-full h-auto" />
+
+    <section class="flex-1 flex flex-col gap-3 p-6">
+      <a href="masuk.html" class="shrink-0 h-[clamp(44px,6.5vh,56px)] rounded-[14px] bg-teal text-white text-[clamp(15px,2.1vh,17px)] font-bold flex items-center justify-center hover:brightness-95 transition">Masuk</a>
+      <a href="daftar.html" class="shrink-0 h-[clamp(44px,6.5vh,56px)] rounded-[14px] bg-white border-2 border-teal text-teal-dark text-[clamp(15px,2.1vh,17px)] font-bold flex items-center justify-center hover:bg-teal-soft transition">Daftar</a>
+      <div class="flex-1"></div>
+      <p class="text-xs leading-normal text-center text-ink-2">
+        Dengan masuk atau daftar, Anda menyetujui
+        <a href="#" class="font-bold text-teal-dark">Syarat Penggunaan</a> dan
+        <a href="#" class="font-bold text-teal-dark">Kebijakan Privasi</a> FatiCare.
+      </p>
+    </section>
+  </main>
+
+  <!-- Web-00 Selamat Datang (Website · Desktop, >= 1024px) -->
+  <div class="web-frame hidden lg:flex items-stretch bg-latar h-dvh overflow-hidden">
+    <!-- Panel ilustrasi -->
+    <section class="shrink-0 w-[46%] xl:w-[620px] bg-teal-soft overflow-hidden flex flex-col justify-between gap-[clamp(16px,4vh,40px)] px-12 xl:px-16 py-[clamp(24px,6vh,64px)]">
+      <div class="flex-1 min-h-0 flex items-center justify-start">
+        <img src="assets/img/web/index-ilustrasi-selamat-datang.svg" alt="" width="585" height="495" class="max-w-full max-h-full w-auto h-auto object-contain object-left" />
+      </div>
+      <div class="shrink-0 flex flex-col gap-[clamp(8px,2vh,20px)]">
+        <p class="max-w-[460px] text-[clamp(24px,4.6vh,44px)] font-extrabold leading-[1.15] tracking-[-0.44px]">Kenali tubuh Anda. Kelola energi Anda.</p>
+        <p class="max-w-[460px] text-[clamp(14px,2vh,19px)] leading-[1.55] text-ink-2">Pendamping digital untuk memahami dan mengelola rasa lelah selama kemoterapi.</p>
+      </div>
+    </section>
+
+    <!-- Area form -->
+    <section class="flex-1 min-w-0 min-h-0 overflow-y-auto flex flex-col items-center px-8 py-[clamp(16px,5vh,48px)]">
+      <div class="my-auto w-full max-w-[480px] flex flex-col gap-[clamp(6px,1.4vh,14px)]">
+        <div class="flex items-center gap-3.5">
+          <div class="bg-red rounded-2xl size-[clamp(40px,7vh,60px)] flex items-center justify-center shrink-0">
+            <img src="assets/img/web/index-pita-kanker.svg" alt="" width="30" height="42" class="h-[70%] w-auto" />
+          </div>
+          <p class="text-[clamp(32px,6vh,52px)] font-extrabold tracking-[-0.32px] leading-none whitespace-nowrap">
+            <span class="text-teal">Fati</span><span class="text-red">Care</span>
+          </p>
+        </div>
+        <p class="text-[clamp(13px,1.9vh,16px)] font-bold text-teal-dark">Care for Your Energy, Care for Your Life</p>
+        <div class="h-[clamp(0px,1.6vh,16px)]"></div>
+        <h1 class="text-[clamp(22px,4vh,34px)] font-extrabold">Selamat Datang!</h1>
+        <p class="text-[clamp(14px,2.1vh,17px)] leading-[1.55] text-ink-2">Masuk atau daftar untuk mulai mengelola rasa lelah dan menjaga energi Anda bersama FatiCare.</p>
+        <div class="h-[clamp(0px,1.2vh,12px)]"></div>
+        <a href="masuk.html" class="shrink-0 h-[clamp(44px,6.5vh,56px)] rounded-[14px] bg-teal text-white text-[clamp(15px,2.1vh,17px)] font-bold flex items-center justify-center hover:brightness-95 transition">Masuk</a>
+        <a href="daftar.html" class="shrink-0 h-[clamp(44px,6.5vh,56px)] rounded-[14px] bg-white border-2 border-teal text-teal-dark text-[clamp(15px,2.1vh,17px)] font-bold flex items-center justify-center hover:bg-teal-soft transition">Daftar</a>
+        <p class="text-[13px] text-ink-2">
+          Dengan masuk atau daftar, Anda menyetujui
+          <a href="#" class="font-bold text-teal-dark hover:underline">Syarat Penggunaan</a> dan
+          <a href="#" class="font-bold text-teal-dark hover:underline">Kebijakan Privasi</a> FatiCare.
+        </p>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

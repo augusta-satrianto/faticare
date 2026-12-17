@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Belajar · FatiCare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="assets/css/app.css" />
+</head>
+<body class="bg-latar font-sans text-ink">
+  <!-- HP-04 Belajar -->
+  <main class="hp-frame bg-latar relative flex flex-col lg:hidden">
+    <!-- Latar header -->
+    <div class="absolute inset-x-0 top-0 h-[236px] bg-teal rounded-b-[28px]" aria-hidden="true"></div>
+
+    <!-- Topbar HP (Berwarna) -->
+    <header class="relative flex items-center justify-between border-b border-line pt-3.5 pb-3 px-5">
+      <a href="dashboard.html" class="flex items-center gap-2">
+        <img src="assets/img/pita-kanker-topbar.svg" alt="" width="22" height="31" />
+        <span class="text-2xl font-extrabold tracking-[-0.48px] text-white">Fati<span class="text-lavender">Care</span></span>
+      </a>
+      <div class="flex items-center gap-2.5">
+        <span class="text-base font-extrabold text-white" data-jam>09:41</span>
+        <a href="akun.html" class="relative size-10 rounded-[20px] bg-abu overflow-hidden" aria-label="Akun">
+          <img src="assets/img/avatar-akun.svg" alt="" width="32" height="32" class="absolute left-1 top-2" />
+        </a>
+      </div>
+    </header>
+
+    <!-- Konten -->
+    <section class="relative flex-1 flex flex-col gap-3.5 pt-5 pb-6 px-5">
+      <div class="flex flex-col gap-1.5 text-white">
+        <h1 class="text-xl font-extrabold tracking-[-0.2px]">Saatnya Kenali dan Kelola Fatigue !</h1>
+        <p class="text-[15px] leading-normal">Ada tiga langkah pembelajaran yang telah disiapkan untuk menemanimu memahami dan mengelola rasa lelah.</p>
+      </div>
+
+      <!-- Progres -->
+      <div class="bg-white border border-line rounded-[20px] p-4 flex flex-col gap-2">
+        <p class="text-[13px] font-bold text-ink-2">Progres Anda</p>
+        <p class="font-extrabold"><span class="text-[26px]">2</span><span class="text-[13px] font-normal text-ink-2"> dari 3 selesai</span></p>
+        <div class="h-2.5 rounded-[5px] bg-cream overflow-hidden" role="progressbar" aria-valuemin="0" aria-valuemax="3" aria-valuenow="2">
+          <div class="h-full w-2/3 rounded-[5px] bg-teal"></div>
+        </div>
+      </div>
+
+      <!-- Materi 1 -->
+      <a href="modul-1.html" class="bg-white border border-line rounded-[20px] p-4 flex gap-3.5 items-start hover:border-teal transition">
+        <span class="shrink-0 size-11 rounded-[14px] bg-teal flex items-center justify-center text-lg font-extrabold text-white">1</span>
+        <span class="flex-1 min-w-0 flex flex-col gap-1">
+          <span class="text-base font-extrabold leading-[1.3]">Kenali Tubuh, Pahami Fatigue</span>
+          <span class="text-sm leading-[1.45] text-ink-2">Pengertian, perbedaan dengan lelah biasa, penyebab, dampak, dan cara mengelola emosi.</span>
+          <span class="flex items-center gap-2.5 pt-1.5">
+            <span class="rounded-full bg-teal-soft px-2.5 py-1 text-xs font-bold text-teal-dark">Selesai</span>
+            <span class="text-[13px] font-bold text-ink-2">10 menit</span>
+          </span>
+        </span>
+      </a>
+
+      <!-- Materi 2 -->
+      <a href="modul-2.html" class="bg-white border border-line rounded-[20px] p-4 flex gap-3.5 items-start hover:border-teal transition">
+        <span class="shrink-0 size-11 rounded-[14px] bg-teal flex items-center justify-center text-lg font-extrabold text-white">2</span>
+        <span class="flex-1 min-w-0 flex flex-col gap-1">
+          <span class="text-base font-extrabold leading-[1.3]">Kelola Energi, Nikmati Hari</span>
+          <span class="text-sm leading-[1.45] text-ink-2">Menghemat energi, mengatur aktivitas dan istirahat, manajemen energi sehari-hari.</span>
+          <span class="flex items-center gap-2.5 pt-1.5">
+            <span class="rounded-full bg-teal-soft px-2.5 py-1 text-xs font-bold text-teal-dark">Selesai</span>
+            <span class="text-[13px] font-bold text-ink-2">8 menit</span>
+          </span>
+        </span>
+      </a>
+
+      <!-- Materi 3 (sedang berjalan) -->
+      <a href="modul-3.html" class="bg-white border border-orange rounded-[20px] p-4 flex gap-3.5 items-start hover:bg-[#feeee8] transition">
+        <span class="shrink-0 size-11 rounded-[14px] bg-orange flex items-center justify-center text-lg font-extrabold text-white">3</span>
+        <span class="flex-1 min-w-0 flex flex-col gap-1">
+          <span class="text-base font-extrabold leading-[1.3]">Bergerak Perlahan</span>
+          <span class="text-sm leading-[1.45] text-ink-2">Manfaat aktivitas fisik ringan dan panduan gerakan sesuai kemampuan.</span>
+          <span class="flex items-center gap-2.5 pt-1.5">
+            <span class="rounded-full bg-[#feeee8] px-2.5 py-1 text-xs font-bold text-orange-dark">Lanjutkan</span>
+            <span class="text-[13px] font-bold text-ink-2">10 menit</span>
+          </span>
+        </span>
+      </a>
+
+      <!-- Pesan -->
+      <div class="bg-lavender-soft rounded-[18px] p-4 flex gap-3 items-center">
+        <img src="assets/img/icon-heart-ungu.svg" alt="" width="28" height="28" class="shrink-0" />
+        <div class="flex-1 flex flex-col gap-0.5">
+          <p class="text-[15px] font-extrabold leading-[1.35]">Pelan-pelan saja, setiap langkah kecil berarti.</p>
+          <p class="text-[13px] leading-[1.45]">Tidak perlu menyelesaikan semua materi dalam sehari.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Navigasi Bawah HP (aktif: Belajar) -->
+    <nav class="sticky bottom-0 z-10 h-[84px] bg-white border-t border-line flex items-center justify-between pt-2 pb-[18px] px-2.5">
+      <a href="dashboard.html" class="flex-1 flex flex-col items-center gap-1 py-2 rounded-2xl">
+        <img src="assets/img/icon-home.svg" alt="" width="24" height="24" />
+        <span class="text-[11px] font-semibold text-ink-2">Beranda</span>
+      </a>
+      <a href="belajar.html" aria-current="page" class="flex-1 flex flex-col items-center gap-1 py-2 rounded-2xl bg-teal-soft">
+        <img src="assets/img/icon-book-aktif.svg" alt="" width="24" height="24" />
+        <span class="text-[11px] font-bold text-teal-dark">Belajar</span>
+      </a>
+      <a href="kuis.html" class="flex-1 flex flex-col items-center gap-1 py-2 rounded-2xl">
+        <img src="assets/img/icon-trophy.svg" alt="" width="24" height="24" />
+        <span class="text-[11px] font-semibold text-ink-2">Kuis</span>
+      </a>
+      <a href="bantuan.html" class="flex-1 flex flex-col items-center gap-1 py-2 rounded-2xl">
+        <img src="assets/img/icon-help.svg" alt="" width="24" height="24" />
+        <span class="text-[11px] font-semibold text-ink-2">Bantuan</span>
+      </a>
+    </nav>
+  </main>
+
+  <!-- Web-04 Belajar (Website · Desktop, >= 1024px) -->
+  <div class="web-frame web-skala hidden lg:flex items-stretch bg-latar">
+    <!-- Sidebar · aktif: Belajar -->
+    <!-- Sidebar · aktif: Kuis -->
+    <nav class="web-sidebar shrink-0 w-[104px] bg-white border-r border-line flex flex-col items-center px-2.5 py-6" aria-label="Navigasi utama">
+      <div class="flex flex-col gap-2 items-center w-full">
+        <a href="dashboard.html" class="pb-5" aria-label="FatiCare"><img src="assets/img/web/pita-kanker-sidebar.svg" alt="" width="30" height="42" /></a>
+        <a href="dashboard.html" class="w-full flex flex-col items-center gap-1.5 px-0.5 py-3 rounded-2xl hover:bg-cream transition">
+          <img src="assets/img/web/icon-home.svg" alt="" width="26" height="26" />
+          <span class="text-xs font-semibold text-ink-2">Dashboard</span>
+        </a>
+        <a href="belajar.html" aria-current="page" class="w-full flex flex-col items-center gap-1.5 px-0.5 py-3 rounded-2xl bg-teal-soft">
+          <img src="assets/img/web/icon-book-aktif.svg" alt="" width="26" height="26" />
+          <span class="text-xs font-semibold text-teal-dark">Belajar</span>
+        </a>
+        <a href="kuis.html" class="w-full flex flex-col items-center gap-1.5 px-0.5 py-3 rounded-2xl hover:bg-cream transition">
+          <img src="assets/img/web/icon-trophy.svg" alt="" width="26" height="26" />
+          <span class="text-xs font-semibold text-ink-2">Kuis</span>
+        </a>
+        <a href="bantuan.html" class="w-full flex flex-col items-center gap-1.5 px-0.5 py-3 rounded-2xl hover:bg-cream transition">
+          <img src="assets/img/web/icon-help.svg" alt="" width="26" height="26" />
+          <span class="text-xs font-semibold text-ink-2">Bantuan</span>
+        </a>
+        <a href="akun.html" class="w-full flex flex-col items-center gap-1.5 px-0.5 py-3 rounded-2xl hover:bg-cream transition">
+          <img src="assets/img/web/icon-user.svg" alt="" width="26" height="26" />
+          <span class="text-xs font-semibold text-ink-2">Akun</span>
+        </a>
+      </div>
+    </nav>
+    <!-- Konten utama -->
+    <div class="relative flex-1 min-w-0 flex flex-col gap-6 px-6 xl:px-12 pt-9 pb-10">
+      <div class="absolute inset-x-0 top-0 h-[184px] bg-teal rounded-b-[32px]" aria-hidden="true"></div>
+
+      <!-- Judul halaman -->
+      <div class="relative flex items-center justify-between gap-6">
+        <div class="flex-1 min-w-0 flex flex-col gap-1.5 text-white">
+          <h1 class="text-[30px] xl:text-[34px] font-extrabold tracking-[-0.34px]">Saatnya Kenali dan Kelola Fatigue !</h1>
+          <p class="text-base xl:text-[17px]">Ada tiga langkah pembelajaran yang telah disiapkan untuk menemanimu memahami dan mengelola rasa lelah.</p>
+        </div>
+        <div class="shrink-0 w-[260px] xl:w-[300px] bg-white border border-line rounded-[20px] px-5 py-[18px] flex flex-col gap-2.5">
+          <p class="font-extrabold whitespace-nowrap"><span class="text-[30px]">2</span><span class="text-[15px] font-normal text-ink-2"> dari 3 selesai</span></p>
+          <div class="h-2.5 rounded-[5px] bg-cream overflow-hidden" role="progressbar" aria-label="Progres belajar" aria-valuemin="0" aria-valuemax="3" aria-valuenow="2">
+            <div class="h-full w-2/3 rounded-[5px] bg-teal"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Daftar materi -->
+      <div class="relative grid grid-cols-2 gap-4">
+        <!-- Materi 1 -->
+        <a href="modul-1.html" class="bg-white border border-line rounded-[22px] p-5 xl:p-[22px] flex gap-4 xl:gap-[18px] items-start hover:border-teal transition">
+          <span class="shrink-0 size-12 xl:size-14 rounded-[18px] bg-teal flex items-center justify-center text-[22px] font-extrabold text-white">1</span>
+          <span class="flex-1 min-w-0 flex flex-col gap-1.5">
+            <span class="text-[17px] xl:text-[19px] font-extrabold leading-[1.3]">Kenali Tubuh, Pahami Fatigue</span>
+            <span class="text-[15px] leading-normal text-ink-2">Pengertian CRF, bedanya dengan lelah biasa, penyebab, dampak, serta cara mengelola stres, cemas, dan emosi.</span>
+            <span class="flex items-center gap-3 pt-2">
+              <span class="rounded-full bg-teal-soft px-3 py-[5px] text-[13px] font-bold text-teal-dark">Selesai</span>
+              <span class="text-sm font-bold text-ink-2">10 menit baca</span>
+            </span>
+          </span>
+        </a>
+
+        <!-- Materi 2 -->
+        <a href="modul-2.html" class="bg-white border border-line rounded-[22px] p-5 xl:p-[22px] flex gap-4 xl:gap-[18px] items-start hover:border-teal transition">
+          <span class="shrink-0 size-12 xl:size-14 rounded-[18px] bg-teal flex items-center justify-center text-[22px] font-extrabold text-white">2</span>
+          <span class="flex-1 min-w-0 flex flex-col gap-1.5">
+            <span class="text-[17px] xl:text-[19px] font-extrabold leading-[1.3]">Kelola Energi, Nikmati Hari</span>
+            <span class="text-[15px] leading-normal text-ink-2">Cara menghemat energi, mengatur aktivitas dan waktu istirahat, serta manajemen energi sehari-hari.</span>
+            <span class="flex items-center gap-3 pt-2">
+              <span class="rounded-full bg-teal-soft px-3 py-[5px] text-[13px] font-bold text-teal-dark">Selesai</span>
+              <span class="text-sm font-bold text-ink-2">8 menit baca</span>
+            </span>
+          </span>
+        </a>
+
+        <!-- Materi 3 (sedang berjalan) -->
+        <a href="modul-3.html" class="bg-white border border-orange rounded-[22px] p-5 xl:p-[22px] flex gap-4 xl:gap-[18px] items-start hover:bg-[#feeee8] transition">
+          <span class="shrink-0 size-12 xl:size-14 rounded-[18px] bg-orange flex items-center justify-center text-[22px] font-extrabold text-ink">3</span>
+          <span class="flex-1 min-w-0 flex flex-col gap-1.5">
+            <span class="text-[17px] xl:text-[19px] font-extrabold leading-[1.3]">Bergerak Perlahan</span>
+            <span class="text-[15px] leading-normal text-ink-2">Manfaat aktivitas fisik ringan dan panduan gerakan peregangan sesuai kemampuan.</span>
+            <span class="flex items-center gap-3 pt-2">
+              <span class="rounded-full bg-[#feeee8] px-3 py-[5px] text-[13px] font-bold text-orange-dark">Lanjutkan</span>
+              <span class="text-sm font-bold text-ink-2">10 menit latihan</span>
+            </span>
+          </span>
+        </a>
+
+        <!-- Info jadwal -->
+        <div class="bg-white border border-line rounded-[22px] p-5 xl:p-[22px] flex gap-4 xl:gap-[18px] items-start">
+          <span class="shrink-0 size-12 xl:size-14 rounded-[18px] bg-cream flex items-center justify-center text-[22px] font-extrabold" aria-hidden="true">i</span>
+          <div class="flex-1 min-w-0 flex flex-col gap-1.5">
+            <h2 class="text-[17px] xl:text-[19px] font-extrabold leading-[1.3]">Jadwal buka modul</h2>
+            <p class="text-[15px] leading-normal text-ink-2">Modul dibuka bertahap selama 3 minggu intervensi: Minggu 1 Modul 1, Minggu 2 Modul 2, Minggu 3 Modul 3.</p>
+            <p class="flex items-center gap-3 pt-2">
+              <span class="rounded-full bg-cream px-3 py-[5px] text-[13px] font-bold text-ink-2">Bertahap</span>
+              <span class="text-sm font-bold text-ink-2">3 minggu</span>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pesan -->
+      <div class="relative bg-lavender-soft rounded-[20px] px-6 py-5 flex gap-4 items-center">
+        <img src="assets/img/web/belajar-icon-heart.svg" alt="" width="40" height="40" class="shrink-0" />
+        <div class="flex-1 min-w-0 flex flex-col gap-1">
+          <p class="text-lg xl:text-xl font-extrabold">Pelan-pelan saja, setiap langkah kecil berarti.</p>
+          <p class="text-base">Tidak perlu menyelesaikan semua materi dalam sehari.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    // Jam real time di topbar (berlaku untuk semua elemen [data-jam], HP maupun Web)
+    (function () {
+      function tick() {
+        var d = new Date();
+        var jam = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+        document.querySelectorAll('[data-jam]').forEach(function (el) { el.textContent = jam; });
+      }
+      tick(); setInterval(tick, 15000);
+    })();
+  </script>
+</body>
+</html>

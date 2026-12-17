@@ -1,0 +1,17 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="380" height="360" viewBox="0 0 380 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Ilustrasi memutar bahu (ganti dengan aset final)">
+<path id="Vector" d="M262 220H118C113.582 220 110 223.582 110 228C110 232.418 113.582 236 118 236H262C266.418 236 270 232.418 270 228C270 223.582 266.418 220 262 220Z" fill="#3B2416"/>
+<path id="Vector_2" d="M266 128C266 123.582 262.418 120 258 120C253.582 120 250 123.582 250 128V228C250 232.418 253.582 236 258 236C262.418 236 266 232.418 266 228V128Z" fill="#3B2416"/>
+<path id="Vector_3" d="M136 242C136 238.686 133.314 236 130 236C126.686 236 124 238.686 124 242V320C124 323.314 126.686 326 130 326C133.314 326 136 323.314 136 320V242Z" fill="#3B2416"/>
+<path id="Vector_4" d="M256 242C256 238.686 253.314 236 250 236C246.686 236 244 238.686 244 242V320C244 323.314 246.686 326 250 326C253.314 326 256 323.314 256 320V242Z" fill="#3B2416"/>
+<path id="Vector_5" d="M190 100C206.569 100 220 86.5685 220 70C220 53.4315 206.569 40 190 40C173.431 40 160 53.4315 160 70C160 86.5685 173.431 100 190 100Z" fill="#F45B26"/>
+<path id="Vector_6" d="M150 110H230C240 110 246 118 246 128V220H134V128C134 118 140 110 150 110Z" fill="#F8DE22"/>
+<path id="Vector_7" d="M150 128C136 148 134 178 140 208" stroke-width="22" stroke-linecap="round" stroke="#F8DE22"/>
+<path id="Vector_8" d="M230 128C244 148 246 178 240 208" stroke-width="22" stroke-linecap="round" stroke="#F8DE22"/>
+<path id="Vector_9" d="M150 220H140V306M230 220H240V306" stroke-width="24" stroke-linecap="round" stroke="#03AED2"/>
+<path id="Vector_10" d="M120 96C123.067 88.9687 128.092 82.9678 134.475 78.7125C140.858 74.4572 148.33 72.1272 156 72" stroke-width="5" stroke-linecap="round" stroke="#D12052"/>
+<path id="Vector_11" d="M150 64L158 72L147 75" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#D12052"/>
+<path id="Vector_12" d="M260 96C256.933 88.9687 251.908 82.9678 245.525 78.7125C239.142 74.4572 231.67 72.1272 224 72" stroke-width="5" stroke-linecap="round" stroke="#D12052"/>
+<path id="Vector_13" d="M230 64L222 72L233 75" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="#D12052"/>
+</g>
+</svg>

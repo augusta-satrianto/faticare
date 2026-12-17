@@ -1,0 +1,30 @@
+/* Gaya dasar bersama. Sebagian besar styling memakai kelas Tailwind langsung di HTML. */
+html, body { -webkit-font-smoothing: antialiased; }
+img, svg { display: block; }
+
+/* Bingkai "HP": di layar lebar, halaman tampil seperti ponsel 390px di tengah. */
+.hp-frame {
+  width: 100%;
+  max-width: 390px;
+  min-height: 100dvh;
+  margin: 0 auto;
+}
+@media (min-width: 640px) {
+  .hp-frame { box-shadow: 0 0 0 1px #e7e5e4, 0 20px 60px rgba(59, 36, 22, .12); }
+}
+
+/* Dua tata letak per halaman:
+   - < 1024px  : desain HP (.hp-frame, diberi kelas lg:hidden)
+   - >= 1024px : desain Website (Desktop) dari Figma (.web-frame, diberi kelas hidden lg:flex) */
+.web-frame { min-height: 100dvh; }
+.web-sidebar { position: sticky; top: 0; height: 100dvh; }
+
+/* Skala desain Website: desain Figma dibuat untuk lebar 1440px. Di layar yang lebih
+   sempit, seluruh tampilan diperkecil secara proporsional (susunan tetap sama
+   seperti Figma), dan halaman tetap bisa di-scroll. Nilai --skala diatur di
+   assets/js/tailwind-config.js. */
+@media (min-width: 1024px) {
+  .web-skala { zoom: var(--skala, 1); }
+  .web-skala.web-frame { min-height: calc(100dvh / var(--skala, 1)); }
+  .web-skala .web-sidebar { height: calc(100dvh / var(--skala, 1)); }
+}

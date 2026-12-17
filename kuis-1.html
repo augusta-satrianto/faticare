@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kuis Minggu 1 · FatiCare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="assets/css/app.css" />
+</head>
+<body class="bg-latar font-sans text-ink">
+  <!-- HP-08 Kuis 1 - Pilihan ganda -->
+  <main class="hp-frame bg-latar relative flex flex-col leading-[normal] lg:hidden">
+    <div class="absolute inset-x-0 top-0 h-[213px] bg-red rounded-b-[28px]" aria-hidden="true"></div>
+
+    <!-- Topbar HP (Berwarna) -->
+    <header class="relative flex items-center justify-between px-5 pt-3.5 pb-3 border-b border-line">
+      <a href="dashboard.html" class="flex items-center gap-2">
+        <img src="assets/img/pita-kanker-topbar.svg" alt="" width="22" height="31" />
+        <span class="text-[24px] font-extrabold tracking-[-0.48px] text-white">Fati<span class="text-lavender">Care</span></span>
+      </a>
+      <div class="flex items-center gap-2.5">
+        <p class="text-[16px] font-extrabold text-white">09:41</p>
+        <button type="button" aria-label="Notifikasi" class="relative size-10 rounded-xl border-[1.5px] border-white flex items-center justify-center">
+          <img src="assets/img/icon-bell-putih.svg" alt="" width="20" height="20" />
+          <span class="absolute left-[24.5px] -top-[7.5px] size-5 rounded-[10px] bg-red border-2 border-white flex items-center justify-center text-[11px] font-extrabold text-white">1</span>
+        </button>
+        <a href="akun.html" aria-label="Akun" class="relative size-10 rounded-[20px] bg-abu overflow-hidden">
+          <img src="assets/img/avatar-akun.svg" alt="" width="32" height="32" class="absolute left-1 top-2" />
+        </a>
+      </div>
+    </header>
+
+    <section class="relative flex-1 flex flex-col gap-3.5 px-5 pt-5 pb-6">
+      <div class="flex flex-col gap-1.5 text-white">
+        <h1 class="text-[26px] font-extrabold tracking-[-0.26px]">Kuis Minggu 1</h1>
+        <p class="text-[15px] leading-[1.5]">Belajar sedikit demi sedikit, kamu pasti bisa!</p>
+      </div>
+
+      <div class="bg-white border border-line rounded-[22px] p-[18px] flex flex-col gap-3.5">
+        <div class="flex items-center justify-between text-[13px] font-bold whitespace-nowrap">
+          <p class="text-ink-2">Soal 3 dari 10</p>
+          <p class="text-teal-dark">Skor: <span>2</span> benar</p>
+        </div>
+        <div class="flex gap-[5px]" aria-hidden="true">
+          <div class="flex-1 h-1.5 rounded-[3px] bg-teal"></div>
+          <div class="flex-1 h-1.5 rounded-[3px] bg-teal"></div>
+          <div class="flex-1 h-1.5 rounded-[3px] bg-orange"></div>
+          <div class="flex-1 h-1.5 rounded-[3px] bg-cream"></div>
+          <div class="flex-1 h-1.5 rounded-[3px] bg-cream"></div>
+          <div class="flex-1 h-1.5 rounded-[3px] bg-cream"></div>
+          <div class="flex-1 h-1.5 rounded-[3px] bg-cream"></div>
+          <div class="flex-1 h-1.5 rounded-[3px] bg-cream"></div>
+          <div class="flex-1 h-1.5 rounded-[3px] bg-cream"></div>
+          <div class="flex-1 h-1.5 rounded-[3px] bg-cream"></div>
+        </div>
+
+        <h2 class="text-[20px] font-extrabold leading-[1.35]">Manakah contoh tindakan yang membantu menghemat energi saat beraktivitas?</h2>
+
+        <div class="flex flex-col gap-3.5" role="radiogroup" aria-label="Pilihan jawaban" data-pilihan data-kunci="B">
+          <button type="button" role="radio" aria-checked="false" data-opsi="A" class="w-full text-left flex items-center gap-3 p-3.5 rounded-2xl border-2 border-line bg-white">
+            <span data-huruf class="size-9 shrink-0 rounded-[10px] bg-cream flex items-center justify-center text-[15px] font-extrabold">A</span>
+            <span class="flex-1 text-[15px] leading-[1.45]">Menyelesaikan semua pekerjaan berat dalam satu waktu.</span>
+            <img src="assets/img/icon-check.svg" alt="" width="22" height="22" data-cek class="hidden shrink-0" />
+          </button>
+          <button type="button" role="radio" aria-checked="true" data-opsi="B" class="w-full text-left flex items-center gap-3 p-3.5 rounded-2xl border-2 border-teal bg-teal-soft">
+            <span data-huruf class="size-9 shrink-0 rounded-[10px] bg-teal text-white flex items-center justify-center text-[15px] font-extrabold">B</span>
+            <span class="flex-1 text-[15px] leading-[1.45]">Memprioritaskan pekerjaan penting dan meminta bantuan jika diperlukan.</span>
+            <img src="assets/img/icon-check.svg" alt="" width="22" height="22" data-cek class="shrink-0" />
+          </button>
+          <button type="button" role="radio" aria-checked="false" data-opsi="C" class="w-full text-left flex items-center gap-3 p-3.5 rounded-2xl border-2 border-line bg-white">
+            <span data-huruf class="size-9 shrink-0 rounded-[10px] bg-cream flex items-center justify-center text-[15px] font-extrabold">C</span>
+            <span class="flex-1 text-[15px] leading-[1.45]">Mengurangi waktu istirahat agar lebih banyak pekerjaan selesai.</span>
+            <img src="assets/img/icon-check.svg" alt="" width="22" height="22" data-cek class="hidden shrink-0" />
+          </button>
+          <button type="button" role="radio" aria-checked="false" data-opsi="D" class="w-full text-left flex items-center gap-3 p-3.5 rounded-2xl border-2 border-line bg-white">
+            <span data-huruf class="size-9 shrink-0 rounded-[10px] bg-cream flex items-center justify-center text-[15px] font-extrabold">D</span>
+            <span class="flex-1 text-[15px] leading-[1.45]">Tetap berdiri lama meskipun tubuh mulai terasa lelah.</span>
+            <img src="assets/img/icon-check.svg" alt="" width="22" height="22" data-cek class="hidden shrink-0" />
+          </button>
+        </div>
+
+        <!-- Umpan balik -->
+        <div data-umpan="benar" aria-live="polite" class="bg-teal-soft rounded-[14px] p-3.5 flex items-start gap-2.5">
+          <img src="assets/img/icon-okc.svg" alt="" width="20" height="20" class="shrink-0 mt-0.5" />
+          <p class="flex-1 text-[14px] leading-[1.5]"><span class="font-extrabold">Tepat sekali!</span> Ini prinsip Prioritizing: dahulukan yang penting, minta bantuan untuk yang berat.</p>
+        </div>
+        <div data-umpan="salah" aria-live="polite" class="hidden bg-red-soft rounded-[14px] p-3.5">
+          <p class="text-[14px] leading-[1.5] text-red-dark"><span class="font-extrabold">Belum tepat.</span> Jawaban yang benar adalah B: dahulukan yang penting, minta bantuan untuk yang berat.</p>
+        </div>
+
+        <a href="kuis-hasil.html" class="h-14 rounded-2xl bg-red text-white text-[18px] font-bold flex items-center justify-center px-7 hover:brightness-95 transition">Soal berikutnya</a>
+      </div>
+
+      <div class="bg-lavender-soft rounded-[18px] p-4 flex flex-col gap-1">
+        <p class="text-[15px] font-extrabold">Tidak perlu terburu-buru</p>
+        <p class="text-[13px] leading-[1.5]">Kuis ini tanpa batas waktu. Anda bisa berhenti dan melanjutkan kapan saja.</p>
+      </div>
+    </section>
+
+    <!-- Navigasi Bawah HP (aktif: Kuis) -->
+    <nav class="sticky bottom-0 z-10 h-[84px] bg-white border-t border-line flex items-center px-2.5 pt-2 pb-[18px]">
+      <a href="dashboard.html" class="flex-1 flex flex-col items-center gap-1 py-2 rounded-2xl">
+        <img src="assets/img/icon-home.svg" alt="" width="24" height="24" />
+        <span class="text-[11px] font-semibold text-ink-2">Beranda</span>
+      </a>
+      <a href="belajar.html" class="flex-1 flex flex-col items-center gap-1 py-2 rounded-2xl">
+        <img src="assets/img/icon-book.svg" alt="" width="24" height="24" />
+        <span class="text-[11px] font-semibold text-ink-2">Belajar</span>
+      </a>
+      <a href="kuis.html" aria-current="page" class="flex-1 flex flex-col items-center gap-1 py-2 rounded-2xl bg-teal-soft">
+        <img src="assets/img/icon-trophy-aktif.svg" alt="" width="24" height="24" />
+        <span class="text-[11px] font-bold text-teal-dark">Kuis</span>
+      </a>
+      <a href="bantuan.html" class="flex-1 flex flex-col items-center gap-1 py-2 rounded-2xl">
+        <img src="assets/img/icon-help.svg" alt="" width="24" height="24" />
+        <span class="text-[11px] font-semibold text-ink-2">Bantuan</span>
+      </a>
+    </nav>
+  </main>
+
+  <!-- Web-08 Kuis 1 - Pilihan ganda (Website · Desktop, >= 1024px) -->
+  <div class="web-frame web-skala hidden lg:flex items-stretch bg-latar leading-[normal]">
+    <!-- Sidebar · aktif: Kuis -->
+    <nav class="web-sidebar shrink-0 w-[104px] bg-white border-r border-line flex flex-col items-center px-2.5 py-6" aria-label="Navigasi utama">
+      <div class="flex flex-col gap-2 items-center w-full">
+        <a href="dashboard.html" class="pb-5" aria-label="FatiCare"><img src="assets/img/web/pita-kanker-sidebar.svg" alt="" width="30" height="42" /></a>
+        <a href="dashboard.html" class="w-full flex flex-col items-center gap-1.5 px-0.5 py-3 rounded-2xl hover:bg-cream transition">
+          <img src="assets/img/web/icon-home.svg" alt="" width="26" height="26" />
+          <span class="text-xs font-semibold text-ink-2">Dashboard</span>
+        </a>
+        <a href="belajar.html" class="w-full flex flex-col items-center gap-1.5 px-0.5 py-3 rounded-2xl hover:bg-cream transition">
+          <img src="assets/img/web/icon-book.svg" alt="" width="26" height="26" />
+          <span class="text-xs font-semibold text-ink-2">Belajar</span>
+        </a>
+        <a href="kuis.html" aria-current="page" class="w-full flex flex-col items-center gap-1.5 px-0.5 py-3 rounded-2xl bg-teal-soft">
+          <img src="assets/img/web/icon-trophy-aktif.svg" alt="" width="26" height="26" />
+          <span class="text-xs font-semibold text-teal-dark">Kuis</span>
+        </a>
+        <a href="bantuan.html" class="w-full flex flex-col items-center gap-1.5 px-0.5 py-3 rounded-2xl hover:bg-cream transition">
+          <img src="assets/img/web/icon-help.svg" alt="" width="26" height="26" />
+          <span class="text-xs font-semibold text-ink-2">Bantuan</span>
+        </a>
+        <a href="akun.html" class="w-full flex flex-col items-center gap-1.5 px-0.5 py-3 rounded-2xl hover:bg-cream transition">
+          <img src="assets/img/web/icon-user.svg" alt="" width="26" height="26" />
+          <span class="text-xs font-semibold text-ink-2">Akun</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- Konten utama -->
+    <div class="relative flex-1 min-w-0 flex flex-col gap-6 px-6 xl:px-10 py-9">
+      <div class="absolute inset-x-0 top-0 h-[158px] bg-red rounded-b-[32px]" aria-hidden="true"></div>
+
+      <!-- Judul halaman -->
+      <div class="relative flex flex-col gap-1.5 text-white">
+        <h1 class="text-[30px] xl:text-[34px] font-extrabold tracking-[-0.34px]">Kuis Minggu 1</h1>
+        <p class="text-base xl:text-[17px]">Belajar sedikit demi sedikit, kamu pasti bisa!</p>
+      </div>
+
+      <!-- Area kuis -->
+      <div class="relative flex items-stretch gap-5 xl:gap-6">
+        <!-- Kartu soal -->
+        <div class="flex-1 min-w-0 bg-white border border-line rounded-[26px] px-7 xl:px-11 py-8 xl:py-9 flex flex-col gap-5">
+          <div class="flex items-center justify-between gap-4">
+            <p class="text-[15px] font-bold text-ink-2 whitespace-nowrap">Soal 3 dari 10</p>
+            <div class="flex gap-1.5" aria-hidden="true">
+              <div class="h-2 w-5 xl:w-7 rounded bg-teal"></div>
+              <div class="h-2 w-5 xl:w-7 rounded bg-teal"></div>
+              <div class="h-2 w-5 xl:w-7 rounded bg-orange"></div>
+              <div class="h-2 w-5 xl:w-7 rounded bg-cream"></div>
+              <div class="h-2 w-5 xl:w-7 rounded bg-cream"></div>
+              <div class="h-2 w-5 xl:w-7 rounded bg-cream"></div>
+              <div class="h-2 w-5 xl:w-7 rounded bg-cream"></div>
+              <div class="h-2 w-5 xl:w-7 rounded bg-cream"></div>
+              <div class="h-2 w-5 xl:w-7 rounded bg-cream"></div>
+              <div class="h-2 w-5 xl:w-7 rounded bg-cream"></div>
+            </div>
+          </div>
+
+          <h2 class="max-w-[760px] text-[24px] xl:text-[26px] font-extrabold leading-[1.35]">Manakah contoh tindakan yang membantu menghemat energi saat beraktivitas?</h2>
+
+          <div class="flex flex-col gap-5" role="radiogroup" aria-label="Pilihan jawaban" data-pilihan data-kunci="B">
+            <button type="button" role="radio" aria-checked="false" data-opsi="A" class="w-full text-left flex items-center gap-4 px-5 py-[18px] rounded-[18px] border-2 border-line bg-white">
+              <span data-huruf class="size-10 shrink-0 rounded-xl bg-cream flex items-center justify-center text-base font-extrabold">A</span>
+              <span class="flex-1 min-w-0 text-[17px] leading-[1.45]">Menyelesaikan semua pekerjaan berat dalam satu waktu.</span>
+              <img data-cek src="assets/img/icon-check.svg" alt="" width="26" height="26" class="hidden shrink-0" />
+            </button>
+            <button type="button" role="radio" aria-checked="true" data-opsi="B" class="w-full text-left flex items-center gap-4 px-5 py-[18px] rounded-[18px] border-2 border-teal bg-teal-soft">
+              <span data-huruf class="size-10 shrink-0 rounded-xl bg-teal text-white flex items-center justify-center text-base font-extrabold">B</span>
+              <span class="flex-1 min-w-0 text-[17px] leading-[1.45]">Memprioritaskan pekerjaan penting dan meminta bantuan jika diperlukan.</span>
+              <img data-cek src="assets/img/icon-check.svg" alt="" width="26" height="26" class="shrink-0" />
+            </button>
+            <button type="button" role="radio" aria-checked="false" data-opsi="C" class="w-full text-left flex items-center gap-4 px-5 py-[18px] rounded-[18px] border-2 border-line bg-white">
+              <span data-huruf class="size-10 shrink-0 rounded-xl bg-cream flex items-center justify-center text-base font-extrabold">C</span>
+              <span class="flex-1 min-w-0 text-[17px] leading-[1.45]">Mengurangi waktu istirahat agar lebih banyak pekerjaan selesai.</span>
+              <img data-cek src="assets/img/icon-check.svg" alt="" width="26" height="26" class="hidden shrink-0" />
+            </button>
+            <button type="button" role="radio" aria-checked="false" data-opsi="D" class="w-full text-left flex items-center gap-4 px-5 py-[18px] rounded-[18px] border-2 border-line bg-white">
+              <span data-huruf class="size-10 shrink-0 rounded-xl bg-cream flex items-center justify-center text-base font-extrabold">D</span>
+              <span class="flex-1 min-w-0 text-[17px] leading-[1.45]">Tetap berdiri lama meskipun tubuh mulai terasa lelah.</span>
+              <img data-cek src="assets/img/icon-check.svg" alt="" width="26" height="26" class="hidden shrink-0" />
+            </button>
+          </div>
+
+          <!-- Umpan balik -->
+          <div data-umpan="benar" aria-live="polite" class="bg-teal-soft rounded-[18px] px-5 py-4 flex items-start gap-3">
+            <img src="assets/img/icon-okc.svg" alt="" width="22" height="22" class="shrink-0 mt-0.5" />
+            <p class="flex-1 min-w-0 text-base leading-[1.5]"><span class="font-extrabold">Tepat sekali!</span> Ini prinsip Prioritizing: dahulukan yang penting, minta bantuan untuk yang berat.</p>
+          </div>
+          <div data-umpan="salah" aria-live="polite" class="hidden bg-red-soft rounded-[18px] px-5 py-4">
+            <p class="text-base leading-[1.5] text-red-dark"><span class="font-extrabold">Belum tepat.</span> Jawaban yang benar adalah B: dahulukan yang penting, minta bantuan untuk yang berat.</p>
+          </div>
+
+          <div class="flex-1"></div>
+          <div class="flex justify-end">
+            <a href="kuis-hasil.html" class="h-14 px-7 rounded-2xl bg-red text-lg font-bold text-white flex items-center justify-center hover:brightness-95 transition">Soal berikutnya</a>
+          </div>
+        </div>
+
+        <!-- Panel samping -->
+        <aside class="shrink-0 w-[260px] xl:w-[320px] self-start flex flex-col gap-4">
+          <div class="bg-lavender-soft rounded-[22px] p-5 xl:p-[22px] flex flex-col gap-1.5">
+            <p class="text-lg xl:text-xl font-extrabold">Tidak perlu terburu-buru</p>
+            <p class="text-[15px] leading-[1.5]">Kuis ini tanpa batas waktu. Anda bisa berhenti dan melanjutkan kapan saja.</p>
+          </div>
+          <div class="bg-[#feeee8] rounded-[22px] p-5 xl:p-[22px] flex flex-col gap-1.5 font-extrabold">
+            <p class="text-lg xl:text-xl">Skor sementara</p>
+            <p><span class="text-[40px] xl:text-[44px]">2</span><span class="text-xl"> / 2 benar</span></p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Pilihan ganda: ketuk opsi -> tandai terpilih, cek benar/salah, tampilkan umpan balik.
+    // Berlaku untuk tampilan HP dan Web: tiap [data-pilihan] di-scope ke kartu soalnya sendiri.
+    document.querySelectorAll('[data-pilihan]').forEach(function (grup) {
+      var kunci = grup.dataset.kunci;
+      var kartu = grup.parentElement;
+      var opsi = grup.querySelectorAll('[data-opsi]');
+      var benar = kartu.querySelector('[data-umpan="benar"]');
+      var salah = kartu.querySelector('[data-umpan="salah"]');
+
+      function gaya(el, state) {
+        var huruf = el.querySelector('[data-huruf]');
+        var cek = el.querySelector('[data-cek]');
+        el.classList.remove('border-line', 'bg-white', 'border-teal', 'bg-teal-soft', 'border-red', 'bg-red-soft');
+        huruf.classList.remove('bg-cream', 'bg-teal', 'bg-red', 'text-white');
+        cek.classList.add('hidden');
+        el.setAttribute('aria-checked', state === 'netral' ? 'false' : 'true');
+        if (state === 'benar') {
+          el.classList.add('border-teal', 'bg-teal-soft');
+          huruf.classList.add('bg-teal', 'text-white');
+          cek.classList.remove('hidden');
+        } else if (state === 'salah') {
+          el.classList.add('border-red', 'bg-red-soft');
+          huruf.classList.add('bg-red', 'text-white');
+        } else {
+          el.classList.add('border-line', 'bg-white');
+          huruf.classList.add('bg-cream');
+        }
+      }
+
+      grup.addEventListener('click', function (e) {
+        var el = e.target.closest('[data-opsi]');
+        if (!el) return;
+        var ok = el.dataset.opsi === kunci;
+        opsi.forEach(function (o) {
+          gaya(o, o === el ? (ok ? 'benar' : 'salah') : 'netral');
+        });
+        benar.classList.toggle('hidden', !ok);
+        salah.classList.toggle('hidden', ok);
+      });
+    });
+  </script>
+</body>
+</html>

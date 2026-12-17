@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="icon/star" clip-path="url(#clip0_0_91)">
+<path id="Vector" d="M10 19.1667C15.0626 19.1667 19.1667 15.0626 19.1667 10C19.1667 4.93739 15.0626 0.833334 10 0.833334C4.93739 0.833334 0.833334 4.93739 0.833334 10C0.833334 15.0626 4.93739 19.1667 10 19.1667Z" fill="#F8DE22"/>
+<path id="Vector_2" d="M10 5.41667L11.4167 8.33333L14.5833 8.75L12.25 10.9167L12.8333 14.0833L10 12.5833L7.16667 14.0833L7.75 10.9167L5.41667 8.75L8.58333 8.33333L10 5.41667Z" fill="white"/>
+</g>
+<defs>
+<clipPath id="clip0_0_91">
+<rect width="20" height="20" fill="white"/>
+</clipPath>
+</defs>
+</svg>

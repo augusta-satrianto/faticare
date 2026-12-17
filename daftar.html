@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Daftar · FatiCare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="assets/css/app.css" />
+</head>
+<body class="bg-latar font-sans text-ink">
+  <!-- HP-02 Daftar -->
+  <main class="hp-frame bg-red flex flex-col lg:hidden">
+    <header class="relative h-[276px] -mb-7 shrink-0 overflow-hidden">
+      <img src="assets/img/daftar-ilustrasi-header.svg" alt="" width="200" height="220" class="absolute left-[196px] top-[50px] w-[200px] h-[220px]" />
+      <a href="index.html" aria-label="Kembali" class="absolute left-6 top-[58px] size-[26px]">
+        <img src="assets/img/daftar-icon-back.svg" alt="" width="26" height="26" class="size-full" />
+      </a>
+      <h1 class="absolute left-6 top-[106px] text-[38px] font-extrabold text-white whitespace-nowrap">Daftar</h1>
+      <p class="absolute left-6 top-[162px] w-[186px] text-[15px] font-semibold leading-[1.5] text-white">Buat akun untuk mulai mengelola lelahmu bersama FatiCare.</p>
+    </header>
+
+    <form action="dashboard.html" method="get" data-form-daftar class="relative flex-1 flex flex-col gap-3.5 bg-white rounded-t-[28px] px-6 pt-[30px] pb-6">
+      <div class="flex flex-col gap-2">
+        <label for="hp-nama" class="text-sm font-semibold">Nama lengkap</label>
+        <div class="flex items-center gap-3 h-[54px] px-4 bg-white border-[1.5px] border-line rounded-[14px] focus-within:border-teal transition">
+          <img src="assets/img/daftar-icon-user.svg" alt="" width="20" height="20" class="size-5 shrink-0" />
+          <input id="hp-nama" name="nama" type="text" autocomplete="name" required placeholder="Masukkan nama lengkap" class="flex-1 min-w-0 bg-transparent outline-none text-[15px] text-ink placeholder:text-ink-2/80" />
+        </div>
+      </div>
+      <div class="flex flex-col gap-2">
+        <label for="hp-telepon" class="text-sm font-semibold">Nomor HP</label>
+        <div class="flex items-center gap-3 h-[54px] px-4 bg-white border-[1.5px] border-line rounded-[14px] focus-within:border-teal transition">
+          <img src="assets/img/daftar-icon-phone.svg" alt="" width="20" height="20" class="size-5 shrink-0" />
+          <input id="hp-telepon" name="telepon" type="tel" inputmode="tel" autocomplete="tel" required placeholder="Masukkan nomor HP" class="flex-1 min-w-0 bg-transparent outline-none text-[15px] text-ink placeholder:text-ink-2/80" />
+        </div>
+      </div>
+      <div class="flex flex-col gap-2" data-sandi>
+        <label for="hp-sandi" class="text-sm font-semibold">Kata sandi</label>
+        <div class="flex items-center gap-3 h-[54px] px-4 bg-white border-[1.5px] border-line rounded-[14px] focus-within:border-teal transition">
+          <img src="assets/img/daftar-icon-lock.svg" alt="" width="20" height="20" class="size-5 shrink-0" />
+          <input id="hp-sandi" name="sandi" type="password" autocomplete="new-password" minlength="6" required placeholder="Buat kata sandi (min. 6 karakter)" data-sandi-utama class="flex-1 min-w-0 bg-transparent outline-none text-[15px] text-ink placeholder:text-ink-2/80" />
+          <button type="button" data-toggle-sandi aria-label="Tampilkan kata sandi" aria-pressed="false" class="shrink-0 size-5">
+            <img src="assets/img/daftar-icon-eyeoff.svg" data-ikon-lain="assets/img/web/daftar-icon-eye.svg" alt="" width="20" height="20" class="size-full" />
+          </button>
+        </div>
+      </div>
+      <div class="flex flex-col gap-2" data-sandi>
+        <label for="hp-konfirmasi" class="text-sm font-semibold">Konfirmasi kata sandi</label>
+        <div class="flex items-center gap-3 h-[54px] px-4 bg-white border-[1.5px] border-line rounded-[14px] focus-within:border-teal transition">
+          <img src="assets/img/daftar-icon-lock.svg" alt="" width="20" height="20" class="size-5 shrink-0" />
+          <input id="hp-konfirmasi" name="konfirmasi_sandi" type="password" autocomplete="new-password" minlength="6" required placeholder="Ulangi kata sandi" data-sandi-konfirmasi class="flex-1 min-w-0 bg-transparent outline-none text-[15px] text-ink placeholder:text-ink-2/80" />
+          <button type="button" data-toggle-sandi aria-label="Tampilkan kata sandi" aria-pressed="false" class="shrink-0 size-5">
+            <img src="assets/img/daftar-icon-eyeoff.svg" data-ikon-lain="assets/img/web/daftar-icon-eye.svg" alt="" width="20" height="20" class="size-full" />
+          </button>
+        </div>
+      </div>
+      <div class="flex items-start gap-2.5">
+        <input id="hp-setuju" name="setuju" type="checkbox" required class="appearance-none shrink-0 size-5 mt-px rounded-[5px] bg-white border-[1.5px] border-line bg-center bg-no-repeat cursor-pointer checked:bg-red checked:border-red checked:bg-[url('assets/img/icon-check-putih-12.svg')] focus-visible:outline focus-visible:outline-2 focus-visible:outline-teal" />
+        <label for="hp-setuju" class="flex-1 text-[13px] leading-[1.5] text-ink-2">
+          Saya setuju dengan <a href="#" class="font-bold text-red">Syarat Penggunaan</a> dan <a href="#" class="font-bold text-red">Kebijakan Privasi</a> FatiCare.
+        </label>
+      </div>
+      <button type="submit" class="shrink-0 h-14 rounded-[14px] bg-red text-white text-[17px] font-bold flex items-center justify-center hover:brightness-95 transition">Buat akun</button>
+      <p class="flex justify-center gap-1.5 text-[15px] whitespace-nowrap">
+        <span class="text-ink-2">Sudah punya akun?</span>
+        <a href="masuk.html" class="font-bold text-red">Masuk sekarang</a>
+      </p>
+    </form>
+  </main>
+
+  <!-- Web-02 Daftar (Website · Desktop, >= 1024px) -->
+  <div class="web-frame hidden lg:flex items-stretch bg-latar h-dvh overflow-hidden">
+    <!-- Panel ilustrasi -->
+    <section class="relative shrink-0 w-[46%] xl:w-[620px] bg-red overflow-hidden flex flex-col justify-between gap-[clamp(12px,3vh,32px)] px-12 xl:px-16 py-[clamp(24px,6.7vh,64px)] text-white">
+      <img src="assets/img/web/daftar-dekor-kuning.svg" alt="" width="260" height="260" class="absolute -right-[110px] -top-[110px] size-[clamp(160px,27vh,260px)] pointer-events-none" />
+      <img src="assets/img/web/daftar-dekor-titik.svg" alt="" width="30" height="30" class="absolute right-20 top-[19.8%] size-[30px] pointer-events-none" />
+      <img src="assets/img/web/daftar-dekor-biru.svg" alt="" width="160" height="160" class="absolute -left-[70px] -bottom-10 size-[clamp(100px,16.7vh,160px)] pointer-events-none" />
+
+      <a href="index.html" class="relative shrink-0 self-start flex flex-col gap-1.5">
+        <span class="flex items-center gap-2.5">
+          <img src="assets/img/web/daftar-pita-kanker.svg" alt="" width="34" height="48" class="h-[clamp(36px,5vh,47.6px)] w-auto" />
+          <span class="text-[28px] font-extrabold tracking-[-0.56px] whitespace-nowrap">FatiCare</span>
+        </span>
+        <span class="text-[13px] italic whitespace-nowrap">Care for Your Energy, Care for Your Life</span>
+      </a>
+
+      <div class="relative flex-1 min-h-0 flex items-center justify-center">
+        <img src="assets/img/web/daftar-ilustrasi.svg" alt="" width="400" height="440" class="max-w-full max-h-full w-auto h-auto object-contain" />
+      </div>
+
+      <div class="relative shrink-0 flex flex-col gap-[clamp(8px,2vh,20px)]">
+        <p class="max-w-[460px] text-[clamp(24px,4.6vh,44px)] font-extrabold leading-[1.15] tracking-[-0.44px]">Anda tidak sendirian.</p>
+        <p class="max-w-[460px] text-[clamp(14px,2vh,19px)] leading-[1.55]">Hampir 8 dari 10 pasien kemoterapi mengalami rasa lelah yang sama. Mari belajar mengelolanya bersama.</p>
+      </div>
+    </section>
+
+    <!-- Area form -->
+    <section class="flex-1 min-w-0 min-h-0 overflow-y-auto flex flex-col items-center px-8 py-[clamp(16px,5vh,48px)]">
+      <form action="dashboard.html" method="get" class="my-auto w-full max-w-[480px] flex flex-col gap-[clamp(10px,2.3vh,22px)]">
+        <h1 class="text-[clamp(28px,4.2vh,40px)] font-extrabold tracking-[-0.4px] leading-tight">Buat akun</h1>
+        <p class="text-[clamp(14px,1.8vh,17px)] leading-[1.5] text-ink-2">Cukup tiga data. Biodata lain bisa dilengkapi nanti.</p>
+        <div class="flex flex-col gap-[clamp(4px,0.8vh,8px)]">
+          <label for="web-nama" class="text-[clamp(14px,1.7vh,16px)] font-bold">Nama lengkap</label>
+          <input id="web-nama" name="nama" type="text" autocomplete="name" required placeholder="Contoh: Sari Wulandari" class="h-[clamp(44px,5.8vh,56px)] px-[18px] bg-white border-2 border-line rounded-[14px] outline-none focus:border-teal transition text-[clamp(15px,1.8vh,17px)] text-ink placeholder:text-ink-2" />
+        </div>
+        <div class="flex flex-col gap-[clamp(4px,0.8vh,8px)]">
+          <label for="web-telepon" class="text-[clamp(14px,1.7vh,16px)] font-bold">Nomor HP</label>
+          <input id="web-telepon" name="telepon" type="tel" inputmode="tel" autocomplete="tel" required placeholder="08xx xxxx xxxx" class="h-[clamp(44px,5.8vh,56px)] px-[18px] bg-white border-2 border-line rounded-[14px] outline-none focus:border-teal transition text-[clamp(15px,1.8vh,17px)] text-ink placeholder:text-ink-2" />
+        </div>
+        <div class="flex flex-col gap-[clamp(4px,0.8vh,8px)]" data-sandi>
+          <label for="web-sandi" class="text-[clamp(14px,1.7vh,16px)] font-bold">Buat kata sandi</label>
+          <div class="flex items-center gap-3 h-[clamp(44px,5.8vh,56px)] px-[18px] bg-white border-2 border-line rounded-[14px] focus-within:border-teal transition">
+            <input id="web-sandi" name="sandi" type="password" autocomplete="new-password" minlength="6" required placeholder="Minimal 6 karakter" class="flex-1 min-w-0 h-full bg-transparent outline-none text-[clamp(15px,1.8vh,17px)] text-ink placeholder:text-ink-2" />
+            <button type="button" data-toggle-sandi aria-label="Tampilkan kata sandi" aria-pressed="false" class="shrink-0 size-[22px]">
+              <img src="assets/img/web/daftar-icon-eye.svg" data-ikon-lain="assets/img/daftar-icon-eyeoff.svg" alt="" width="22" height="22" class="size-full" />
+            </button>
+          </div>
+        </div>
+        <button type="submit" class="shrink-0 h-[clamp(44px,5.8vh,56px)] px-7 rounded-[14px] bg-red text-white text-[clamp(16px,1.9vh,18px)] font-bold flex items-center justify-center hover:brightness-95 transition">Buat akun</button>
+        <p class="flex justify-center gap-1.5 text-[clamp(14px,1.7vh,16px)] whitespace-nowrap">
+          <span class="text-ink-2">Sudah punya akun?</span>
+          <a href="masuk.html" class="font-bold text-red hover:underline">Masuk</a>
+        </p>
+      </form>
+    </section>
+  </div>
+
+  <script>
+    // Tampil/sembunyi kata sandi (berlaku untuk tampilan HP & Website).
+    document.querySelectorAll('[data-toggle-sandi]').forEach(function (tombol) {
+      tombol.addEventListener('click', function () {
+        var input = tombol.closest('[data-sandi]').querySelector('input');
+        var ikon = tombol.querySelector('img');
+        var tampil = input.type === 'password';
+        input.type = tampil ? 'text' : 'password';
+        tombol.setAttribute('aria-pressed', String(tampil));
+        tombol.setAttribute('aria-label', tampil ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+        var lain = ikon.getAttribute('data-ikon-lain');
+        ikon.setAttribute('data-ikon-lain', ikon.getAttribute('src'));
+        ikon.setAttribute('src', lain);
+      });
+    });
+
+    // Konfirmasi kata sandi harus sama (tampilan HP).
+    document.querySelectorAll('[data-form-daftar]').forEach(function (form) {
+      var utama = form.querySelector('[data-sandi-utama]');
+      var konfirmasi = form.querySelector('[data-sandi-konfirmasi]');
+      function cek() {
+        konfirmasi.setCustomValidity(konfirmasi.value && konfirmasi.value !== utama.value ? 'Kata sandi tidak sama.' : '');
+      }
+      utama.addEventListener('input', cek);
+      konfirmasi.addEventListener('input', cek);
+    });
+  </script>
+</body>
+</html>

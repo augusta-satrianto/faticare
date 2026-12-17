@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Masuk · FatiCare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="assets/css/app.css" />
+</head>
+<body class="bg-latar font-sans text-ink">
+  <!-- HP-01 Masuk -->
+  <main class="hp-frame bg-teal flex flex-col lg:hidden">
+    <header class="relative shrink-0 h-[300px] -mb-7 overflow-hidden bg-teal">
+      <img src="assets/img/masuk-ilustrasi-header.svg" alt="" width="200" height="220" class="absolute right-[-22px] top-[74px] w-[200px] h-[220px]" />
+      <a href="index.html" aria-label="Kembali" class="absolute left-6 top-[58px] size-[26px]">
+        <img src="assets/img/masuk-icon-back.svg" alt="" width="26" height="26" class="size-full" />
+      </a>
+      <h1 class="absolute left-6 top-[106px] text-[38px] font-extrabold text-white">Masuk</h1>
+      <p class="absolute left-6 top-[162px] w-[176px] text-[15px] font-semibold leading-[1.5] text-white">Selamat datang kembali! Yuk, lanjutkan pendampinganmu.</p>
+    </header>
+
+    <form action="dashboard.html" method="get" class="relative flex-1 flex flex-col gap-4 bg-white rounded-t-[28px] px-6 pt-[30px] pb-6">
+      <div class="flex flex-col gap-2">
+        <label for="hp-nama" class="text-sm font-semibold">Nama lengkap</label>
+        <div class="h-[54px] flex items-center gap-3 px-4 rounded-[14px] bg-white border-[1.5px] border-line focus-within:border-teal transition">
+          <img src="assets/img/masuk-icon-user.svg" alt="" width="20" height="20" class="size-5 shrink-0" />
+          <input id="hp-nama" name="nama" type="text" required autocomplete="username" placeholder="Masukkan nama lengkap" class="flex-1 min-w-0 h-full bg-transparent outline-none text-[15px] text-ink placeholder:text-ink-2/80" />
+        </div>
+      </div>
+      <div class="flex flex-col gap-2" data-field-sandi>
+        <label for="hp-sandi" class="text-sm font-semibold">Kata sandi</label>
+        <div class="h-[54px] flex items-center gap-3 px-4 rounded-[14px] bg-white border-[1.5px] border-line focus-within:border-teal transition">
+          <img src="assets/img/masuk-icon-lock.svg" alt="" width="20" height="20" class="size-5 shrink-0" />
+          <input id="hp-sandi" name="sandi" type="password" required autocomplete="current-password" placeholder="Masukkan kata sandi" class="flex-1 min-w-0 h-full bg-transparent outline-none text-[15px] text-ink placeholder:text-ink-2/80" />
+          <button type="button" data-toggle-sandi aria-label="Tampilkan kata sandi" aria-pressed="false" class="shrink-0 size-5">
+            <img src="assets/img/masuk-icon-eyeoff.svg" alt="" width="20" height="20" class="size-full" data-ikon-sembunyi="assets/img/masuk-icon-eyeoff.svg" data-ikon-tampil="assets/img/web/masuk-icon-eye.svg" />
+          </button>
+        </div>
+      </div>
+      <div class="flex justify-end">
+        <a href="#" class="text-sm font-bold text-teal-dark">Lupa kata sandi?</a>
+      </div>
+      <button type="submit" class="shrink-0 h-14 rounded-[14px] bg-teal text-white text-[17px] font-bold hover:brightness-95 transition">Masuk</button>
+      <div class="flex items-center gap-2">
+        <img src="assets/img/masuk-icon-shield.svg" alt="" width="16" height="16" class="size-4 shrink-0" />
+        <p class="flex-1 text-xs leading-[1.5] text-ink-2">Demi keamanan data kesehatan Anda, Anda perlu masuk ulang setiap membuka aplikasi.</p>
+      </div>
+      <div class="flex-1"></div>
+      <p class="flex justify-center gap-1.5 text-[15px] whitespace-nowrap">
+        <span class="text-ink-2">Belum punya akun?</span>
+        <a href="daftar.html" class="font-bold text-teal-dark">Daftar sekarang</a>
+      </p>
+    </form>
+  </main>
+
+  <!-- Web-01 Masuk (Website · Desktop, >= 1024px) -->
+  <div class="web-frame hidden lg:flex items-stretch bg-latar h-dvh overflow-hidden">
+    <!-- Panel ilustrasi -->
+    <section class="relative shrink-0 w-[46%] xl:w-[620px] bg-teal overflow-hidden flex flex-col justify-between gap-[clamp(12px,3vh,32px)] px-12 xl:px-16 py-[clamp(24px,6.7vh,64px)]">
+      <div aria-hidden="true" class="absolute right-[-110px] top-[-110px] size-[clamp(160px,27vh,260px)] rounded-full bg-lavender"></div>
+      <div aria-hidden="true" class="absolute right-20 top-[clamp(110px,19.8vh,190px)] size-[30px] rounded-full bg-white"></div>
+      <div aria-hidden="true" class="absolute left-[-70px] bottom-[-40px] size-[clamp(100px,16.7vh,160px)] rounded-full bg-orange"></div>
+
+      <a href="index.html" class="relative shrink-0 self-start flex flex-col gap-1.5 text-white">
+        <span class="flex items-center gap-2.5">
+          <img src="assets/img/web/masuk-pita-kanker.svg" alt="" width="34" height="48" class="h-[clamp(34px,5vh,47.6px)] w-auto" />
+          <span class="text-[clamp(22px,2.9vh,28px)] font-extrabold tracking-[-0.56px]">FatiCare</span>
+        </span>
+        <span class="text-[13px] italic">Care for Your Energy, Care for Your Life</span>
+      </a>
+
+      <div class="relative flex-1 min-h-0 flex items-center justify-center">
+        <img src="assets/img/web/masuk-ilustrasi.svg" alt="" width="400" height="440" class="max-w-full max-h-full w-auto h-auto object-contain" />
+      </div>
+
+      <div class="relative shrink-0 flex flex-col gap-[clamp(8px,2vh,20px)] text-white">
+        <p class="max-w-[10.5em] text-[clamp(24px,4.6vh,44px)] font-extrabold leading-[1.15] tracking-[-0.44px]">Kenali tubuh Anda. Kelola energi Anda.</p>
+        <p class="max-w-[460px] text-[clamp(14px,2vh,19px)] leading-[1.55]">Pendamping digital untuk memahami dan mengelola rasa lelah selama kemoterapi.</p>
+      </div>
+    </section>
+
+    <!-- Area form -->
+    <section class="flex-1 min-w-0 min-h-0 overflow-y-auto flex flex-col items-center px-8 py-[clamp(16px,5vh,48px)]">
+      <form action="dashboard.html" method="get" class="my-auto w-full max-w-[480px] flex flex-col gap-[clamp(10px,2.3vh,22px)]">
+        <h1 class="text-[clamp(26px,4.2vh,40px)] font-extrabold tracking-[-0.4px] leading-tight">Masuk</h1>
+        <p class="text-[clamp(14px,1.8vh,17px)] leading-[1.5] text-ink-2">Selamat datang kembali. Isi nama lengkap dan kata sandi Anda.</p>
+        <div class="flex flex-col gap-[clamp(4px,0.8vh,8px)]">
+          <label for="web-nama" class="text-[clamp(14px,1.7vh,16px)] font-bold">Nama lengkap</label>
+          <input id="web-nama" name="nama" type="text" required autocomplete="username" placeholder="Masukkan nama lengkap" class="h-[clamp(44px,5.8vh,56px)] px-[18px] rounded-[14px] bg-white border-2 border-line outline-none focus:border-teal transition text-[clamp(15px,1.8vh,17px)] text-ink placeholder:text-ink-2/80" />
+        </div>
+        <div class="flex flex-col gap-[clamp(4px,0.8vh,8px)]" data-field-sandi>
+          <label for="web-sandi" class="text-[clamp(14px,1.7vh,16px)] font-bold">Kata sandi</label>
+          <div class="h-[clamp(44px,5.8vh,56px)] flex items-center gap-3 px-[18px] rounded-[14px] bg-white border-2 border-line focus-within:border-teal transition">
+            <input id="web-sandi" name="sandi" type="password" required autocomplete="current-password" placeholder="Masukkan kata sandi" class="flex-1 min-w-0 h-full bg-transparent outline-none text-[clamp(15px,1.8vh,17px)] text-ink placeholder:text-ink-2/80" />
+            <button type="button" data-toggle-sandi aria-label="Tampilkan kata sandi" aria-pressed="false" class="shrink-0 size-[22px]">
+              <img src="assets/img/web/masuk-icon-eye.svg" alt="" width="22" height="22" class="size-full" data-ikon-sembunyi="assets/img/web/masuk-icon-eye.svg" data-ikon-tampil="assets/img/masuk-icon-eyeoff.svg" />
+            </button>
+          </div>
+        </div>
+        <button type="submit" class="shrink-0 h-[clamp(44px,5.8vh,56px)] px-7 rounded-[14px] bg-teal text-white text-[clamp(16px,1.9vh,18px)] font-bold hover:brightness-95 transition">Masuk</button>
+        <div class="flex items-start gap-2.5 px-4 py-[clamp(8px,1.5vh,14px)] rounded-xl bg-paper border border-line">
+          <img src="assets/img/web/masuk-icon-info.svg" alt="" width="20" height="20" class="size-5 shrink-0" />
+          <p class="flex-1 text-[clamp(13px,1.6vh,15px)] leading-[1.5] text-ink-2">Demi keamanan data Anda, Anda perlu masuk kembali setiap kali membuka FatiCare.</p>
+        </div>
+        <p class="flex justify-center gap-1.5 text-[clamp(14px,1.7vh,16px)] whitespace-nowrap">
+          <span class="text-ink-2">Belum punya akun?</span>
+          <a href="daftar.html" class="font-bold text-teal-dark hover:underline">Daftar di sini</a>
+        </p>
+      </form>
+    </section>
+  </div>
+
+  <script>
+    // Tampil/sembunyi kata sandi (berlaku untuk tampilan HP dan Website).
+    document.querySelectorAll('[data-toggle-sandi]').forEach(function (tombol) {
+      tombol.addEventListener('click', function () {
+        var input = tombol.closest('[data-field-sandi]').querySelector('input');
+        var ikon = tombol.querySelector('img');
+        var tampil = input.type === 'password';
+        input.type = tampil ? 'text' : 'password';
+        ikon.src = tampil ? ikon.dataset.ikonTampil : ikon.dataset.ikonSembunyi;
+        tombol.setAttribute('aria-pressed', String(tampil));
+        tombol.setAttribute('aria-label', tampil ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi');
+      });
+    });
+  </script>
+</body>
+</html>

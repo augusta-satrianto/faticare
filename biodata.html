@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Biodata Pasien · FatiCare</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    // Di layar lebar (Website), biodata tampil sebagai dialog di atas Dashboard.
+    if (window.matchMedia('(min-width: 1024px)').matches) location.replace('dashboard.html#biodata');
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <link rel="stylesheet" href="assets/css/app.css" />
+</head>
+<body class="bg-latar font-sans text-ink">
+  <!-- HP-11 Biodata Pasien (bottom sheet di atas Dashboard) -->
+  <main class="hp-frame bg-latar relative flex flex-col lg:hidden">
+    <!-- Topbar HP · Putih (latar, tertutup overlay) -->
+    <header class="absolute inset-x-0 top-0 bg-white flex items-center justify-between pt-[14px] pb-3 px-5 border-b border-line">
+      <div class="flex items-center gap-2">
+        <img src="assets/img/pita-kanker-topbar.svg" alt="" width="22" height="31" />
+        <span class="text-2xl font-extrabold tracking-[-0.48px]"><span class="text-teal">Fati</span><span class="text-red">Care</span></span>
+      </div>
+      <div class="flex items-center gap-2.5">
+        <p class="text-base font-extrabold">09:41</p>
+        <div class="relative size-10 rounded-full bg-white border-[1.5px] border-line flex items-center justify-center">
+          <img src="assets/img/icon-bell.svg" alt="" width="20" height="20" />
+          <span class="absolute left-[24.5px] -top-[7.5px] size-5 rounded-[10px] bg-red border-2 border-white flex items-center justify-center text-[11px] font-extrabold text-white">1</span>
+        </div>
+        <div class="relative size-10 rounded-full bg-abu overflow-hidden">
+          <img src="assets/img/avatar-akun.svg" alt="" width="32" height="32" class="absolute left-1 top-2" />
+        </div>
+      </div>
+    </header>
+
+    <!-- Overlay: ketuk untuk menutup -->
+    <a href="dashboard.html" aria-label="Tutup" class="absolute inset-0 bg-ink/60"></a>
+
+    <!-- Bottom sheet biodata -->
+    <form action="dashboard.html" class="relative z-10 mt-14 flex-1 bg-white rounded-t-[28px] pt-2.5 pb-7 px-5 flex flex-col gap-3.5">
+      <div class="flex justify-center"><div class="h-[5px] w-11 rounded-[3px] bg-line"></div></div>
+
+      <div class="flex items-start justify-between">
+        <div class="flex flex-col gap-1">
+          <h1 class="text-[22px] font-extrabold">Biodata pasien</h1>
+          <p class="text-sm text-ink-2">Membantu perawat memahami kondisi Anda.</p>
+        </div>
+        <a href="dashboard.html" aria-label="Tutup"><img src="assets/img/icon-x.svg" alt="" width="24" height="24" /></a>
+      </div>
+
+      <label class="flex flex-col gap-2">
+        <span class="text-[15px] font-bold">Nama lengkap</span>
+        <input type="text" name="nama" value="Sari Wulandari" class="h-[52px] px-4 rounded-[14px] border-2 border-line bg-white text-base outline-none focus:border-teal" />
+      </label>
+
+      <div class="flex gap-3">
+        <label class="flex-1 min-w-0 flex flex-col gap-2">
+          <span class="text-[15px] font-bold">Usia</span>
+          <input type="text" name="usia" value="52 tahun" class="h-[52px] w-full px-4 rounded-[14px] border-2 border-line bg-white text-base outline-none focus:border-teal" />
+        </label>
+        <label class="flex-1 min-w-0 flex flex-col gap-2">
+          <span class="text-[15px] font-bold">Pejuang sejak</span>
+          <span class="relative">
+            <select name="sejak" class="appearance-none h-[52px] w-full pl-4 pr-10 rounded-[14px] border-2 border-line bg-white text-base outline-none focus:border-teal">
+              <option>1970</option><option>1971</option><option>1972</option><option>1973</option><option>1974</option><option>1975</option><option>1976</option><option>1977</option><option>1978</option><option>1979</option><option>1980</option><option>1981</option><option>1982</option><option>1983</option><option>1984</option><option>1985</option><option>1986</option><option>1987</option><option>1988</option><option>1989</option><option>1990</option><option>1991</option><option>1992</option><option>1993</option><option>1994</option><option>1995</option><option>1996</option><option>1997</option><option>1998</option><option>1999</option><option>2000</option><option>2001</option><option>2002</option><option>2003</option><option>2004</option><option>2005</option><option>2006</option><option>2007</option><option>2008</option><option>2009</option><option>2010</option><option>2011</option><option>2012</option><option>2013</option><option>2014</option><option>2015</option><option>2016</option><option>2017</option><option>2018</option><option>2019</option><option>2020</option><option>2021</option><option>2022</option><option>2023</option><option selected>2024</option><option>2025</option><option>2026</option>
+            </select>
+            <img src="assets/img/icon-chev-bawah.svg" alt="" width="20" height="20" class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" />
+          </span>
+        </label>
+      </div>
+
+      <fieldset class="flex flex-col gap-2">
+        <legend class="text-[15px] font-bold mb-2">Jenis kelamin</legend>
+        <div class="flex gap-2.5">
+          <label class="flex-1 cursor-pointer">
+            <input type="radio" name="kelamin" value="Laki-laki" class="peer sr-only" />
+            <span class="h-[52px] rounded-[14px] border-2 border-line bg-white flex items-center justify-center text-[15px] font-bold peer-checked:border-teal peer-checked:bg-teal-soft">Laki-laki</span>
+          </label>
+          <label class="flex-1 cursor-pointer">
+            <input type="radio" name="kelamin" value="Perempuan" class="peer sr-only" checked />
+            <span class="h-[52px] rounded-[14px] border-2 border-line bg-white flex items-center justify-center text-[15px] font-bold peer-checked:border-teal peer-checked:bg-teal-soft">Perempuan</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <label class="flex flex-col gap-2">
+        <span class="text-[15px] font-bold">Alamat</span>
+        <input type="text" name="alamat" value="Jl. Melati No. 12, Sleman, Yogyakarta" class="h-[52px] px-4 rounded-[14px] border-2 border-line bg-white text-base outline-none focus:border-teal" />
+      </label>
+
+      <!-- Judul: Kondisi kesehatan -->
+      <div class="flex flex-col gap-1">
+        <div class="h-px bg-line"></div>
+        <div class="h-1"></div>
+        <p class="text-[15px] font-bold">Kondisi kesehatan</p>
+        <p class="text-sm text-ink-2">Membantu perawat menyesuaikan pendampingan untuk Anda.</p>
+      </div>
+
+      <div class="flex gap-3">
+        <label class="flex-1 min-w-0 flex flex-col gap-2">
+          <span class="text-[15px] font-bold">Jenis kanker</span>
+          <span class="relative">
+            <select name="kanker" class="appearance-none h-[52px] w-full pl-4 pr-10 rounded-[14px] border-2 border-line bg-white text-base outline-none focus:border-teal">
+              <option selected>Payudara</option><option>Serviks</option><option>Ovarium</option><option>Paru</option><option>Kolorektal</option><option>Lainnya</option>
+            </select>
+            <img src="assets/img/icon-chev-bawah.svg" alt="" width="20" height="20" class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" />
+          </span>
+        </label>
+        <label class="flex-1 min-w-0 flex flex-col gap-2">
+          <span class="text-[15px] font-bold">Stadium</span>
+          <span class="relative">
+            <select name="stadium" class="appearance-none h-[52px] w-full pl-4 pr-10 rounded-[14px] border-2 border-line bg-white text-base outline-none focus:border-teal">
+              <option>Stadium I</option><option selected>Stadium II</option><option>Stadium III</option><option>Stadium IV</option>
+            </select>
+            <img src="assets/img/icon-chev-bawah.svg" alt="" width="20" height="20" class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" />
+          </span>
+        </label>
+      </div>
+
+      <label class="flex flex-col gap-2">
+        <span class="text-[15px] font-bold">Siklus kemoterapi ke-</span>
+        <span class="relative">
+          <select name="siklus" class="appearance-none h-[52px] w-full pl-4 pr-10 rounded-[14px] border-2 border-line bg-white text-base outline-none focus:border-teal">
+            <option>Siklus ke-1</option><option>Siklus ke-2</option><option selected>Siklus ke-3</option><option>Siklus ke-4</option><option>Siklus ke-5</option><option>Siklus ke-6</option>
+          </select>
+          <img src="assets/img/icon-chev-bawah.svg" alt="" width="20" height="20" class="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2" />
+        </span>
+      </label>
+
+      <!-- Tingkat fatigue 0–10 -->
+      <div class="flex flex-col gap-2.5" data-fatigue>
+        <div class="flex items-center justify-between">
+          <label for="fatigue" class="text-[15px] font-bold">Nilai fatigue saat pretest</label>
+          <span data-nilai-fatigue class="rounded-full bg-[#feeee8] px-2.5 py-1 text-[13px] font-bold text-orange-dark">6.00</span>
+        </div>
+        <div class="relative h-7">
+          <div class="absolute left-0 right-0 top-2.5 h-2 rounded bg-line"></div>
+          <div class="absolute left-0 top-2.5 h-2 rounded bg-teal" data-aktif style="width: 60%"></div>
+          <img src="assets/img/slider-knob.svg" alt="" width="40" height="40" data-knob class="pointer-events-none absolute -top-1 max-w-none" style="left: calc(60% - 20px)" />
+          <input id="fatigue" name="fatigue" type="range" data-input-fatigue min="0" max="10" step="1" value="6" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer" />
+        </div>
+        <div class="flex justify-between text-xs text-ink-2">
+          <span>0 Tidak lelah</span>
+          <span>Sangat lelah 10</span>
+        </div>
+      </div>
+
+      <!-- Judul: Informasi manajemen kelelahan -->
+      <div class="flex flex-col gap-1">
+        <div class="h-px bg-line"></div>
+        <div class="h-1"></div>
+        <p class="text-[15px] font-bold">Informasi manajemen kelelahan</p>
+        <p class="text-sm text-ink-2">Informasi yang sudah Anda terima sebelumnya.</p>
+      </div>
+
+      <fieldset class="flex flex-col gap-2">
+        <legend class="text-[15px] font-bold mb-2">Apakah Anda pernah mendapat informasi terkait manajemen kelelahan?</legend>
+        <div class="flex gap-2.5">
+          <label class="flex-1 cursor-pointer">
+            <input type="radio" name="pernah_info" value="Iya" class="peer sr-only" checked />
+            <span class="h-[52px] rounded-[14px] border-2 border-line bg-white flex items-center justify-center text-[15px] font-bold peer-checked:border-teal peer-checked:bg-teal-soft">Iya</span>
+          </label>
+          <label class="flex-1 cursor-pointer">
+            <input type="radio" name="pernah_info" value="Tidak" class="peer sr-only" />
+            <span class="h-[52px] rounded-[14px] border-2 border-line bg-white flex items-center justify-center text-[15px] font-bold peer-checked:border-teal peer-checked:bg-teal-soft">Tidak</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="flex flex-col gap-2" data-sumber-info>
+        <legend class="text-[15px] font-bold mb-2">Di mana Anda mendapatkan informasi terkait manajemen kelelahan?</legend>
+        <p class="text-xs text-ink-2">Centang sumber informasi yang sesuai.</p>
+        <div class="grid grid-cols-2 gap-2">
+          <label class="pilihan cursor-pointer">
+            <input type="checkbox" name="sumber" value="Tenaga kesehatan" class="peer sr-only" checked />
+            <span class="kotak-pilihan flex items-center gap-2.5 p-3 rounded-xl border-[1.5px] border-line bg-white peer-checked:border-2 peer-checked:p-[11.5px] peer-checked:border-teal peer-checked:bg-teal-soft">
+              <span class="centang size-5 rounded-[5px] border-[1.5px] border-abu bg-white flex items-center justify-center shrink-0"><img src="assets/img/icon-check-putih-12.svg" alt="" width="12" height="12" /></span>
+              <span class="text-sm font-semibold whitespace-nowrap">Tenaga kesehatan</span>
+            </span>
+          </label>
+          <label class="pilihan cursor-pointer">
+            <input type="checkbox" name="sumber" value="Sosial media" class="peer sr-only" />
+            <span class="kotak-pilihan flex items-center gap-2.5 p-3 rounded-xl border-[1.5px] border-line bg-white peer-checked:border-2 peer-checked:p-[11.5px] peer-checked:border-teal peer-checked:bg-teal-soft">
+              <span class="centang size-5 rounded-[5px] border-[1.5px] border-abu bg-white flex items-center justify-center shrink-0"><img src="assets/img/icon-check-putih-12.svg" alt="" width="12" height="12" /></span>
+              <span class="text-sm font-semibold whitespace-nowrap">Sosial media</span>
+            </span>
+          </label>
+          <label class="pilihan cursor-pointer">
+            <input type="checkbox" name="sumber" value="Saudara" class="peer sr-only" />
+            <span class="kotak-pilihan flex items-center gap-2.5 p-3 rounded-xl border-[1.5px] border-line bg-white peer-checked:border-2 peer-checked:p-[11.5px] peer-checked:border-teal peer-checked:bg-teal-soft">
+              <span class="centang size-5 rounded-[5px] border-[1.5px] border-abu bg-white flex items-center justify-center shrink-0"><img src="assets/img/icon-check-putih-12.svg" alt="" width="12" height="12" /></span>
+              <span class="text-sm font-semibold whitespace-nowrap">Saudara</span>
+            </span>
+          </label>
+          <label class="pilihan cursor-pointer">
+            <input type="checkbox" name="sumber" value="TV" class="peer sr-only" />
+            <span class="kotak-pilihan flex items-center gap-2.5 p-3 rounded-xl border-[1.5px] border-line bg-white peer-checked:border-2 peer-checked:p-[11.5px] peer-checked:border-teal peer-checked:bg-teal-soft">
+              <span class="centang size-5 rounded-[5px] border-[1.5px] border-abu bg-white flex items-center justify-center shrink-0"><img src="assets/img/icon-check-putih-12.svg" alt="" width="12" height="12" /></span>
+              <span class="text-sm font-semibold whitespace-nowrap">TV</span>
+            </span>
+          </label>
+          <label class="pilihan cursor-pointer">
+            <input type="checkbox" name="sumber" value="Keluarga" class="peer sr-only" />
+            <span class="kotak-pilihan flex items-center gap-2.5 p-3 rounded-xl border-[1.5px] border-line bg-white peer-checked:border-2 peer-checked:p-[11.5px] peer-checked:border-teal peer-checked:bg-teal-soft">
+              <span class="centang size-5 rounded-[5px] border-[1.5px] border-abu bg-white flex items-center justify-center shrink-0"><img src="assets/img/icon-check-putih-12.svg" alt="" width="12" height="12" /></span>
+              <span class="text-sm font-semibold whitespace-nowrap">Keluarga</span>
+            </span>
+          </label>
+          <label class="pilihan cursor-pointer">
+            <input type="checkbox" name="sumber" value="Lainnya" class="peer sr-only" />
+            <span class="kotak-pilihan flex items-center gap-2.5 p-3 rounded-xl border-[1.5px] border-line bg-white peer-checked:border-2 peer-checked:p-[11.5px] peer-checked:border-teal peer-checked:bg-teal-soft">
+              <span class="centang size-5 rounded-[5px] border-[1.5px] border-abu bg-white flex items-center justify-center shrink-0"><img src="assets/img/icon-check-putih-12.svg" alt="" width="12" height="12" /></span>
+              <span class="text-sm font-semibold whitespace-nowrap">Lainnya</span>
+            </span>
+          </label>
+        </div>
+        <input type="text" name="sumber_lain" placeholder="Lainnya: tuliskan sumber lain…" class="h-[52px] px-4 rounded-[14px] border-2 border-line bg-white text-base placeholder:text-abu outline-none focus:border-teal" />
+      </fieldset>
+
+      <div class="flex gap-2.5 pt-1">
+        <a href="dashboard.html" class="flex-1 h-14 rounded-2xl border-2 border-line bg-white flex items-center justify-center text-lg font-bold hover:bg-cream transition">Batal</a>
+        <button type="submit" class="flex-1 h-14 rounded-2xl bg-red flex items-center justify-center text-lg font-bold text-white hover:brightness-95 transition">Simpan</button>
+      </div>
+    </form>
+  </main>
+
+  <!-- Web-11 Biodata Pasien (Website · Desktop, >= 1024px): modal di atas Dashboard -->
+  <div class="web-frame web-skala hidden lg:flex relative justify-center items-start bg-latar">
+    <!-- Latar: Dashboard (tertutup overlay, tidak interaktif) -->
+    <div class="absolute inset-0 overflow-hidden flex items-stretch" aria-hidden="true" inert>
+      <!-- Sidebar · aktif: Dashboard (sesuai varian di Figma) -->
+      <nav class="web-sidebar shrink-0 w-[104px] bg-white border-r border-line flex flex-col items-center px-2.5 py-6" aria-label="Navigasi utama">
+        <div class="flex flex-col gap-2 items-center w-full">
+          <a href="dashboard.html" class="pb-5" aria-label="FatiCare"><img src="assets/img/web/pita-kanker-sidebar.svg" alt="" width="30" height="42" /></a>
+          <a href="dashboard.html" aria-current="page" class="w-full flex flex-col items-center gap-1.5 px-0.5 py-3 rounded-2xl bg-teal-soft">
+            <img src="assets/img/web/icon-home-aktif.svg" alt="" width="26" height="26" />
+            <span class="text-xs font-semibold text-teal-dark">Dashboard</span>
+          </a>
+          <a href="belajar.html" class="w-full flex flex-col items-center gap-1.5 px-0.5 py-3 rounded-2xl hover:bg-cream transition">
+            <img src="assets/img/web/icon-book.svg" alt="" width="26" height="26" />
+            <span class="text-xs font-semibold text-ink-2">Belajar</span>
+          </a>
+          <a href="kuis.html" class="w-full flex flex-col items-center gap-1.5 px-0.5 py-3 rounded-2xl hover:bg-cream transition">
+            <img src="assets/img/web/icon-trophy.svg" alt="" width="26" height="26" />
+            <span class="text-xs font-semibold text-ink-2">Kuis</span>
+          </a>
+          <a href="bantuan.html" class="w-full flex flex-col items-center gap-1.5 px-0.5 py-3 rounded-2xl hover:bg-cream transition">
+            <img src="assets/img/web/icon-help.svg" alt="" width="26" height="26" />
+            <span class="text-xs font-semibold text-ink-2">Bantuan</span>
+          </a>
+          <a href="akun.html" class="w-full flex flex-col items-center gap-1.5 px-0.5 py-3 rounded-2xl hover:bg-cream transition">
+            <img src="assets/img/web/icon-user.svg" alt="" width="26" height="26" />
+            <span class="text-xs font-semibold text-ink-2">Akun</span>
+          </a>
+        </div>
+      </nav>
+
+      <!-- Konten utama -->
+      <div class="flex-1 min-w-0 flex flex-col gap-6 px-6 xl:px-8 py-7">
+        <div class="flex items-center gap-4">
+          <div class="flex-1 min-w-0 bg-white border-2 border-line rounded-[14px] h-[52px] flex items-center gap-3 px-[18px]">
+            <img src="assets/img/web/icon-search.svg" alt="" width="22" height="22" />
+            <p class="text-base text-ink-2 truncate">Cari materi atau tips…</p>
+          </div>
+          <div class="bg-white border-2 border-line rounded-[14px] h-[52px] flex items-center gap-3 px-[18px] shrink-0">
+            <img src="assets/img/web/icon-clock.svg" alt="" width="22" height="22" />
+            <p class="text-[22px] font-extrabold" data-jam>09:41</p>
+            <p class="hidden xl:block text-[13px] leading-[1.2] text-ink-2" data-tanggal>Sabtu,<br />24 Oktober 2026</p>
+          </div>
+        </div>
+
+        <div class="bg-[#feeee8] border border-line rounded-[28px] px-7 xl:px-9 py-8 flex flex-col xl:flex-row items-stretch xl:items-center gap-5 xl:gap-7">
+          <div class="flex-1 min-w-0 flex flex-col gap-2.5">
+            <p class="text-[28px] xl:text-[34px] font-extrabold tracking-[-0.34px]">Selamat datang, Ibu Sari</p>
+            <p class="text-[17px] leading-[1.55]">Pendamping digital Anda untuk memahami dan mengelola kelelahan. Mari atur energi Anda dengan bijak hari ini.</p>
+            <p class="text-base font-bold leading-normal">Kenali tubuh Anda. Kelola energi Anda. Tingkatkan kualitas hidup Anda.</p>
+            <div class="flex gap-3 pt-2.5">
+              <a href="belajar.html" class="h-14 px-7 rounded-2xl bg-red text-lg font-bold text-white flex items-center justify-center">Mulai belajar</a>
+              <a href="modul-3.html" class="h-14 px-7 rounded-2xl bg-white border-2 border-line text-lg font-bold flex items-center justify-center">Lanjut modul 3</a>
+            </div>
+          </div>
+          <div class="xl:w-[300px] shrink-0 bg-paper rounded-[20px] p-5 flex flex-col gap-2.5">
+            <p class="text-[15px] font-semibold leading-normal">“Kamu hebat, kamu berharga, dan setiap langkah kecilmu berarti! Yuk, semangat belajar mengelola fatigue dan ciptakan hari yang lebih baik bersama FatiCare!”</p>
+            <p class="text-[13px] text-ink-2">Pesan untukmu hari ini</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 xl:gap-4">
+          <a href="belajar.html" class="bg-white border border-line rounded-[20px] px-5 py-[18px] flex flex-col gap-2.5">
+            <p class="text-sm font-bold text-ink-2">Progres belajar</p>
+            <p class="font-extrabold"><span class="text-[30px]">2</span><span class="text-base font-normal text-ink-2"> dari 3</span></p>
+            <div class="h-2.5 w-32 max-w-full rounded-[5px] bg-cream overflow-hidden"><div class="h-full w-[85px] rounded-[5px] bg-teal"></div></div>
+          </a>
+          <a href="kuis.html" class="bg-white border border-line rounded-[20px] px-5 py-[18px] flex flex-col gap-2.5">
+            <p class="text-sm font-bold text-ink-2">Nilai kuis · Minggu 2</p>
+            <p class="font-extrabold"><span class="text-[30px]">0</span><span class="text-[15px] font-semibold text-ink-2"> /100</span></p>
+            <div class="h-2.5 w-32 max-w-full rounded-[5px] bg-cream"></div>
+            <p class="text-[11px] font-medium text-ink-2">Minggu 1: 80/100 tersimpan</p>
+          </a>
+          <div class="bg-white border border-line rounded-[20px] px-5 py-[18px] flex flex-col gap-2.5">
+            <p class="text-sm font-bold text-ink-2">Mood hari ini</p>
+            <div class="flex flex-col gap-2">
+              <div class="flex gap-1">
+                <span class="size-[22px] rounded-[11px] bg-cream flex items-center justify-center"><img src="assets/img/web/mood-1.svg" alt="" width="16" height="16" /></span>
+                <span class="size-[22px] rounded-[11px] bg-cream flex items-center justify-center"><img src="assets/img/web/mood-2.svg" alt="" width="16" height="16" /></span>
+                <span class="size-[22px] rounded-[11px] bg-cream flex items-center justify-center"><img src="assets/img/web/mood-3.svg" alt="" width="16" height="16" /></span>
+                <span class="size-[22px] rounded-[11px] bg-teal flex items-center justify-center"><img src="assets/img/web/mood-4-aktif.svg" alt="" width="16" height="16" /></span>
+                <span class="size-[22px] rounded-[11px] bg-cream flex items-center justify-center"><img src="assets/img/web/mood-5.svg" alt="" width="16" height="16" /></span>
+              </div>
+              <p class="text-sm font-bold">Cukup baik</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-white border border-line rounded-3xl p-6 flex flex-col gap-4">
+          <div class="flex items-center justify-between">
+            <p class="text-xl font-extrabold">Materi untuk dipelajari</p>
+            <a href="belajar.html" class="text-sm font-bold text-red">Lihat semua</a>
+          </div>
+          <div class="flex flex-col gap-2.5">
+            <a href="modul-1.html" class="bg-paper rounded-[14px] px-3.5 py-3 flex items-center gap-3.5">
+              <span class="size-9 rounded-xl bg-teal flex items-center justify-center shrink-0"><img src="assets/img/web/icon-check-putih.svg" alt="" width="18" height="18" /></span>
+              <span class="flex-1 min-w-0 text-[15px] font-semibold">Modul 1 · Mengenal Cancer-Related Fatigue</span>
+              <span class="text-[13px] text-ink-2 whitespace-nowrap">10 mnt</span>
+            </a>
+            <a href="modul-2.html" class="bg-paper rounded-[14px] px-3.5 py-3 flex items-center gap-3.5">
+              <span class="size-9 rounded-xl bg-teal flex items-center justify-center shrink-0"><img src="assets/img/web/icon-check-putih.svg" alt="" width="18" height="18" /></span>
+              <span class="flex-1 min-w-0 text-[15px] font-semibold">Modul 2 · Pengelolaan energi</span>
+              <span class="text-[13px] text-ink-2 whitespace-nowrap">8 mnt</span>
+            </a>
+            <a href="modul-3.html" class="bg-paper rounded-[14px] px-3.5 py-3 flex items-center gap-3.5">
+              <span class="size-9 rounded-xl bg-cream flex items-center justify-center shrink-0 text-sm font-extrabold">3</span>
+              <span class="flex-1 min-w-0 text-[15px] font-semibold">Modul 3 · Latihan fisik ringan &amp; peregangan</span>
+              <span class="text-[13px] text-ink-2 whitespace-nowrap">10 mnt</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel kanan -->
+      <aside class="shrink-0 w-[300px] xl:w-[360px] bg-paper border-l border-line flex flex-col gap-4 px-6 pt-6 pb-7">
+        <div class="bg-white border border-line rounded-[18px] p-3.5 flex items-center gap-3.5">
+          <div class="relative size-16 shrink-0 rounded-full bg-abu overflow-hidden">
+            <img src="assets/img/web/avatar-pasien-48.svg" alt="" width="48" height="48" class="absolute left-2 top-4" />
+          </div>
+          <div class="flex-1 min-w-0 flex flex-col gap-1">
+            <p class="text-lg font-extrabold">Sari Wulandari</p>
+            <p class="text-[13px] text-ink-2">52 tahun, pejuang sejak 2024</p>
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
+              <span class="bg-teal-soft rounded-full px-2 py-[3px] text-xs font-bold text-teal-dark">Progres harian Anda</span>
+              <a href="biodata.html" class="flex items-center gap-1.5 text-sm font-bold text-red"><img src="assets/img/web/icon-edit-merah.svg" alt="" width="16" height="16" />Lengkapi biodata</a>
+            </div>
+          </div>
+        </div>
+        <div class="bg-white border border-line rounded-[22px] p-[18px] flex flex-col gap-3">
+          <p class="text-lg font-extrabold">Kuis mingguan</p>
+          <p class="text-xs leading-[1.4] text-ink-2">Kuis dibuka satu per minggu selama 3 minggu intervensi. Nilai tiap minggu disimpan sebagai riwayat.</p>
+          <a href="kuis-hasil.html" class="bg-teal-soft rounded-[14px] px-3.5 py-3 flex items-center justify-between">
+            <span class="flex flex-col gap-0.5"><span class="text-[15px] font-bold">Minggu 1</span><span class="text-xs text-ink-2">Kuis 1 · Pilihan ganda</span></span>
+            <span class="flex flex-col gap-0.5 items-end"><span class="text-lg font-extrabold">80/100</span><span class="text-xs font-semibold text-teal-dark">Selesai</span></span>
+          </a>
+          <a href="kuis-2.html" class="bg-lavender-soft rounded-[14px] px-3.5 py-3 flex items-center justify-between">
+            <span class="flex flex-col gap-0.5"><span class="text-[15px] font-bold">Minggu 2</span><span class="text-xs text-ink-2">Kuis 2 · Tebak kata</span></span>
+            <span class="flex flex-col gap-0.5 items-end"><span class="text-lg font-extrabold">0/100</span><span class="text-xs font-semibold text-orange-dark">Terbuka</span></span>
+          </a>
+          <div class="bg-cream rounded-[14px] px-3.5 py-3 flex items-center justify-between text-ink-2">
+            <span class="flex flex-col gap-0.5"><span class="text-[15px] font-bold">Minggu 3</span><span class="text-xs">Kuis 3 · Menjodohkan</span></span>
+            <span class="flex flex-col gap-0.5 items-end"><span class="text-lg font-extrabold">—</span><span class="text-xs font-semibold">Terkunci</span></span>
+          </div>
+          <a href="kuis-2.html" class="h-14 px-5 rounded-2xl bg-red text-lg font-bold text-white flex items-center justify-center whitespace-nowrap">Kerjakan Kuis Minggu 2</a>
+        </div>
+      </aside>
+    </div>
+
+    <!-- Overlay: klik untuk menutup -->
+    <a href="dashboard.html" aria-label="Tutup" class="fixed inset-0 bg-ink/60"></a>
+
+    <!-- Modal biodata -->
+    <form action="dashboard.html" role="dialog" aria-modal="true" aria-labelledby="judul-biodata-web" class="relative z-10 my-10 w-[760px] max-w-[calc(100%-48px)] bg-white rounded-[28px] p-8 flex flex-col gap-[18px] shadow-[0_24px_30px_rgba(26,13,5,0.25)]">
+      <div class="flex items-start justify-between gap-4">
+        <div class="flex flex-col gap-1.5">
+          <h1 id="judul-biodata-web" class="text-[26px] font-extrabold">Biodata pasien</h1>
+          <p class="text-base text-ink-2">Data ini membantu perawat memahami kondisi Anda.</p>
+        </div>
+        <a href="dashboard.html" aria-label="Tutup" class="shrink-0 rounded-lg hover:bg-cream transition"><img src="assets/img/web/biodata-icon-x.svg" alt="" width="28" height="28" /></a>
+      </div>
+
+      <div class="flex gap-4">
+        <label class="flex-[2] min-w-0 flex flex-col gap-2">
+          <span class="text-base font-bold">Nama lengkap</span>
+          <input type="text" name="nama" value="Sari Wulandari" class="h-14 w-full px-[18px] rounded-[14px] border-2 border-line bg-white text-[17px] outline-none focus:border-teal" />
+        </label>
+        <label class="flex-1 min-w-0 flex flex-col gap-2">
+          <span class="text-base font-bold">Usia</span>
+          <input type="text" name="usia" value="52 tahun" class="h-14 w-full px-[18px] rounded-[14px] border-2 border-line bg-white text-[17px] outline-none focus:border-teal" />
+        </label>
+      </div>
+
+      <div class="flex gap-4">
+        <fieldset class="flex-1 min-w-0 flex flex-col gap-2">
+          <legend class="text-base font-bold mb-2">Jenis kelamin</legend>
+          <div class="flex gap-2.5">
+            <label class="flex-1 min-w-0 cursor-pointer">
+              <input type="radio" name="kelamin" value="Laki-laki" class="peer sr-only" />
+              <span class="h-14 rounded-[14px] border-2 border-line bg-white flex items-center justify-center text-base font-bold peer-checked:border-teal peer-checked:bg-teal-soft">Laki-laki</span>
+            </label>
+            <label class="flex-1 min-w-0 cursor-pointer">
+              <input type="radio" name="kelamin" value="Perempuan" class="peer sr-only" checked />
+              <span class="h-14 rounded-[14px] border-2 border-line bg-white flex items-center justify-center text-base font-bold peer-checked:border-teal peer-checked:bg-teal-soft">Perempuan</span>
+            </label>
+          </div>
+        </fieldset>
+        <label class="flex-1 min-w-0 flex flex-col gap-2">
+          <span class="text-base font-bold">Pejuang kanker sejak tahun</span>
+          <span class="relative">
+            <select name="sejak" class="appearance-none h-14 w-full pl-[18px] pr-11 rounded-[14px] border-2 border-line bg-white text-[17px] outline-none focus:border-teal">
+              <option>1970</option><option>1971</option><option>1972</option><option>1973</option><option>1974</option><option>1975</option><option>1976</option><option>1977</option><option>1978</option><option>1979</option><option>1980</option><option>1981</option><option>1982</option><option>1983</option><option>1984</option><option>1985</option><option>1986</option><option>1987</option><option>1988</option><option>1989</option><option>1990</option><option>1991</option><option>1992</option><option>1993</option><option>1994</option><option>1995</option><option>1996</option><option>1997</option><option>1998</option><option>1999</option><option>2000</option><option>2001</option><option>2002</option><option>2003</option><option>2004</option><option>2005</option><option>2006</option><option>2007</option><option>2008</option><option>2009</option><option>2010</option><option>2011</option><option>2012</option><option>2013</option><option>2014</option><option>2015</option><option>2016</option><option>2017</option><option>2018</option><option>2019</option><option>2020</option><option>2021</option><option>2022</option><option>2023</option><option selected>2024</option><option>2025</option><option>2026</option>
+            </select>
+            <img src="assets/img/web/biodata-icon-chev.svg" alt="" width="20" height="20" class="pointer-events-none absolute right-[18px] top-1/2 -translate-y-1/2" />
+          </span>
+        </label>
+      </div>
+
+      <label class="flex flex-col gap-2">
+        <span class="text-base font-bold">Alamat</span>
+        <input type="text" name="alamat" value="Jl. Melati No. 12, Sleman, Yogyakarta" class="h-14 w-full px-[18px] rounded-[14px] border-2 border-line bg-white text-[17px] outline-none focus:border-teal" />
+      </label>
+
+      <!-- Judul: Kondisi kesehatan -->
+      <div class="flex flex-col gap-1">
+        <div class="h-px bg-line"></div>
+        <div class="h-1.5"></div>
+        <p class="text-base font-bold">Kondisi kesehatan</p>
+        <p class="text-[13px] text-ink-2">Membantu perawat menyesuaikan materi dan pendampingan untuk Anda.</p>
+      </div>
+
+      <div class="flex gap-4">
+        <label class="flex-1 min-w-0 flex flex-col gap-2">
+          <span class="text-base font-bold">Jenis kanker</span>
+          <span class="relative">
+            <select name="kanker" class="appearance-none h-14 w-full pl-[18px] pr-11 rounded-[14px] border-2 border-line bg-white text-[17px] outline-none focus:border-teal">
+              <option value="Payudara" selected>Kanker payudara</option><option value="Serviks">Kanker serviks</option><option value="Ovarium">Kanker ovarium</option><option value="Paru">Kanker paru</option><option value="Kolorektal">Kanker kolorektal</option><option value="Lainnya">Lainnya</option>
+            </select>
+            <img src="assets/img/web/biodata-icon-chev.svg" alt="" width="20" height="20" class="pointer-events-none absolute right-[18px] top-1/2 -translate-y-1/2" />
+          </span>
+        </label>
+        <label class="flex-1 min-w-0 flex flex-col gap-2">
+          <span class="text-base font-bold">Stadium kanker</span>
+          <span class="relative">
+            <select name="stadium" class="appearance-none h-14 w-full pl-[18px] pr-11 rounded-[14px] border-2 border-line bg-white text-[17px] outline-none focus:border-teal">
+              <option>Stadium I</option><option selected>Stadium II</option><option>Stadium III</option><option>Stadium IV</option>
+            </select>
+            <img src="assets/img/web/biodata-icon-chev.svg" alt="" width="20" height="20" class="pointer-events-none absolute right-[18px] top-1/2 -translate-y-1/2" />
+          </span>
+        </label>
+        <label class="flex-1 min-w-0 flex flex-col gap-2">
+          <span class="text-base font-bold">Siklus kemoterapi ke-</span>
+          <span class="relative">
+            <select name="siklus" class="appearance-none h-14 w-full pl-[18px] pr-11 rounded-[14px] border-2 border-line bg-white text-[17px] outline-none focus:border-teal">
+              <option>Siklus ke-1</option><option>Siklus ke-2</option><option selected>Siklus ke-3</option><option>Siklus ke-4</option><option>Siklus ke-5</option><option>Siklus ke-6</option>
+            </select>
+            <img src="assets/img/web/biodata-icon-chev.svg" alt="" width="20" height="20" class="pointer-events-none absolute right-[18px] top-1/2 -translate-y-1/2" />
+          </span>
+        </label>
+      </div>
+
+      <!-- Tingkat fatigue 0–10 (pilihan skala) -->
+      <fieldset class="flex flex-col gap-2">
+        <legend class="text-base font-bold mb-2">Nilai fatigue saat pretest</legend>
+        <p class="text-[13px] text-ink-2">Diisi dari kuesioner pretest. 0 = tidak lelah sama sekali, 10 = sangat lelah</p>
+        <div class="flex gap-1.5">
+          <label class="flex-1 min-w-0 cursor-pointer">
+            <input type="radio" name="fatigue" value="0" class="peer sr-only" />
+            <span class="h-11 rounded-[14px] border-2 border-line bg-white flex items-center justify-center text-base font-bold peer-checked:border-teal peer-checked:bg-teal-soft hover:bg-cream peer-checked:hover:bg-teal-soft transition">0</span>
+          </label>
+          <label class="flex-1 min-w-0 cursor-pointer">
+            <input type="radio" name="fatigue" value="1" class="peer sr-only" />
+            <span class="h-11 rounded-[14px] border-2 border-line bg-white flex items-center justify-center text-base font-bold peer-checked:border-teal peer-checked:bg-teal-soft hover:bg-cream peer-checked:hover:bg-teal-soft transition">1</span>
+          </label>
+          <label class="flex-1 min-w-0 cursor-pointer">
+            <input type="radio" name="fatigue" value="2" class="peer sr-only" />
+            <span class="h-11 rounded-[14px] border-2 border-line bg-white flex items-center justify-center text-base font-bold peer-checked:border-teal peer-checked:bg-teal-soft hover:bg-cream peer-checked:hover:bg-teal-soft transition">2</span>
+          </label>
+          <label class="flex-1 min-w-0 cursor-pointer">
+            <input type="radio" name="fatigue" value="3" class="peer sr-only" />
+            <span class="h-11 rounded-[14px] border-2 border-line bg-white flex items-center justify-center text-base font-bold peer-checked:border-teal peer-checked:bg-teal-soft hover:bg-cream peer-checked:hover:bg-teal-soft transition">3</span>
+          </label>
+          <label class="flex-1 min-w-0 cursor-pointer">
+            <input type="radio" name="fatigue" value="4" class="peer sr-only" />
+            <span class="h-11 rounded-[14px] border-2 border-line bg-white flex items-center justify-center text-base font-bold peer-checked:border-teal peer-checked:bg-teal-soft hover:bg-cream peer-checked:hover:bg-teal-soft transition">4</span>
+          </label>
+          <label class="flex-1 min-w-0 cursor-pointer">
+            <input type="radio" name="fatigue" value="5" class="peer sr-only" />
+            <span class="h-11 rounded-[14px] border-2 border-line bg-white flex items-center justify-center text-base font-bold peer-checked:border-teal peer-checked:bg-teal-soft hover:bg-cream peer-checked:hover:bg-teal-soft transition">5</span>
+          </label>
+          <label class="flex-1 min-w-0 cursor-pointer">
+            <input type="radio" name="fatigue" value="6" class="peer sr-only" checked />
+            <span class="h-11 rounded-[14px] border-2 border-line bg-white flex items-center justify-center text-base font-bold peer-checked:border-teal peer-checked:bg-teal-soft hover:bg-cream peer-checked:hover:bg-teal-soft transition">6</span>
+          </label>
+          <label class="flex-1 min-w-0 cursor-pointer">
+            <input type="radio" name="fatigue" value="7" class="peer sr-only" />
+            <span class="h-11 rounded-[14px] border-2 border-line bg-white flex items-center justify-center text-base font-bold peer-checked:border-teal peer-checked:bg-teal-soft hover:bg-cream peer-checked:hover:bg-teal-soft transition">7</span>
+          </label>
+          <label class="flex-1 min-w-0 cursor-pointer">
+            <input type="radio" name="fatigue" value="8" class="peer sr-only" />
+            <span class="h-11 rounded-[14px] border-2 border-line bg-white flex items-center justify-center text-base font-bold peer-checked:border-teal peer-checked:bg-teal-soft hover:bg-cream peer-checked:hover:bg-teal-soft transition">8</span>
+          </label>
+          <label class="flex-1 min-w-0 cursor-pointer">
+            <input type="radio" name="fatigue" value="9" class="peer sr-only" />
+            <span class="h-11 rounded-[14px] border-2 border-line bg-white flex items-center justify-center text-base font-bold peer-checked:border-teal peer-checked:bg-teal-soft hover:bg-cream peer-checked:hover:bg-teal-soft transition">9</span>
+          </label>
+          <label class="flex-1 min-w-0 cursor-pointer">
+            <input type="radio" name="fatigue" value="10" class="peer sr-only" />
+            <span class="h-11 rounded-[14px] border-2 border-line bg-white flex items-center justify-center text-base font-bold peer-checked:border-teal peer-checked:bg-teal-soft hover:bg-cream peer-checked:hover:bg-teal-soft transition">10</span>
+          </label>
+        </div>
+        <div class="flex justify-between text-xs font-semibold">
+          <span class="text-teal-dark">Ringan (1–3)</span>
+          <span class="text-orange-dark">Sedang (4–6)</span>
+          <span class="text-red-dark">Berat (7–10)</span>
+        </div>
+      </fieldset>
+
+      <!-- Judul: Informasi manajemen kelelahan -->
+      <div class="flex flex-col gap-1">
+        <div class="h-px bg-line"></div>
+        <div class="h-1.5"></div>
+        <p class="text-base font-bold">Informasi manajemen kelelahan</p>
+        <p class="text-[13px] text-ink-2">Membantu perawat mengetahui informasi yang sudah Anda terima sebelumnya.</p>
+      </div>
+
+      <fieldset class="flex flex-col gap-2">
+        <legend class="text-base font-bold mb-2">Apakah Anda pernah mendapat informasi terkait manajemen kelelahan?</legend>
+        <div class="flex gap-2.5 w-[340px] max-w-full">
+          <label class="flex-1 cursor-pointer">
+            <input type="radio" name="pernah_info" value="Iya" class="peer sr-only" checked />
+            <span class="h-14 rounded-[14px] border-2 border-line bg-white flex items-center justify-center text-base font-bold peer-checked:border-teal peer-checked:bg-teal-soft">Iya</span>
+          </label>
+          <label class="flex-1 cursor-pointer">
+            <input type="radio" name="pernah_info" value="Tidak" class="peer sr-only" />
+            <span class="h-14 rounded-[14px] border-2 border-line bg-white flex items-center justify-center text-base font-bold peer-checked:border-teal peer-checked:bg-teal-soft">Tidak</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset class="flex flex-col gap-2" data-sumber-info>
+        <legend class="text-base font-bold mb-2">Di mana Anda mendapatkan informasi terkait manajemen kelelahan?</legend>
+        <p class="text-[13px] text-ink-2">Centang sumber informasi yang sesuai.</p>
+        <div class="grid grid-cols-3 gap-2.5">
+          <label class="cursor-pointer min-w-0">
+            <input type="checkbox" name="sumber" value="Tenaga kesehatan" class="peer sr-only" checked />
+            <span class="kotak-pilihan flex items-center gap-3 px-4 py-3.5 rounded-[14px] border-[1.5px] border-line bg-white peer-checked:border-2 peer-checked:px-[15.5px] peer-checked:py-[13.5px] peer-checked:border-teal peer-checked:bg-teal-soft">
+              <span class="centang size-[22px] rounded-md border-[1.5px] border-abu bg-white flex items-center justify-center shrink-0"><img src="assets/img/web/biodata-icon-check-14.svg" alt="" width="14" height="14" /></span>
+              <span class="text-[15px] font-semibold truncate">Tenaga kesehatan</span>
+            </span>
+          </label>
+          <label class="cursor-pointer min-w-0">
+            <input type="checkbox" name="sumber" value="Sosial media" class="peer sr-only" />
+            <span class="kotak-pilihan flex items-center gap-3 px-4 py-3.5 rounded-[14px] border-[1.5px] border-line bg-white peer-checked:border-2 peer-checked:px-[15.5px] peer-checked:py-[13.5px] peer-checked:border-teal peer-checked:bg-teal-soft">
+              <span class="centang size-[22px] rounded-md border-[1.5px] border-abu bg-white flex items-center justify-center shrink-0"><img src="assets/img/web/biodata-icon-check-14.svg" alt="" width="14" height="14" /></span>
+              <span class="text-[15px] font-semibold truncate">Sosial media</span>
+            </span>
+          </label>
+          <label class="cursor-pointer min-w-0">
+            <input type="checkbox" name="sumber" value="Saudara" class="peer sr-only" />
+            <span class="kotak-pilihan flex items-center gap-3 px-4 py-3.5 rounded-[14px] border-[1.5px] border-line bg-white peer-checked:border-2 peer-checked:px-[15.5px] peer-checked:py-[13.5px] peer-checked:border-teal peer-checked:bg-teal-soft">
+              <span class="centang size-[22px] rounded-md border-[1.5px] border-abu bg-white flex items-center justify-center shrink-0"><img src="assets/img/web/biodata-icon-check-14.svg" alt="" width="14" height="14" /></span>
+              <span class="text-[15px] font-semibold truncate">Saudara</span>
+            </span>
+          </label>
+          <label class="cursor-pointer min-w-0">
+            <input type="checkbox" name="sumber" value="TV" class="peer sr-only" />
+            <span class="kotak-pilihan flex items-center gap-3 px-4 py-3.5 rounded-[14px] border-[1.5px] border-line bg-white peer-checked:border-2 peer-checked:px-[15.5px] peer-checked:py-[13.5px] peer-checked:border-teal peer-checked:bg-teal-soft">
+              <span class="centang size-[22px] rounded-md border-[1.5px] border-abu bg-white flex items-center justify-center shrink-0"><img src="assets/img/web/biodata-icon-check-14.svg" alt="" width="14" height="14" /></span>
+              <span class="text-[15px] font-semibold truncate">TV</span>
+            </span>
+          </label>
+          <label class="cursor-pointer min-w-0">
+            <input type="checkbox" name="sumber" value="Keluarga" class="peer sr-only" />
+            <span class="kotak-pilihan flex items-center gap-3 px-4 py-3.5 rounded-[14px] border-[1.5px] border-line bg-white peer-checked:border-2 peer-checked:px-[15.5px] peer-checked:py-[13.5px] peer-checked:border-teal peer-checked:bg-teal-soft">
+              <span class="centang size-[22px] rounded-md border-[1.5px] border-abu bg-white flex items-center justify-center shrink-0"><img src="assets/img/web/biodata-icon-check-14.svg" alt="" width="14" height="14" /></span>
+              <span class="text-[15px] font-semibold truncate">Keluarga</span>
+            </span>
+          </label>
+          <label class="cursor-pointer min-w-0">
+            <input type="checkbox" name="sumber" value="Lainnya" class="peer sr-only" />
+            <span class="kotak-pilihan flex items-center gap-3 px-4 py-3.5 rounded-[14px] border-[1.5px] border-line bg-white peer-checked:border-2 peer-checked:px-[15.5px] peer-checked:py-[13.5px] peer-checked:border-teal peer-checked:bg-teal-soft">
+              <span class="centang size-[22px] rounded-md border-[1.5px] border-abu bg-white flex items-center justify-center shrink-0"><img src="assets/img/web/biodata-icon-check-14.svg" alt="" width="14" height="14" /></span>
+              <span class="text-[15px] font-semibold truncate">Lainnya</span>
+            </span>
+          </label>
+        </div>
+        <input type="text" name="sumber_lain" placeholder="Lainnya: tuliskan sumber informasi lain…" class="h-14 w-full px-[18px] rounded-[14px] border-2 border-line bg-white text-[17px] placeholder:text-abu outline-none focus:border-teal" />
+      </fieldset>
+
+      <div class="flex justify-end gap-3 pt-1.5">
+        <a href="dashboard.html" class="h-14 px-7 rounded-2xl border-2 border-line bg-white flex items-center justify-center text-lg font-bold hover:bg-cream transition">Batal</a>
+        <button type="submit" class="h-14 px-7 rounded-2xl bg-red flex items-center justify-center text-lg font-bold text-white hover:brightness-95 transition">Simpan biodata</button>
+      </div>
+    </form>
+  </div>
+
+  <style>
+    /* Kotak centang (HP & Web): warna saat dicentang (peer-checked tidak menjangkau anak elemen) */
+    [data-sumber-info] input:checked + .kotak-pilihan .centang { background: #03aed2; border-color: #03aed2; }
+    [data-sumber-info] input:not(:checked) + .kotak-pilihan .centang img { visibility: hidden; }
+    [data-sumber-info] input:focus-visible + .kotak-pilihan,
+    fieldset input:focus-visible + span { outline: 2px solid #02799a; outline-offset: 2px; }
+  </style>
+
+  <script>
+    // Slider tingkat fatigue 0–10 (tampilan HP; tampilan Web memakai pilihan skala radio tanpa JS)
+    document.querySelectorAll('[data-fatigue]').forEach(function (grup) {
+      var input = grup.querySelector('[data-input-fatigue]');
+      var aktif = grup.querySelector('[data-aktif]');
+      var knob = grup.querySelector('[data-knob]');
+      var badge = grup.querySelector('[data-nilai-fatigue]');
+      function kategori(v) { return v <= 3 ? 'Ringan' : v <= 6 ? 'Sedang' : 'Berat'; }
+      function render() {
+        var v = Number(input.value), pct = v * 10;
+        aktif.style.width = pct + '%';
+        knob.style.left = 'calc(' + pct + '% - 20px)';
+        badge.textContent = v.toFixed(2);
+      }
+      input.addEventListener('input', render);
+      render();
+    });
+
+    // Jam & tanggal real time (latar Dashboard di tampilan Web)
+    (function () {
+      var hari = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+      var bulan = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+      function tick() {
+        var d = new Date();
+        var jam = String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+        document.querySelectorAll('[data-jam]').forEach(function (el) { el.textContent = jam; });
+        document.querySelectorAll('[data-tanggal]').forEach(function (el) {
+          el.innerHTML = hari[d.getDay()] + ',<br />' + d.getDate() + ' ' + bulan[d.getMonth()] + ' ' + d.getFullYear();
+        });
+      }
+      tick(); setInterval(tick, 15000);
+    })();
+  </script>
+</body>
+</html>
