@@ -16,8 +16,28 @@ var KOLOM = {
   Biodata: ['id_pasien', 'diperbarui', 'nama', 'usia', 'pejuang_sejak', 'jenis_kelamin', 'alamat', 'jenis_kanker',
     'stadium', 'siklus_kemoterapi', 'fatigue_pretest', 'pernah_dapat_info', 'sumber_info', 'sumber_lain'],
   Mood: ['waktu', 'id_pasien', 'nama', 'mood'],
-  Kuis: ['waktu', 'id_pasien', 'nama', 'kuis', 'soal', 'jawaban', 'benar', 'skor']
+  Kuis: ['waktu', 'id_pasien', 'nama', 'kuis', 'soal', 'jawaban', 'benar', 'skor'],
+  Login: ['waktu', 'id_pasien', 'nama'],
+  Progres: ['waktu', 'id_pasien', 'nama', 'modul', 'status'],
+  Admin: ['username', 'nama', 'sandi_hash', 'salt', 'token', 'login_terakhir'],
+  Pengaturan: ['kunci', 'nilai']
 };
+
+/* ---------- Membuat akun admin/peneliti ----------
+ * Ubah 3 baris di bawah, lalu di editor Apps Script pilih fungsi "buatAdmin"
+ * dan klik Jalankan. Kalau username sudah ada, kata sandinya diganti.
+ * Setelah selesai, kosongkan lagi ADMIN_SANDI agar tidak tersimpan di sini. */
+var ADMIN_USERNAME = 'admin';
+var ADMIN_NAMA = 'Admin FatiCare';
+var ADMIN_SANDI = '';
+
+function buatAdmin() {
+  if (String(ADMIN_SANDI).length < 8) throw new Error('Isi ADMIN_SANDI minimal 8 karakter terlebih dahulu.');
+  var sh = lembar('Admin'), ada = cari(sh, 'username', ADMIN_USERNAME), salt = Utilities.getUuid();
+  var isi = { username: ADMIN_USERNAME, nama: ADMIN_NAMA, sandi_hash: hash(salt, ADMIN_SANDI), salt: salt, token: '' };
+  if (ada) ubah(sh, ada._baris, isi); else tambah(sh, isi);
+  Logger.log('Akun admin "' + ADMIN_USERNAME + '" siap dipakai.');
+}
 
 function doGet() {
   return balas({ ok: true, pesan: 'FatiCare API aktif' });
@@ -50,6 +70,7 @@ var AKSI = {
     var id = 'P' + Utilities.formatDate(new Date(), 'Asia/Jakarta', 'yyMMddHHmmss') + Math.floor(Math.random() * 90 + 10);
     var salt = Utilities.getUuid(), token = Utilities.getUuid(), kini = new Date();
     tambah(sh, { id_pasien: id, waktu_daftar: kini, nama: nama, telepon: "'" + telepon, sandi_hash: hash(salt, sandi), salt: salt, token: token, login_terakhir: kini });
+    tambah(lembar('Login'), { waktu: kini, id_pasien: id, nama: nama });
     return { ok: true, token: token, pasien: { id: id, nama: nama, telepon: telepon } };
   },
 
@@ -63,6 +84,7 @@ var AKSI = {
       if (cocok && hash(p.salt, sandi) === p.sandi_hash) {
         var token = Utilities.getUuid();
         ubah(sh, p._baris, { token: token, login_terakhir: new Date() });
+        tambah(lembar('Login'), { waktu: new Date(), id_pasien: p.id_pasien, nama: p.nama });
         return { ok: true, token: token, pasien: { id: p.id_pasien, nama: p.nama, telepon: String(p.telepon) } };
       }
     }
@@ -83,7 +105,7 @@ var AKSI = {
       id_pasien: p.id_pasien, diperbarui: new Date(), nama: bersih(d.nama) || p.nama, usia: bersih(d.usia),
       pejuang_sejak: bersih(d.sejak), jenis_kelamin: bersih(d.kelamin), alamat: bersih(d.alamat),
       jenis_kanker: bersih(d.kanker), stadium: bersih(d.stadium), siklus_kemoterapi: bersih(d.siklus),
-      fatigue_pretest: Number(d.fatigue), pernah_dapat_info: bersih(d.pernah_info),
+      fatigue_pretest: d.fatigue === '' || d.fatigue == null || isNaN(Number(d.fatigue)) ? '' : Number(d.fatigue), pernah_dapat_info: bersih(d.pernah_info),
       sumber_info: [].concat(d.sumber || []).join(', '), sumber_lain: bersih(d.sumber_lain)
     };
     var sh = lembar('Biodata'), ada = cari(sh, 'id_pasien', p.id_pasien);
@@ -95,6 +117,52 @@ var AKSI = {
     var p = pasienDariToken(token);
     if (!p) return tokenSalah();
     tambah(lembar('Mood'), { waktu: new Date(), id_pasien: p.id_pasien, nama: p.nama, mood: bersih(d.mood) });
+    return { ok: true };
+  },
+
+  catatModul: function (d, token) {
+    var p = pasienDariToken(token);
+    if (!p) return tokenSalah();
+    var modul = Number(d.modul), status = d.status === 'selesai' ? 'selesai' : 'dibuka';
+    if (!(modul >= 1 && modul <= 3)) return { ok: false, pesan: 'Modul tidak dikenal.' };
+    // Catat sekali saja per modul & status
+    var sudah = semua(lembar('Progres')).some(function (r) { return r.id_pasien === p.id_pasien && Number(r.modul) === modul && r.status === status; });
+    if (!sudah) tambah(lembar('Progres'), { waktu: new Date(), id_pasien: p.id_pasien, nama: p.nama, modul: modul, status: status });
+    return { ok: true };
+  },
+
+  /* ---------- Admin / peneliti ---------- */
+  masukAdmin: function (d) {
+    var u = bersih(d.username), sandi = String(d.sandi || '');
+    var sh = lembar('Admin'), a = semua(sh).filter(function (r) { return sama(r.username, u); })[0];
+    if (!a || !sandi || hash(a.salt, sandi) !== a.sandi_hash) return { ok: false, pesan: 'Username atau kata sandi salah.' };
+    var token = 'A-' + Utilities.getUuid();
+    ubah(sh, a._baris, { token: token, login_terakhir: new Date() });
+    return { ok: true, token: token, admin: { username: a.username, nama: a.nama } };
+  },
+
+  adminData: function (d, token) {
+    if (!adminDariToken(token)) return tokenSalahAdmin();
+    var pasien = semua(lembar('Pasien')).map(function (r) {
+      return { id_pasien: r.id_pasien, waktu_daftar: iso(r.waktu_daftar), nama: r.nama, telepon: String(r.telepon), login_terakhir: iso(r.login_terakhir) };
+    });
+    var ambil = function (nama) { return semua(lembar(nama)).map(tanpaMeta); };
+    var pengaturan = {};
+    semua(lembar('Pengaturan')).forEach(function (r) { pengaturan[r.kunci] = r.nilai instanceof Date ? iso(r.nilai) : r.nilai; });
+    return {
+      ok: true, sekarang: iso(new Date()), pasien: pasien, biodata: ambil('Biodata'), mood: ambil('Mood'),
+      kuis: ambil('Kuis'), progres: ambil('Progres'), login: ambil('Login'), pengaturan: pengaturan
+    };
+  },
+
+  simpanPengaturan: function (d, token) {
+    if (!adminDariToken(token)) return tokenSalahAdmin();
+    var sh = lembar('Pengaturan');
+    Object.keys(d || {}).forEach(function (k) {
+      var nilai = typeof d[k] === 'boolean' ? (d[k] ? 'ya' : 'tidak') : "'" + bersih(d[k]);
+      var ada = cari(sh, 'kunci', k);
+      if (ada) ubah(sh, ada._baris, { nilai: nilai }); else tambah(sh, { kunci: k, nilai: nilai });
+    });
     return { ok: true };
   },
 
@@ -157,6 +225,17 @@ function pasienDariToken(token) {
   if (!token) return null;
   return cari(lembar('Pasien'), 'token', token);
 }
+
+function adminDariToken(token) {
+  if (!token || String(token).indexOf('A-') !== 0) return null;
+  return cari(lembar('Admin'), 'token', token);
+}
+
+function tokenSalahAdmin() {
+  return { ok: false, perluMasuk: true, pesan: 'Sesi admin sudah berakhir. Silakan masuk lagi.' };
+}
+
+function iso(v) { return v instanceof Date ? v.toISOString() : (v === undefined ? '' : v); }
 
 function tokenSalah() {
   return { ok: false, perluMasuk: true, pesan: 'Sesi Anda sudah berakhir. Silakan masuk lagi.' };

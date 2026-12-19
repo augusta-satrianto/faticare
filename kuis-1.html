@@ -279,7 +279,8 @@
         salah.classList.toggle('hidden', ok);
         // Simpan jawaban ke Google Sheets (tab Kuis)
         var judul = (grup.closest('main, .web-frame') || document).querySelector('h2');
-        if (window.FatiAPI) FatiAPI.simpanKuis({ kuis: 'Kuis 1 · Pilihan ganda', soal: judul ? judul.textContent.trim() : '', jawaban: el.dataset.opsi, benar: ok });
+        var nomor = (document.body.textContent.match(/Soal (\d+) dari/) || [])[1] || '';
+        if (window.FatiAPI) FatiAPI.simpanKuis({ kuis: 'Kuis 1 · Pilihan ganda', soal: (nomor ? 'Soal ' + nomor + ' · ' : '') + (judul ? judul.textContent.trim() : ''), jawaban: el.dataset.opsi, benar: ok });
       });
     });
   </script>

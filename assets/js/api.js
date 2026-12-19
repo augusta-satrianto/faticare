@@ -228,6 +228,10 @@
     kirim: kirim,
     toast: toast,
     siapkanBiodata: siapkanBiodata,
+    catatModul: function (modul, status) {
+      if (!URL || !sesi()) return Promise.resolve(null);
+      return kirim('catatModul', { modul: modul, status: status || 'dibuka' }).catch(function () { return null; });
+    },
     simpanKuis: function (data) {
       if (!URL || !sesi()) return Promise.resolve(null);
       return kirim('simpanKuis', data).catch(function () { return null; });

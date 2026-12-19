@@ -248,5 +248,22 @@
       pilih(0);
     })();
   </script>
+  <script>
+    // Progres materi ke Google Sheets: dibuka saat halaman dimuat, selesai setelah ketiga gerakan dilihat.
+    if (window.FatiAPI) {
+      FatiAPI.catatModul(3, 'dibuka');
+      var dilihat = {};
+      var cek = function (teks) {
+        var no = (teks.match(/^\s*(\d)/) || [])[1];
+        if (!no) return;
+        dilihat[no] = true;
+        if (Object.keys(dilihat).length === 3 && !cek.selesai) { cek.selesai = true; FatiAPI.catatModul(3, 'selesai'); }
+      };
+      cek('1');
+      document.querySelectorAll('[data-chip]').forEach(function (b) {
+        b.addEventListener('click', function () { cek(b.textContent); });
+      });
+    }
+  </script>
 </body>
 </html>

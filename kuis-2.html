@@ -234,7 +234,7 @@
           if (!window.FatiAPI || akar._terkirim === k) return;
           akar._terkirim = k;
           var judul = (akar.closest('main, .web-frame') || document).querySelector('h2');
-          FatiAPI.simpanKuis({ kuis: 'Kuis 2 · Tebak kata', soal: judul ? judul.textContent.trim() : '', jawaban: k, benar: ok, skor: ok ? 1 : 0 });
+          FatiAPI.simpanKuis({ kuis: 'Kuis 2 · Tebak kata', soal: 'Soal 1 · ' + (judul ? judul.textContent.trim() : ''), jawaban: k, benar: ok, skor: ok ? 1 : 0 });
         }, 2000);
         umpan.classList.toggle('bg-teal-soft', ok);
         umpan.classList.toggle('bg-red-soft', !ok);

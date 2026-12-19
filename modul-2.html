@@ -276,5 +276,20 @@
       update();
     })();
   </script>
+  <script>
+    // Progres materi ke Google Sheets (tab Progres): dibuka saat halaman dimuat, selesai saat lanjut ke materi berikutnya.
+    if (window.FatiAPI) {
+      FatiAPI.catatModul(2, 'dibuka');
+      document.querySelectorAll('a[href="modul-3.html"]').forEach(function (a) {
+        a.addEventListener('click', function (e) {
+          if (!FatiAPI.aktif || !FatiAPI.sesi()) return;
+          e.preventDefault();
+          var pergi = function () { location.href = a.href; };
+          var batas = setTimeout(pergi, 4000);
+          FatiAPI.catatModul(2, 'selesai').then(function () { clearTimeout(batas); pergi(); });
+        });
+      });
+    }
+  </script>
 </body>
 </html>
