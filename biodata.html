@@ -13,6 +13,8 @@
   </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="assets/js/tailwind-config.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api.js"></script>
   <link rel="stylesheet" href="assets/css/app.css" />
 </head>
 <body class="bg-latar font-sans text-ink">
@@ -40,7 +42,7 @@
     <a href="dashboard.html" aria-label="Tutup" class="absolute inset-0 bg-ink/60"></a>
 
     <!-- Bottom sheet biodata -->
-    <form action="dashboard.html" class="relative z-10 mt-14 flex-1 bg-white rounded-t-[28px] pt-2.5 pb-7 px-5 flex flex-col gap-3.5">
+    <form action="dashboard.html" data-api="biodata" class="relative z-10 mt-14 flex-1 bg-white rounded-t-[28px] pt-2.5 pb-7 px-5 flex flex-col gap-3.5">
       <div class="flex justify-center"><div class="h-[5px] w-11 rounded-[3px] bg-line"></div></div>
 
       <div class="flex items-start justify-between">
@@ -274,7 +276,7 @@
 
         <div class="bg-[#feeee8] border border-line rounded-[28px] px-7 xl:px-9 py-8 flex flex-col xl:flex-row items-stretch xl:items-center gap-5 xl:gap-7">
           <div class="flex-1 min-w-0 flex flex-col gap-2.5">
-            <p class="text-[28px] xl:text-[34px] font-extrabold tracking-[-0.34px]">Selamat datang, Ibu Sari</p>
+            <p class="text-[28px] xl:text-[34px] font-extrabold tracking-[-0.34px]" data-pasien="sapaan">Selamat datang, Ibu Sari</p>
             <p class="text-[17px] leading-[1.55]">Pendamping digital Anda untuk memahami dan mengelola kelelahan. Mari atur energi Anda dengan bijak hari ini.</p>
             <p class="text-base font-bold leading-normal">Kenali tubuh Anda. Kelola energi Anda. Tingkatkan kualitas hidup Anda.</p>
             <div class="flex gap-3 pt-2.5">
@@ -347,8 +349,8 @@
             <img src="assets/img/web/avatar-pasien-48.svg" alt="" width="48" height="48" class="absolute left-2 top-4" />
           </div>
           <div class="flex-1 min-w-0 flex flex-col gap-1">
-            <p class="text-lg font-extrabold">Sari Wulandari</p>
-            <p class="text-[13px] text-ink-2">52 tahun, pejuang sejak 2024</p>
+            <p class="text-lg font-extrabold" data-pasien="nama">Sari Wulandari</p>
+            <p class="text-[13px] text-ink-2" data-pasien="ringkas">52 tahun, pejuang sejak 2024</p>
             <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <span class="bg-teal-soft rounded-full px-2 py-[3px] text-xs font-bold text-teal-dark">Progres harian Anda</span>
               <a href="biodata.html" class="flex items-center gap-1.5 text-sm font-bold text-red"><img src="assets/img/web/icon-edit-merah.svg" alt="" width="16" height="16" />Lengkapi biodata</a>
@@ -379,7 +381,7 @@
     <a href="dashboard.html" aria-label="Tutup" class="fixed inset-0 bg-ink/60"></a>
 
     <!-- Modal biodata -->
-    <form action="dashboard.html" role="dialog" aria-modal="true" aria-labelledby="judul-biodata-web" class="relative z-10 my-10 w-[760px] max-w-[calc(100%-48px)] bg-white rounded-[28px] p-8 flex flex-col gap-[18px] shadow-[0_24px_30px_rgba(26,13,5,0.25)]">
+    <form action="dashboard.html" data-api="biodata" role="dialog" aria-modal="true" aria-labelledby="judul-biodata-web" class="relative z-10 my-10 w-[760px] max-w-[calc(100%-48px)] bg-white rounded-[28px] p-8 flex flex-col gap-[18px] shadow-[0_24px_30px_rgba(26,13,5,0.25)]">
       <div class="flex items-start justify-between gap-4">
         <div class="flex flex-col gap-1.5">
           <h1 id="judul-biodata-web" class="text-[26px] font-extrabold">Biodata pasien</h1>
@@ -612,6 +614,12 @@
   </style>
 
   <script>
+    // Setelah biodata tersimpan ke Google Sheets, kembali ke Beranda.
+    document.querySelectorAll('form[data-api="biodata"]').forEach(function (form) {
+      form.addEventListener('biodata-tersimpan', function () {
+        location.href = form.getAttribute('action') || 'dashboard.html';
+      });
+    });
     // Slider tingkat fatigue 0–10 (tampilan HP; tampilan Web memakai pilihan skala radio tanpa JS)
     document.querySelectorAll('[data-fatigue]').forEach(function (grup) {
       var input = grup.querySelector('[data-input-fatigue]');

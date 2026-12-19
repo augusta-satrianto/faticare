@@ -9,6 +9,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="assets/js/tailwind-config.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api.js"></script>
   <link rel="stylesheet" href="assets/css/app.css" />
 </head>
 <body class="bg-latar font-sans text-ink">
@@ -31,8 +33,8 @@
       <section class="bg-white rounded-[22px] p-[18px] flex flex-col gap-3.5 shadow-[0_4px_16px_0_rgba(59,36,23,0.08)]">
         <div class="flex items-center gap-3.5">
           <div class="flex-1 min-w-0 flex flex-col gap-1">
-            <p class="text-lg font-extrabold">Sari Wulandari</p>
-            <p class="text-[13px] text-ink-2">52 tahun · Pejuang kanker sejak 2024</p>
+            <p class="text-lg font-extrabold" data-pasien="nama">Sari Wulandari</p>
+            <p class="text-[13px] text-ink-2" data-pasien="ringkas" data-pemisah=" · ">52 tahun · Pejuang kanker sejak 2024</p>
             <span class="self-start bg-teal-soft rounded-full px-2 py-[3px] text-xs font-bold text-red">Kami disini bersama Anda</span>
           </div>
           <div class="relative size-10 shrink-0 rounded-full bg-abu overflow-hidden">
@@ -51,29 +53,29 @@
         <div class="flex flex-col gap-2.5">
           <p class="text-[11px] font-bold tracking-[0.55px] text-teal-dark">IDENTITAS</p>
           <dl class="grid grid-cols-2 gap-3">
-            <div class="flex flex-col gap-1"><dt class="text-[13px] font-medium text-ink-2">Usia</dt><dd class="text-base font-bold">52 tahun</dd></div>
-            <div class="flex flex-col gap-1"><dt class="text-[13px] font-medium text-ink-2">Jenis kelamin</dt><dd class="text-base font-bold">Perempuan</dd></div>
-            <div class="flex flex-col gap-1"><dt class="text-[13px] font-medium text-ink-2">Nomor HP</dt><dd class="text-base font-bold">0812 3456 7890</dd></div>
-            <div class="flex flex-col gap-1"><dt class="text-[13px] font-medium text-ink-2">Pejuang sejak</dt><dd class="text-base font-bold">2024</dd></div>
-            <div class="col-span-2 flex flex-col gap-1"><dt class="text-[13px] font-medium text-ink-2">Alamat</dt><dd class="text-base font-bold">Jl. Melati No. 12, Sleman, Yogyakarta</dd></div>
+            <div class="flex flex-col gap-1"><dt class="text-[13px] font-medium text-ink-2">Usia</dt><dd class="text-base font-bold" data-bio="usia">52 tahun</dd></div>
+            <div class="flex flex-col gap-1"><dt class="text-[13px] font-medium text-ink-2">Jenis kelamin</dt><dd class="text-base font-bold" data-bio="jenis_kelamin">Perempuan</dd></div>
+            <div class="flex flex-col gap-1"><dt class="text-[13px] font-medium text-ink-2">Nomor HP</dt><dd class="text-base font-bold" data-bio="telepon">0812 3456 7890</dd></div>
+            <div class="flex flex-col gap-1"><dt class="text-[13px] font-medium text-ink-2">Pejuang sejak</dt><dd class="text-base font-bold" data-bio="pejuang_sejak">2024</dd></div>
+            <div class="col-span-2 flex flex-col gap-1"><dt class="text-[13px] font-medium text-ink-2">Alamat</dt><dd class="text-base font-bold" data-bio="alamat">Jl. Melati No. 12, Sleman, Yogyakarta</dd></div>
           </dl>
         </div>
         <hr class="border-line" />
         <div class="flex flex-col gap-2.5">
           <p class="text-[11px] font-bold tracking-[0.55px] text-teal-dark">KONDISI KESEHATAN</p>
           <dl class="grid grid-cols-2 gap-3">
-            <div class="flex flex-col gap-1"><dt class="text-[13px] font-medium text-ink-2">Jenis kanker</dt><dd class="text-base font-bold">Kanker payudara</dd></div>
-            <div class="flex flex-col gap-1"><dt class="text-[13px] font-medium text-ink-2">Stadium</dt><dd class="text-base font-bold">Stadium II</dd></div>
-            <div class="flex flex-col gap-1"><dt class="text-[13px] font-medium text-ink-2">Siklus kemoterapi</dt><dd class="text-base font-bold">Siklus ke-3</dd></div>
-            <div class="flex flex-col gap-1"><dt class="text-[13px] font-medium text-ink-2">Nilai Fatigue Pre-test</dt><dd class="text-base font-bold">6.00</dd></div>
+            <div class="flex flex-col gap-1"><dt class="text-[13px] font-medium text-ink-2">Jenis kanker</dt><dd class="text-base font-bold" data-bio="jenis_kanker">Kanker payudara</dd></div>
+            <div class="flex flex-col gap-1"><dt class="text-[13px] font-medium text-ink-2">Stadium</dt><dd class="text-base font-bold" data-bio="stadium">Stadium II</dd></div>
+            <div class="flex flex-col gap-1"><dt class="text-[13px] font-medium text-ink-2">Siklus kemoterapi</dt><dd class="text-base font-bold" data-bio="siklus_kemoterapi">Siklus ke-3</dd></div>
+            <div class="flex flex-col gap-1"><dt class="text-[13px] font-medium text-ink-2">Nilai Fatigue Pre-test</dt><dd class="text-base font-bold" data-bio="fatigue_pretest">6.00</dd></div>
           </dl>
         </div>
         <hr class="border-line" />
         <div class="flex flex-col gap-2.5">
           <p class="text-[11px] font-bold tracking-[0.55px] text-teal-dark">INFORMASI KELELAHAN</p>
           <dl class="grid grid-cols-2 gap-3">
-            <div class="flex flex-col gap-1"><dt class="text-[13px] font-medium text-ink-2">Pernah dapat info</dt><dd class="text-base font-bold">Iya</dd></div>
-            <div class="flex flex-col gap-1"><dt class="text-[13px] font-medium text-ink-2">Sumber informasi</dt><dd class="text-base font-bold">Tenaga kesehatan</dd></div>
+            <div class="flex flex-col gap-1"><dt class="text-[13px] font-medium text-ink-2">Pernah dapat info</dt><dd class="text-base font-bold" data-bio="pernah_dapat_info">Iya</dd></div>
+            <div class="flex flex-col gap-1"><dt class="text-[13px] font-medium text-ink-2">Sumber informasi</dt><dd class="text-base font-bold" data-bio="sumber_info">Tenaga kesehatan</dd></div>
           </dl>
         </div>
       </section>
@@ -106,7 +108,7 @@
         </a>
       </section>
 
-      <a href="index.html" class="h-14 rounded-2xl bg-white border-2 border-line text-lg font-bold flex items-center justify-center hover:bg-cream transition">Keluar dari akun</a>
+      <a href="index.html" data-keluar class="h-14 rounded-2xl bg-white border-2 border-line text-lg font-bold flex items-center justify-center hover:bg-cream transition">Keluar dari akun</a>
     </div>
   </main>
 
@@ -157,8 +159,8 @@
             <img src="assets/img/web/avatar-pasien-48.svg" alt="" width="48" height="48" class="absolute left-2 top-4" />
           </div>
         <div class="flex-1 min-w-0 flex flex-col gap-1.5">
-          <p class="text-[26px] font-extrabold tracking-[-0.26px]">Sari Wulandari</p>
-          <p class="text-[15px] text-ink-2">52 tahun · Perempuan · Pejuang kanker sejak 2024</p>
+          <p class="text-[26px] font-extrabold tracking-[-0.26px]" data-pasien="nama">Sari Wulandari</p>
+          <p class="text-[15px] text-ink-2" data-pasien="ringkas" data-pemisah=" · ">52 tahun · Perempuan · Pejuang kanker sejak 2024</p>
           <div class="flex flex-wrap gap-2">
             <span class="bg-teal-soft rounded-full px-2.5 py-1 text-xs font-bold text-red">Kami disini bersama Anda</span>
             <span class="bg-lavender-soft rounded-full px-2.5 py-1 text-xs font-bold text-orange-dark">Intervensi minggu ke-2 dari 3</span>
@@ -178,30 +180,30 @@
           <div class="flex flex-col gap-3">
             <p class="text-xs font-bold tracking-[0.6px] text-teal-dark">IDENTITAS</p>
             <dl class="grid grid-cols-2 gap-x-6 gap-y-4">
-              <div class="flex flex-col gap-1"><dt class="text-[13px] font-medium text-ink-2">Nama lengkap</dt><dd class="text-base font-bold">Sari Wulandari</dd></div>
-              <div class="flex flex-col gap-1"><dt class="text-[13px] font-medium text-ink-2">Usia</dt><dd class="text-base font-bold">52 tahun</dd></div>
-              <div class="flex flex-col gap-1"><dt class="text-[13px] font-medium text-ink-2">Jenis kelamin</dt><dd class="text-base font-bold">Perempuan</dd></div>
-              <div class="flex flex-col gap-1"><dt class="text-[13px] font-medium text-ink-2">Pejuang kanker sejak tahun</dt><dd class="text-base font-bold">2024</dd></div>
-              <div class="flex flex-col gap-1"><dt class="text-[13px] font-medium text-ink-2">Nomor HP</dt><dd class="text-base font-bold">0812 3456 7890</dd></div>
-              <div class="flex flex-col gap-1"><dt class="text-[13px] font-medium text-ink-2">Alamat</dt><dd class="text-base font-bold">Jl. Melati No. 12, Sleman, Yogyakarta</dd></div>
+              <div class="flex flex-col gap-1"><dt class="text-[13px] font-medium text-ink-2">Nama lengkap</dt><dd class="text-base font-bold" data-bio="nama">Sari Wulandari</dd></div>
+              <div class="flex flex-col gap-1"><dt class="text-[13px] font-medium text-ink-2">Usia</dt><dd class="text-base font-bold" data-bio="usia">52 tahun</dd></div>
+              <div class="flex flex-col gap-1"><dt class="text-[13px] font-medium text-ink-2">Jenis kelamin</dt><dd class="text-base font-bold" data-bio="jenis_kelamin">Perempuan</dd></div>
+              <div class="flex flex-col gap-1"><dt class="text-[13px] font-medium text-ink-2">Pejuang kanker sejak tahun</dt><dd class="text-base font-bold" data-bio="pejuang_sejak">2024</dd></div>
+              <div class="flex flex-col gap-1"><dt class="text-[13px] font-medium text-ink-2">Nomor HP</dt><dd class="text-base font-bold" data-bio="telepon">0812 3456 7890</dd></div>
+              <div class="flex flex-col gap-1"><dt class="text-[13px] font-medium text-ink-2">Alamat</dt><dd class="text-base font-bold" data-bio="alamat">Jl. Melati No. 12, Sleman, Yogyakarta</dd></div>
             </dl>
           </div>
           <hr class="border-line" />
           <div class="flex flex-col gap-3">
             <p class="text-xs font-bold tracking-[0.6px] text-teal-dark">KONDISI KESEHATAN</p>
             <dl class="grid grid-cols-2 gap-x-6 gap-y-4">
-              <div class="flex flex-col gap-1"><dt class="text-[13px] font-medium text-ink-2">Jenis kanker</dt><dd class="text-base font-bold">Kanker payudara</dd></div>
-              <div class="flex flex-col gap-1"><dt class="text-[13px] font-medium text-ink-2">Stadium kanker</dt><dd class="text-base font-bold">Stadium II</dd></div>
-              <div class="flex flex-col gap-1"><dt class="text-[13px] font-medium text-ink-2">Siklus kemoterapi</dt><dd class="text-base font-bold">Siklus ke-3</dd></div>
-              <div class="flex flex-col gap-1"><dt class="text-[13px] font-medium text-ink-2">Nilai fatigue saat pretest</dt><dd class="text-base font-bold">6.00</dd></div>
+              <div class="flex flex-col gap-1"><dt class="text-[13px] font-medium text-ink-2">Jenis kanker</dt><dd class="text-base font-bold" data-bio="jenis_kanker">Kanker payudara</dd></div>
+              <div class="flex flex-col gap-1"><dt class="text-[13px] font-medium text-ink-2">Stadium kanker</dt><dd class="text-base font-bold" data-bio="stadium">Stadium II</dd></div>
+              <div class="flex flex-col gap-1"><dt class="text-[13px] font-medium text-ink-2">Siklus kemoterapi</dt><dd class="text-base font-bold" data-bio="siklus_kemoterapi">Siklus ke-3</dd></div>
+              <div class="flex flex-col gap-1"><dt class="text-[13px] font-medium text-ink-2">Nilai fatigue saat pretest</dt><dd class="text-base font-bold" data-bio="fatigue_pretest">6.00</dd></div>
             </dl>
           </div>
           <hr class="border-line" />
           <div class="flex flex-col gap-3">
             <p class="text-xs font-bold tracking-[0.6px] text-teal-dark">INFORMASI MANAJEMEN KELELAHAN</p>
             <dl class="grid grid-cols-2 gap-x-6 gap-y-4">
-              <div class="flex flex-col gap-1"><dt class="text-[13px] font-medium text-ink-2">Pernah mendapat informasi</dt><dd class="text-base font-bold">Iya</dd></div>
-              <div class="flex flex-col gap-1"><dt class="text-[13px] font-medium text-ink-2">Sumber informasi</dt><dd class="text-base font-bold">Tenaga kesehatan</dd></div>
+              <div class="flex flex-col gap-1"><dt class="text-[13px] font-medium text-ink-2">Pernah mendapat informasi</dt><dd class="text-base font-bold" data-bio="pernah_dapat_info">Iya</dd></div>
+              <div class="flex flex-col gap-1"><dt class="text-[13px] font-medium text-ink-2">Sumber informasi</dt><dd class="text-base font-bold" data-bio="sumber_info">Tenaga kesehatan</dd></div>
             </dl>
           </div>
         </section>
@@ -242,7 +244,7 @@
             </a>
           </section>
 
-          <a href="index.html" class="h-14 rounded-2xl bg-white border-2 border-line text-lg font-bold flex items-center justify-center hover:bg-cream transition">Keluar dari akun</a>
+          <a href="index.html" data-keluar class="h-14 rounded-2xl bg-white border-2 border-line text-lg font-bold flex items-center justify-center hover:bg-cream transition">Keluar dari akun</a>
         </div>
       </div>
     </div>

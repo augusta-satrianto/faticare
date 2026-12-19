@@ -9,6 +9,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="assets/js/tailwind-config.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api.js"></script>
   <link rel="stylesheet" href="assets/css/app.css" />
 </head>
 <body class="bg-latar font-sans text-ink">
@@ -45,8 +47,8 @@
           <div class="relative size-10 rounded-full bg-abu overflow-hidden">
             <img src="assets/img/avatar-akun.svg" alt="" width="32" height="32" class="absolute left-1 top-2" />
           </div>
-          <p class="text-lg font-extrabold tracking-[-0.18px]">Sari Wulandari</p>
-          <p class="text-[13px] text-ink-2">52 tahun, pejuang sejak 2024</p>
+          <p class="text-lg font-extrabold tracking-[-0.18px]" data-pasien="nama">Sari Wulandari</p>
+          <p class="text-[13px] text-ink-2" data-pasien="ringkas">52 tahun, pejuang sejak 2024</p>
           <p class="text-sm font-medium text-ink-2">Progres harian Anda</p>
           <a href="biodata.html" class="flex items-center gap-0.5 text-sm font-bold text-red hover:underline">
             Lengkapi biodata
@@ -74,7 +76,7 @@
       <!-- Kartu sapaan -->
       <div class="relative overflow-hidden bg-teal rounded-[26px] px-5 py-[22px] flex flex-col gap-2.5">
         <img src="assets/img/ilustrasi-sapaan.svg" alt="" width="170" height="190" class="absolute left-[218px] top-[52px]" />
-        <h1 class="relative text-[22px] font-extrabold tracking-[-0.22px] text-white">Selamat datang, Ibu Sari</h1>
+        <h1 class="relative text-[22px] font-extrabold tracking-[-0.22px] text-white" data-pasien="sapaan">Selamat datang, Ibu Sari</h1>
         <p class="relative w-[220px] text-sm font-medium leading-[1.55] text-white">
           Pendamping digital Anda untuk memahami dan mengelola kelelahan. Mari atur energi Anda dengan bijak hari ini.
         </p>
@@ -279,7 +281,7 @@
       <div class="relative overflow-hidden bg-teal rounded-[28px] px-7 xl:px-9 py-8 flex flex-col xl:flex-row items-stretch xl:items-center gap-5 xl:gap-7">
         <img src="assets/img/web/dashboard-dekor-sapaan.svg" alt="" width="260" height="300" class="absolute right-[-60px] top-[23px] w-[260px] h-[300px]" aria-hidden="true" />
         <div class="relative flex-1 min-w-0 flex flex-col gap-2.5">
-          <h1 class="text-[28px] xl:text-[34px] font-extrabold tracking-[-0.34px] text-white">Selamat datang, Ibu Sari</h1>
+          <h1 class="text-[28px] xl:text-[34px] font-extrabold tracking-[-0.34px] text-white" data-pasien="sapaan">Selamat datang, Ibu Sari</h1>
           <p class="text-[17px] leading-[1.55] text-white">Pendamping digital Anda untuk memahami dan mengelola kelelahan. Mari atur energi Anda dengan bijak hari ini.</p>
           <p class="text-base font-bold leading-normal text-white">Kenali tubuh Anda. Kelola energi Anda. Tingkatkan kualitas hidup Anda.</p>
           <div class="flex gap-3 pt-2.5">
@@ -358,8 +360,8 @@
             <img src="assets/img/web/avatar-pasien-48.svg" alt="" width="48" height="48" class="absolute left-2 top-4" />
           </div>
           <div class="flex-1 min-w-0 flex flex-col gap-1">
-            <p class="text-lg font-extrabold">Sari Wulandari</p>
-            <p class="text-[13px] text-ink-2">52 tahun, pejuang sejak 2024</p>
+            <p class="text-lg font-extrabold" data-pasien="nama">Sari Wulandari</p>
+            <p class="text-[13px] text-ink-2" data-pasien="ringkas">52 tahun, pejuang sejak 2024</p>
             <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
               <span class="bg-teal-soft rounded-full px-2 py-[3px] text-xs font-bold text-teal-dark">Progres harian Anda</span>
               <a href="biodata.html" class="flex items-center gap-1.5 text-sm font-bold text-red hover:underline">

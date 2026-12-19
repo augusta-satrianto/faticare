@@ -9,6 +9,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="assets/js/tailwind-config.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api.js"></script>
   <link rel="stylesheet" href="assets/css/app.css" />
 </head>
 <body class="bg-latar font-sans text-ink">
@@ -225,6 +227,15 @@
         var ok = lengkap && k === JAWABAN;
         skor.forEach(function (el) { el.textContent = ok ? 1 : 0; });
         if (!lengkap) return;
+        // Simpan jawaban ke Google Sheets (tab Kuis), sekali per jawaban berbeda
+        // (ditunda 2 detik setelah huruf terakhir diubah, supaya koreksi huruf tidak tercatat berkali-kali)
+        clearTimeout(akar._tunda);
+        akar._tunda = setTimeout(function () {
+          if (!window.FatiAPI || akar._terkirim === k) return;
+          akar._terkirim = k;
+          var judul = (akar.closest('main, .web-frame') || document).querySelector('h2');
+          FatiAPI.simpanKuis({ kuis: 'Kuis 2 · Tebak kata', soal: judul ? judul.textContent.trim() : '', jawaban: k, benar: ok, skor: ok ? 1 : 0 });
+        }, 2000);
         umpan.classList.toggle('bg-teal-soft', ok);
         umpan.classList.toggle('bg-red-soft', !ok);
         teks.classList.toggle('text-red-dark', !ok);

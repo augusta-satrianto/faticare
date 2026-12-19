@@ -9,6 +9,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="assets/js/tailwind-config.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api.js"></script>
   <link rel="stylesheet" href="assets/css/app.css" />
 </head>
 <body class="bg-latar font-sans text-ink">
@@ -275,6 +277,9 @@
         });
         benar.classList.toggle('hidden', !ok);
         salah.classList.toggle('hidden', ok);
+        // Simpan jawaban ke Google Sheets (tab Kuis)
+        var judul = (grup.closest('main, .web-frame') || document).querySelector('h2');
+        if (window.FatiAPI) FatiAPI.simpanKuis({ kuis: 'Kuis 1 · Pilihan ganda', soal: judul ? judul.textContent.trim() : '', jawaban: el.dataset.opsi, benar: ok });
       });
     });
   </script>

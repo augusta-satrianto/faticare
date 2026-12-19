@@ -9,6 +9,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="assets/js/tailwind-config.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/api.js"></script>
   <link rel="stylesheet" href="assets/css/app.css" />
 </head>
 <body class="bg-latar font-sans text-ink">
@@ -284,6 +286,24 @@
 
       render();
     })();
+  
+    // Simpan hasil menjodohkan ke Google Sheets (tab Kuis) saat lanjut ke soal berikutnya.
+    document.querySelectorAll('a[href="kuis-hasil.html"]').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        if (!window.FatiAPI || !FatiAPI.aktif || !FatiAPI.sesi()) return;
+        e.preventDefault();
+        var akar = document.querySelector('[data-jodoh]');
+        var pasang = Array.prototype.map.call(akar.querySelectorAll('[data-a]'), function (b) {
+          var kode = b.querySelector('span:last-child');
+          return b.dataset.a + '-' + (kode ? kode.textContent.trim() : '?');
+        }).join(', ');
+        var skor = document.querySelector('[data-skor]');
+        var lanjut = function () { location.href = a.href; };
+        var batas = setTimeout(lanjut, 5000);
+        FatiAPI.simpanKuis({ kuis: 'Kuis 3 · Menjodohkan', soal: 'Kolom A ke Kolom B', jawaban: pasang, skor: (skor ? skor.textContent : '0') + '/10' })
+          .then(function () { clearTimeout(batas); lanjut(); });
+      });
+    });
   </script>
 </body>
 </html>
