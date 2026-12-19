@@ -16,28 +16,27 @@
 </head>
 <body class="bg-latar font-sans text-ink" data-halaman="masuk">
   <!-- Masuk Admin / Peneliti (gaya mengikuti halaman Masuk Website) -->
-  <main class="min-h-dvh flex items-center justify-center px-5 py-10 relative overflow-hidden">
-    <div class="absolute inset-x-0 top-0 h-[260px] bg-teal rounded-b-[40px]" aria-hidden="true"></div>
-    <form data-form-admin class="relative w-full max-w-[440px] bg-white rounded-[28px] px-7 py-8 flex flex-col gap-5 shadow-[0_24px_40px_rgba(26,13,5,0.12)]">
-      <div class="flex items-center gap-2.5">
-        <img src="assets/img/web/pita-kanker-sidebar.svg" alt="" width="30" height="42" />
-        <span class="text-xl font-extrabold">FatiCare Admin</span>
+  <main class="min-h-dvh flex items-center justify-center px-5 py-6">
+    <form data-form-admin class="w-full max-w-[380px] bg-white rounded-[24px] px-6 py-6 flex flex-col gap-3.5 shadow-[0_16px_32px_rgba(26,13,5,0.08)]">
+      <div class="flex items-center gap-2">
+        <img src="assets/img/web/pita-kanker-sidebar.svg" alt="" width="20" height="28" />
+        <span class="text-base font-extrabold">FatiCare Admin</span>
       </div>
-      <div class="flex flex-col gap-1">
-        <h1 class="text-[28px] font-extrabold leading-tight">Masuk admin</h1>
-        <p class="text-[15px] text-ink-2">Khusus tim peneliti dan perawat untuk memantau pasien.</p>
+      <div class="flex flex-col gap-0.5">
+        <h1 class="text-[22px] font-extrabold leading-tight">Masuk admin</h1>
+        <p class="text-sm text-ink-2">Khusus tim peneliti dan perawat untuk memantau pasien.</p>
       </div>
-      <label class="flex flex-col gap-2">
-        <span class="text-[15px] font-bold">Username</span>
-        <input name="username" type="text" autocomplete="username" required placeholder="Masukkan username" class="h-[52px] px-4 rounded-[14px] border-2 border-line bg-white text-base outline-none focus:border-teal" />
+      <label class="flex flex-col gap-1.5">
+        <span class="text-sm font-bold">Username</span>
+        <input name="username" type="text" autocomplete="username" required placeholder="Masukkan username" class="h-11 px-3.5 rounded-xl border-2 border-line bg-white text-[15px] outline-none focus:border-teal" />
       </label>
-      <label class="flex flex-col gap-2">
-        <span class="text-[15px] font-bold">Kata sandi</span>
-        <input name="sandi" type="password" autocomplete="current-password" required placeholder="Masukkan kata sandi" class="h-[52px] px-4 rounded-[14px] border-2 border-line bg-white text-base outline-none focus:border-teal" />
+      <label class="flex flex-col gap-1.5">
+        <span class="text-sm font-bold">Kata sandi</span>
+        <input name="sandi" type="password" autocomplete="current-password" required placeholder="Masukkan kata sandi" class="h-11 px-3.5 rounded-xl border-2 border-line bg-white text-[15px] outline-none focus:border-teal" />
       </label>
-      <p data-pesan class="text-sm font-semibold min-h-[1em]" role="alert"></p>
-      <button type="submit" class="h-14 rounded-2xl bg-red text-lg font-bold text-white hover:brightness-95 transition disabled:opacity-60">Masuk</button>
-      <a href="./" class="text-center text-sm font-semibold text-ink-2 hover:underline">Bukan admin? Kembali ke FatiCare</a>
+      <p data-pesan class="text-sm font-semibold empty:hidden" role="alert"></p>
+      <button type="submit" class="mt-1 h-12 rounded-xl bg-red text-base font-bold text-white hover:brightness-95 transition disabled:opacity-60">Masuk</button>
+      <a href="./" class="text-center text-[13px] font-semibold text-ink-2 hover:underline">Bukan admin? Kembali ke FatiCare</a>
     </form>
   </main>
   <script src="assets/js/admin.js"></script>
