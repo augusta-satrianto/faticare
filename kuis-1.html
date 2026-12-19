@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="assets/js/tailwind-config.js"></script>
+  <script src="assets/js/tautan.js"></script>
   <script src="assets/js/config.js"></script>
   <script src="assets/js/api.js"></script>
   <link rel="stylesheet" href="assets/css/app.css" />
@@ -20,7 +21,7 @@
 
     <!-- Topbar HP (Berwarna) -->
     <header class="relative flex items-center justify-between px-5 pt-3.5 pb-3 border-b border-line">
-      <a href="dashboard.html" class="flex items-center gap-2">
+      <a href="dashboard" class="flex items-center gap-2">
         <img src="assets/img/pita-kanker-topbar.svg" alt="" width="22" height="31" />
         <span class="text-[24px] font-extrabold tracking-[-0.48px] text-white">Fati<span class="text-lavender">Care</span></span>
       </a>
@@ -30,7 +31,7 @@
           <img src="assets/img/icon-bell-putih.svg" alt="" width="20" height="20" />
           <span class="absolute left-[24.5px] -top-[7.5px] size-5 rounded-[10px] bg-red border-2 border-white flex items-center justify-center text-[11px] font-extrabold text-white">1</span>
         </button>
-        <a href="akun.html" aria-label="Akun" class="relative size-10 rounded-[20px] bg-abu overflow-hidden">
+        <a href="akun" aria-label="Akun" class="relative size-10 rounded-[20px] bg-abu overflow-hidden">
           <img src="assets/img/avatar-akun.svg" alt="" width="32" height="32" class="absolute left-1 top-2" />
         </a>
       </div>
@@ -94,7 +95,7 @@
           <p class="text-[14px] leading-[1.5] text-red-dark"><span class="font-extrabold">Belum tepat.</span> Jawaban yang benar adalah B: dahulukan yang penting, minta bantuan untuk yang berat.</p>
         </div>
 
-        <a href="kuis-hasil.html" class="h-14 rounded-2xl bg-red text-white text-[18px] font-bold flex items-center justify-center px-7 hover:brightness-95 transition">Soal berikutnya</a>
+        <a href="kuis-hasil" class="h-14 rounded-2xl bg-red text-white text-[18px] font-bold flex items-center justify-center px-7 hover:brightness-95 transition">Soal berikutnya</a>
       </div>
 
       <div class="bg-lavender-soft rounded-[18px] p-4 flex flex-col gap-1">
@@ -105,19 +106,19 @@
 
     <!-- Navigasi Bawah HP (aktif: Kuis) -->
     <nav class="sticky bottom-0 z-10 h-[84px] bg-white border-t border-line flex items-center px-2.5 pt-2 pb-[18px]">
-      <a href="dashboard.html" class="flex-1 flex flex-col items-center gap-1 py-2 rounded-2xl">
+      <a href="dashboard" class="flex-1 flex flex-col items-center gap-1 py-2 rounded-2xl">
         <img src="assets/img/icon-home.svg" alt="" width="24" height="24" />
         <span class="text-[11px] font-semibold text-ink-2">Beranda</span>
       </a>
-      <a href="belajar.html" class="flex-1 flex flex-col items-center gap-1 py-2 rounded-2xl">
+      <a href="belajar" class="flex-1 flex flex-col items-center gap-1 py-2 rounded-2xl">
         <img src="assets/img/icon-book.svg" alt="" width="24" height="24" />
         <span class="text-[11px] font-semibold text-ink-2">Belajar</span>
       </a>
-      <a href="kuis.html" aria-current="page" class="flex-1 flex flex-col items-center gap-1 py-2 rounded-2xl bg-teal-soft">
+      <a href="kuis" aria-current="page" class="flex-1 flex flex-col items-center gap-1 py-2 rounded-2xl bg-teal-soft">
         <img src="assets/img/icon-trophy-aktif.svg" alt="" width="24" height="24" />
         <span class="text-[11px] font-bold text-teal-dark">Kuis</span>
       </a>
-      <a href="bantuan.html" class="flex-1 flex flex-col items-center gap-1 py-2 rounded-2xl">
+      <a href="bantuan" class="flex-1 flex flex-col items-center gap-1 py-2 rounded-2xl">
         <img src="assets/img/icon-help.svg" alt="" width="24" height="24" />
         <span class="text-[11px] font-semibold text-ink-2">Bantuan</span>
       </a>
@@ -129,24 +130,24 @@
     <!-- Sidebar · aktif: Kuis -->
     <nav class="web-sidebar shrink-0 w-[104px] bg-white border-r border-line flex flex-col items-center px-2.5 py-6" aria-label="Navigasi utama">
       <div class="flex flex-col gap-2 items-center w-full">
-        <a href="dashboard.html" class="pb-5" aria-label="FatiCare"><img src="assets/img/web/pita-kanker-sidebar.svg" alt="" width="30" height="42" /></a>
-        <a href="dashboard.html" class="w-full flex flex-col items-center gap-1.5 px-0.5 py-3 rounded-2xl hover:bg-cream transition">
+        <a href="dashboard" class="pb-5" aria-label="FatiCare"><img src="assets/img/web/pita-kanker-sidebar.svg" alt="" width="30" height="42" /></a>
+        <a href="dashboard" class="w-full flex flex-col items-center gap-1.5 px-0.5 py-3 rounded-2xl hover:bg-cream transition">
           <img src="assets/img/web/icon-home.svg" alt="" width="26" height="26" />
           <span class="text-xs font-semibold text-ink-2">Dashboard</span>
         </a>
-        <a href="belajar.html" class="w-full flex flex-col items-center gap-1.5 px-0.5 py-3 rounded-2xl hover:bg-cream transition">
+        <a href="belajar" class="w-full flex flex-col items-center gap-1.5 px-0.5 py-3 rounded-2xl hover:bg-cream transition">
           <img src="assets/img/web/icon-book.svg" alt="" width="26" height="26" />
           <span class="text-xs font-semibold text-ink-2">Belajar</span>
         </a>
-        <a href="kuis.html" aria-current="page" class="w-full flex flex-col items-center gap-1.5 px-0.5 py-3 rounded-2xl bg-teal-soft">
+        <a href="kuis" aria-current="page" class="w-full flex flex-col items-center gap-1.5 px-0.5 py-3 rounded-2xl bg-teal-soft">
           <img src="assets/img/web/icon-trophy-aktif.svg" alt="" width="26" height="26" />
           <span class="text-xs font-semibold text-teal-dark">Kuis</span>
         </a>
-        <a href="bantuan.html" class="w-full flex flex-col items-center gap-1.5 px-0.5 py-3 rounded-2xl hover:bg-cream transition">
+        <a href="bantuan" class="w-full flex flex-col items-center gap-1.5 px-0.5 py-3 rounded-2xl hover:bg-cream transition">
           <img src="assets/img/web/icon-help.svg" alt="" width="26" height="26" />
           <span class="text-xs font-semibold text-ink-2">Bantuan</span>
         </a>
-        <a href="akun.html" class="w-full flex flex-col items-center gap-1.5 px-0.5 py-3 rounded-2xl hover:bg-cream transition">
+        <a href="akun" class="w-full flex flex-col items-center gap-1.5 px-0.5 py-3 rounded-2xl hover:bg-cream transition">
           <img src="assets/img/web/icon-user.svg" alt="" width="26" height="26" />
           <span class="text-xs font-semibold text-ink-2">Akun</span>
         </a>
@@ -219,7 +220,7 @@
 
           <div class="flex-1"></div>
           <div class="flex justify-end">
-            <a href="kuis-hasil.html" class="h-14 px-7 rounded-2xl bg-red text-lg font-bold text-white flex items-center justify-center hover:brightness-95 transition">Soal berikutnya</a>
+            <a href="kuis-hasil" class="h-14 px-7 rounded-2xl bg-red text-lg font-bold text-white flex items-center justify-center hover:brightness-95 transition">Soal berikutnya</a>
           </div>
         </div>
 

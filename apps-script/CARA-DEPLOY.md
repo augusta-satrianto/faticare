@@ -61,7 +61,7 @@ URL-nya tetap sama, jadi `config.js` tidak perlu diubah.
 
 ## 5. Membuat akun admin
 
-Halaman admin ada di `admin-masuk.html` (misalnya `https://namaweb.pages.dev/admin-masuk.html`).
+Halaman admin ada di `admin-masuk.html` (misalnya `https://namaweb.pages.dev/admin-masuk`).
 Akun admin tidak bisa dibuat dari website, supaya pasien tidak bisa mendaftar sebagai admin.
 
 1. Di editor Apps Script, cari baris berikut di bagian atas `Code.gs`:

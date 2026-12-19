@@ -25,13 +25,25 @@
 
   function kirim(aksi, data) {
     var s = sesi();
+    var henti = window.AbortController ? new AbortController() : null;
+    var batas = setTimeout(function () { if (henti) henti.abort(); }, 45000);
     return fetch(URL, {
       method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ aksi: aksi, data: data || {}, token: s && s.token })
-    }).then(function (r) { return r.json(); })
-      .catch(function () { throw { pesan: 'Tidak bisa terhubung ke server. Periksa koneksi internet Anda.' }; })
+      body: JSON.stringify({ aksi: aksi, data: data || {}, token: s && s.token }),
+      signal: henti ? henti.signal : undefined
+    }).then(function (r) { return r.text(); })
+      .then(function (t) {
+        try { return JSON.parse(t); } catch (e) {
+          console.error('Balasan Apps Script bukan JSON:', t.slice(0, 500));
+          throw { pesan: 'Server Apps Script membalas dengan error. Pastikan Code.gs terbaru sudah di-deploy ulang (Versi baru).' };
+        }
+      }, function (e) {
+        console.error('Gagal menghubungi Apps Script:', e);
+        throw { pesan: e && e.name === 'AbortError' ? 'Server terlalu lama merespons. Coba lagi beberapa saat lagi.' : 'Tidak bisa terhubung ke server. Periksa koneksi internet Anda.' };
+      })
+      .finally(function () { clearTimeout(batas); })
       .then(function (res) {
-        if (res && res.perluMasuk) { keluar(); location.replace('admin-masuk.html'); }
+        if (res && res.perluMasuk) { keluar(); location.replace((window.FatiTautan || String)('admin-masuk')); }
         if (!res || !res.ok) throw res || { pesan: 'Terjadi kesalahan.' };
         return res;
       });
@@ -201,21 +213,21 @@
   }
 
   function sidebar(aktif) {
-    var menu = [['pantau', 'admin.html', 'Pemantauan pasien'], ['pasien', 'admin-pasien.html', 'Daftar pasien'], ['kuis', 'admin-kuis.html', 'Hasil kuis mingguan'], ['jadwal', 'admin-jadwal.html', 'Jadwal & notifikasi']];
+    var menu = [['pantau', 'admin', 'Pemantauan pasien'], ['pasien', 'admin-pasien', 'Daftar pasien'], ['kuis', 'admin-kuis', 'Hasil kuis mingguan'], ['jadwal', 'admin-jadwal', 'Jadwal & notifikasi']];
     var nama = (sesi() && sesi().admin && sesi().admin.nama) || (URL ? '' : 'Mode contoh');
     var link = function (m, kecil) {
       var on = m[0] === aktif;
       return '<a href="' + m[1] + '"' + (on ? ' aria-current="page"' : '') + ' class="' + (kecil ? 'shrink-0 ' : 'w-full ') + 'flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm whitespace-nowrap transition ' +
         (on ? 'bg-teal-soft text-teal-dark font-bold' : 'text-ink-2 font-semibold hover:bg-cream') + '">' + ikon(m[0]) + '<span>' + m[2] + '</span></a>';
     };
-    var logo = '<a href="admin.html" class="flex items-center gap-2 pl-2 pb-6"><img src="assets/img/web/pita-kanker-sidebar.svg" alt="" width="30" height="42" /><span class="text-lg font-extrabold">FatiCare Admin</span></a>';
-    var keluarBtn = '<a href="admin-masuk.html" data-admin-keluar class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-ink-2 hover:bg-cream transition">' + ikon('keluar') + '<span>Keluar</span></a>';
+    var logo = '<a href="admin" class="flex items-center gap-2 pl-2 pb-6"><img src="assets/img/web/pita-kanker-sidebar.svg" alt="" width="30" height="42" /><span class="text-lg font-extrabold">FatiCare Admin</span></a>';
+    var keluarBtn = '<a href="admin-masuk" data-admin-keluar class="flex items-center gap-3 px-3.5 py-3 rounded-xl text-sm font-semibold text-ink-2 hover:bg-cream transition">' + ikon('keluar') + '<span>Keluar</span></a>';
     return '<nav class="hidden lg:flex web-sidebar shrink-0 w-[240px] bg-white flex-col gap-1.5 px-4 pt-6 pb-6" aria-label="Menu admin">' + logo +
       menu.map(function (m) { return link(m); }).join('') +
       '<div class="mt-auto flex flex-col gap-1">' + (nama ? '<p class="px-3.5 text-xs text-ink-2">' + esc(nama) + '</p>' : '') + keluarBtn + '</div></nav>' +
       // Menu ringkas untuk layar kecil
-      '<div class="lg:hidden sticky top-0 z-20 bg-white border-b border-line"><div class="flex items-center justify-between px-4 pt-3"><a href="admin.html" class="flex items-center gap-2"><img src="assets/img/web/pita-kanker-sidebar.svg" alt="" width="20" height="28" /><span class="font-extrabold">FatiCare Admin</span></a>' +
-      '<a href="admin-masuk.html" data-admin-keluar class="text-sm font-bold text-red">Keluar</a></div>' +
+      '<div class="lg:hidden sticky top-0 z-20 bg-white border-b border-line"><div class="flex items-center justify-between px-4 pt-3"><a href="admin" class="flex items-center gap-2"><img src="assets/img/web/pita-kanker-sidebar.svg" alt="" width="20" height="28" /><span class="font-extrabold">FatiCare Admin</span></a>' +
+      '<a href="admin-masuk" data-admin-keluar class="text-sm font-bold text-red">Keluar</a></div>' +
       '<nav class="flex gap-1 overflow-x-auto px-3 py-2" aria-label="Menu admin">' + menu.map(function (m) { return link(m, true); }).join('') + '</nav></div>';
   }
 
@@ -254,7 +266,7 @@
     }).join('') : '<tr><td colspan="' + kolom.length + '" class="px-3 py-6 text-sm text-ink-2 text-center">' + (kosong || 'Belum ada data.') + '</td></tr>';
     return '<div class="overflow-x-auto"><table class="w-full ' + (lebar || 'min-w-[900px]') + ' border-separate border-spacing-0"><thead class="bg-paper">' + kepala + '</thead><tbody>' + isi + '</tbody></table></div>';
   }
-  function linkDetail(id) { return '<a href="admin-detail.html?id=' + encodeURIComponent(id) + '" class="text-red hover:underline whitespace-nowrap">Detail →</a>'; }
+  function linkDetail(id) { return '<a href="admin-detail?id=' + encodeURIComponent(id) + '" class="text-red hover:underline whitespace-nowrap">Detail →</a>'; }
   function teksKuis(k) {
     if (k.ada) return String(k.nilai);
     if (!k.terbuka) return '<span class="text-abu">Terkunci</span>';
@@ -360,7 +372,7 @@
   HALAMAN.detail = function (d, isi) {
     var id = new URLSearchParams(location.search).get('id');
     var p = d.pasien.filter(function (x) { return x.id === id; })[0];
-    if (!p) { isi.innerHTML = kartu('<p class="text-ink-2">Pasien tidak ditemukan. <a href="admin-pasien.html" class="text-red font-bold">Kembali ke daftar pasien</a></p>'); return; }
+    if (!p) { isi.innerHTML = kartu('<p class="text-ink-2">Pasien tidak ditemukan. <a href="admin-pasien" class="text-red font-bold">Kembali ke daftar pasien</a></p>'); return; }
     document.title = p.nama + ' · FatiCare Admin';
     document.querySelector('[data-judul]').textContent = p.nama;
     document.querySelector('[data-sub]').textContent = 'Pasien' + (p.usia ? ' · ' + p.usia + ' tahun' : '') + ' · Minggu ' + d.mingguAktif + ' intervensi (hari ke-' + Math.min(d.hariKe, 21) + ' dari 21)';
@@ -563,28 +575,35 @@
   function mulai() {
     halaman = document.body.dataset.halaman;
     if (halaman === 'masuk') return halamanMasuk();
-    if (URL && !sesi()) { location.replace('admin-masuk.html'); return; }
+    if (URL && !sesi()) { location.replace((window.FatiTautan || String)('admin-masuk')); return; }
     isiEl = kerangka(halaman === 'detail' ? 'pasien' : halaman, JUDUL[halaman][0], JUDUL[halaman][1]);
+    var lama = setTimeout(function () {
+      var m = isiEl.querySelector('p, div'); if (m && /Memuat/.test(isiEl.textContent)) isiEl.firstChild.textContent = 'Memuat data… (server Google kadang butuh 10–20 detik saat pertama dibuka)';
+    }, 6000);
     (URL ? kirim('adminData') : Promise.resolve(dataContoh())).then(function (raw) {
+      clearTimeout(lama);
       HALAMAN[halaman](olah(raw), isiEl);
     }).catch(function (err) {
-      isiEl.innerHTML = kartu('<p class="text-red font-semibold">' + esc(err.pesan || 'Data tidak bisa dimuat.') + '</p>');
+      clearTimeout(lama);
+      console.error(err);
+      isiEl.innerHTML = kartu('<p class="text-red font-semibold">' + esc((err && err.pesan) || 'Data tidak bisa dimuat. ' + ((err && err.message) || '')) + '</p>' +
+        '<button type="button" onclick="location.reload()" class="mt-3 h-10 px-4 rounded-xl bg-teal text-white text-sm font-bold">Coba lagi</button>');
     });
   }
 
   function halamanMasuk() {
     var form = document.querySelector('[data-form-admin]');
     var pesan = form.querySelector('[data-pesan]');
-    if (!URL) pesan.innerHTML = '<span class="text-ink-2">Database belum dihubungkan. <a href="admin.html" class="font-bold text-teal-dark underline">Lihat mode contoh</a></span>';
-    if (URL && sesi()) location.replace('admin.html');
+    if (!URL) pesan.innerHTML = '<span class="text-ink-2">Database belum dihubungkan. <a href="admin" class="font-bold text-teal-dark underline">Lihat mode contoh</a></span>';
+    if (URL && sesi()) location.replace((window.FatiTautan || String)('admin'));
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      if (!URL) { location.href = 'admin.html'; return; }
+      if (!URL) { location.href = (window.FatiTautan || String)('admin'); return; }
       var tombol = form.querySelector('[type=submit]');
       tombol.disabled = true; tombol.textContent = 'Memeriksa…'; pesan.textContent = '';
       kirim('masukAdmin', { username: form.username.value, sandi: form.sandi.value }).then(function (res) {
         localStorage.setItem(KUNCI, JSON.stringify({ token: res.token, admin: res.admin }));
-        location.href = 'admin.html';
+        location.href = (window.FatiTautan || String)('admin');
       }).catch(function (err) {
         tombol.disabled = false; tombol.textContent = 'Masuk';
         pesan.innerHTML = '<span class="text-red">' + esc(err.pesan || 'Gagal masuk.') + '</span>';

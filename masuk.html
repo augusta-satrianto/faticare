@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="assets/js/tailwind-config.js"></script>
+  <script src="assets/js/tautan.js"></script>
   <script src="assets/js/config.js"></script>
   <script src="assets/js/api.js"></script>
   <link rel="stylesheet" href="assets/css/app.css" />
@@ -18,14 +19,14 @@
   <main class="hp-frame bg-teal flex flex-col lg:hidden">
     <header class="relative shrink-0 h-[300px] -mb-7 overflow-hidden bg-teal">
       <img src="assets/img/masuk-ilustrasi-header.svg" alt="" width="200" height="220" class="absolute right-[-22px] top-[74px] w-[200px] h-[220px]" />
-      <a href="index.html" aria-label="Kembali" class="absolute left-6 top-[58px] size-[26px]">
+      <a href="./" aria-label="Kembali" class="absolute left-6 top-[58px] size-[26px]">
         <img src="assets/img/masuk-icon-back.svg" alt="" width="26" height="26" class="size-full" />
       </a>
       <h1 class="absolute left-6 top-[106px] text-[38px] font-extrabold text-white">Masuk</h1>
       <p class="absolute left-6 top-[162px] w-[176px] text-[15px] font-semibold leading-[1.5] text-white">Selamat datang kembali! Yuk, lanjutkan pendampinganmu.</p>
     </header>
 
-    <form action="dashboard.html" method="get" data-api="masuk" class="relative flex-1 flex flex-col gap-4 bg-white rounded-t-[28px] px-6 pt-[30px] pb-6">
+    <form action="dashboard" method="get" data-api="masuk" class="relative flex-1 flex flex-col gap-4 bg-white rounded-t-[28px] px-6 pt-[30px] pb-6">
       <div class="flex flex-col gap-2">
         <label for="hp-nama" class="text-sm font-semibold">Nama lengkap</label>
         <div class="h-[54px] flex items-center gap-3 px-4 rounded-[14px] bg-white border-[1.5px] border-line focus-within:border-teal transition">
@@ -54,7 +55,7 @@
       <div class="flex-1"></div>
       <p class="flex justify-center gap-1.5 text-[15px] whitespace-nowrap">
         <span class="text-ink-2">Belum punya akun?</span>
-        <a href="daftar.html" class="font-bold text-teal-dark">Daftar sekarang</a>
+        <a href="daftar" class="font-bold text-teal-dark">Daftar sekarang</a>
       </p>
     </form>
   </main>
@@ -67,7 +68,7 @@
       <div aria-hidden="true" class="absolute right-20 top-[clamp(110px,19.8vh,190px)] size-[30px] rounded-full bg-white"></div>
       <div aria-hidden="true" class="absolute left-[-70px] bottom-[-40px] size-[clamp(100px,16.7vh,160px)] rounded-full bg-orange"></div>
 
-      <a href="index.html" class="relative shrink-0 self-start flex flex-col gap-1.5 text-white">
+      <a href="./" class="relative shrink-0 self-start flex flex-col gap-1.5 text-white">
         <span class="flex items-center gap-2.5">
           <img src="assets/img/web/masuk-pita-kanker.svg" alt="" width="34" height="48" class="h-[clamp(34px,5vh,47.6px)] w-auto" />
           <span class="text-[clamp(22px,2.9vh,28px)] font-extrabold tracking-[-0.56px]">FatiCare</span>
@@ -87,7 +88,7 @@
 
     <!-- Area form -->
     <section class="flex-1 min-w-0 min-h-0 overflow-y-auto flex flex-col items-center px-8 py-[clamp(16px,5vh,48px)]">
-      <form action="dashboard.html" method="get" data-api="masuk" class="my-auto w-full max-w-[480px] flex flex-col gap-[clamp(10px,2.3vh,22px)]">
+      <form action="dashboard" method="get" data-api="masuk" class="my-auto w-full max-w-[480px] flex flex-col gap-[clamp(10px,2.3vh,22px)]">
         <h1 class="text-[clamp(26px,4.2vh,40px)] font-extrabold tracking-[-0.4px] leading-tight">Masuk</h1>
         <p class="text-[clamp(14px,1.8vh,17px)] leading-[1.5] text-ink-2">Selamat datang kembali. Isi nama lengkap dan kata sandi Anda.</p>
         <div class="flex flex-col gap-[clamp(4px,0.8vh,8px)]">
@@ -110,7 +111,7 @@
         </div>
         <p class="flex justify-center gap-1.5 text-[clamp(14px,1.7vh,16px)] whitespace-nowrap">
           <span class="text-ink-2">Belum punya akun?</span>
-          <a href="daftar.html" class="font-bold text-teal-dark hover:underline">Daftar di sini</a>
+          <a href="daftar" class="font-bold text-teal-dark hover:underline">Daftar di sini</a>
         </p>
       </form>
     </section>

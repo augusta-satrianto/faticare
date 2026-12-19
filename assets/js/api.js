@@ -152,14 +152,14 @@
         e.preventDefault();
         // Prototipe (database belum dihubungkan): langsung pindah halaman,
         // tanpa membawa isi form (termasuk kata sandi) ke alamat URL.
-        if (!URL) { location.href = form.getAttribute('action') || 'dashboard.html'; return; }
+        if (!URL) { location.href = (window.FatiTautan || String)(form.getAttribute('action') || 'dashboard'); return; }
         var aksi = form.dataset.api, fd = new FormData(form);
         var data = { nama: fd.get('nama'), sandi: fd.get('sandi'), telepon: fd.get('telepon') };
         pesanForm(form, '');
         sibuk(form, true, aksi === 'daftar' ? 'Membuat akun…' : 'Memeriksa…');
         kirim(aksi, data).then(function (res) {
           simpanSesi({ token: res.token, pasien: res.pasien });
-          location.href = form.getAttribute('action') || 'dashboard.html';
+          location.href = (window.FatiTautan || String)(form.getAttribute('action') || 'dashboard');
         }).catch(function (err) {
           sibuk(form, false);
           pesanForm(form, err.pesan || 'Terjadi kesalahan.');
@@ -201,7 +201,7 @@
     form.addEventListener('submit', function (e) {
       if (!URL) {
         // Prototipe: jangan kirim data pribadi lewat URL; dialog desktop menutup sendiri.
-        if (!form.hasAttribute('data-biodata-form')) { e.preventDefault(); location.href = form.getAttribute('action') || 'dashboard.html'; }
+        if (!form.hasAttribute('data-biodata-form')) { e.preventDefault(); location.href = (window.FatiTautan || String)(form.getAttribute('action') || 'dashboard'); }
         return;
       }
       e.preventDefault();

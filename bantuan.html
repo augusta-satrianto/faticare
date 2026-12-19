@@ -9,6 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="assets/js/tailwind-config.js"></script>
+  <script src="assets/js/tautan.js"></script>
   <script src="assets/js/config.js"></script>
   <script src="assets/js/api.js"></script>
   <link rel="stylesheet" href="assets/css/app.css" />
@@ -21,17 +22,17 @@
 
     <!-- Topbar HP · Berwarna -->
     <header class="relative flex items-center justify-between pt-[14px] pb-3 px-5 border-b border-line">
-      <a href="dashboard.html" class="flex items-center gap-2">
+      <a href="dashboard" class="flex items-center gap-2">
         <img src="assets/img/pita-kanker-topbar.svg" alt="" width="22" height="31" />
         <span class="text-2xl font-extrabold tracking-[-0.48px] text-white">Fati<span class="text-lavender">Care</span></span>
       </a>
       <div class="flex items-center gap-2.5">
         <p class="text-base font-extrabold text-white" data-jam>09:41</p>
-        <a href="kuis.html" aria-label="Notifikasi" class="relative size-10 rounded-xl border-[1.5px] border-white flex items-center justify-center">
+        <a href="kuis" aria-label="Notifikasi" class="relative size-10 rounded-xl border-[1.5px] border-white flex items-center justify-center">
           <img src="assets/img/icon-bell-putih.svg" alt="" width="20" height="20" />
           <span class="absolute left-[24.5px] -top-[7.5px] size-5 rounded-[10px] bg-red border-2 border-white flex items-center justify-center text-[11px] font-extrabold text-white">1</span>
         </a>
-        <a href="akun.html" aria-label="Akun" class="relative size-10 rounded-full bg-abu overflow-hidden">
+        <a href="akun" aria-label="Akun" class="relative size-10 rounded-full bg-abu overflow-hidden">
           <img src="assets/img/avatar-akun.svg" alt="" width="32" height="32" class="absolute left-1 top-2" />
         </a>
       </div>
@@ -98,26 +99,26 @@
             <span class="flex-1 text-[15px] font-bold leading-[1.4]">Bagaimana cara mengubah biodata atau kata sandi?</span>
             <img src="assets/img/icon-plus.svg" alt="" width="20" height="20" />
           </button>
-          <p class="hidden text-sm leading-normal text-ink-2">Ketuk foto profil di kanan atas untuk membuka halaman <a href="akun.html" class="font-bold text-teal-dark">Akun</a>, lalu pilih <strong>Ubah biodata</strong> untuk memperbarui data Anda.</p>
+          <p class="hidden text-sm leading-normal text-ink-2">Ketuk foto profil di kanan atas untuk membuka halaman <a href="akun" class="font-bold text-teal-dark">Akun</a>, lalu pilih <strong>Ubah biodata</strong> untuk memperbarui data Anda.</p>
         </div>
       </div>
     </div>
 
     <!-- Navigasi Bawah HP · Bantuan -->
     <nav class="sticky bottom-0 z-20 bg-white border-t border-line h-[84px] flex items-center justify-between pt-2 pb-[18px] px-2.5">
-      <a href="dashboard.html" class="flex-1 flex flex-col items-center gap-1 py-2 rounded-2xl">
+      <a href="dashboard" class="flex-1 flex flex-col items-center gap-1 py-2 rounded-2xl">
         <img src="assets/img/icon-home.svg" alt="" width="24" height="24" />
         <span class="text-[11px] font-semibold text-ink-2">Beranda</span>
       </a>
-      <a href="belajar.html" class="flex-1 flex flex-col items-center gap-1 py-2 rounded-2xl">
+      <a href="belajar" class="flex-1 flex flex-col items-center gap-1 py-2 rounded-2xl">
         <img src="assets/img/icon-book.svg" alt="" width="24" height="24" />
         <span class="text-[11px] font-semibold text-ink-2">Belajar</span>
       </a>
-      <a href="kuis.html" class="flex-1 flex flex-col items-center gap-1 py-2 rounded-2xl">
+      <a href="kuis" class="flex-1 flex flex-col items-center gap-1 py-2 rounded-2xl">
         <img src="assets/img/icon-trophy.svg" alt="" width="24" height="24" />
         <span class="text-[11px] font-semibold text-ink-2">Kuis</span>
       </a>
-      <a href="bantuan.html" aria-current="page" class="flex-1 flex flex-col items-center gap-1 py-2 rounded-2xl bg-teal-soft">
+      <a href="bantuan" aria-current="page" class="flex-1 flex flex-col items-center gap-1 py-2 rounded-2xl bg-teal-soft">
         <img src="assets/img/icon-help-aktif.svg" alt="" width="24" height="24" />
         <span class="text-[11px] font-bold text-teal-dark">Bantuan</span>
       </a>
@@ -129,24 +130,24 @@
     <!-- Sidebar · aktif: Bantuan -->
     <nav class="web-sidebar shrink-0 w-[104px] bg-white border-r border-line flex flex-col items-center px-2.5 py-6" aria-label="Navigasi utama">
       <div class="flex flex-col gap-2 items-center w-full">
-        <a href="dashboard.html" class="pb-5" aria-label="FatiCare"><img src="assets/img/web/pita-kanker-sidebar.svg" alt="" width="30" height="42" /></a>
-        <a href="dashboard.html" class="w-full flex flex-col items-center gap-1.5 px-0.5 py-3 rounded-2xl hover:bg-cream transition">
+        <a href="dashboard" class="pb-5" aria-label="FatiCare"><img src="assets/img/web/pita-kanker-sidebar.svg" alt="" width="30" height="42" /></a>
+        <a href="dashboard" class="w-full flex flex-col items-center gap-1.5 px-0.5 py-3 rounded-2xl hover:bg-cream transition">
           <img src="assets/img/web/icon-home.svg" alt="" width="26" height="26" />
           <span class="text-xs font-semibold text-ink-2">Dashboard</span>
         </a>
-        <a href="belajar.html" class="w-full flex flex-col items-center gap-1.5 px-0.5 py-3 rounded-2xl hover:bg-cream transition">
+        <a href="belajar" class="w-full flex flex-col items-center gap-1.5 px-0.5 py-3 rounded-2xl hover:bg-cream transition">
           <img src="assets/img/web/icon-book.svg" alt="" width="26" height="26" />
           <span class="text-xs font-semibold text-ink-2">Belajar</span>
         </a>
-        <a href="kuis.html" class="w-full flex flex-col items-center gap-1.5 px-0.5 py-3 rounded-2xl hover:bg-cream transition">
+        <a href="kuis" class="w-full flex flex-col items-center gap-1.5 px-0.5 py-3 rounded-2xl hover:bg-cream transition">
           <img src="assets/img/web/icon-trophy.svg" alt="" width="26" height="26" />
           <span class="text-xs font-semibold text-ink-2">Kuis</span>
         </a>
-        <a href="bantuan.html" aria-current="page" class="w-full flex flex-col items-center gap-1.5 px-0.5 py-3 rounded-2xl bg-teal-soft">
+        <a href="bantuan" aria-current="page" class="w-full flex flex-col items-center gap-1.5 px-0.5 py-3 rounded-2xl bg-teal-soft">
           <img src="assets/img/web/icon-help-aktif.svg" alt="" width="26" height="26" />
           <span class="text-xs font-semibold text-teal-dark">Bantuan</span>
         </a>
-        <a href="akun.html" class="w-full flex flex-col items-center gap-1.5 px-0.5 py-3 rounded-2xl hover:bg-cream transition">
+        <a href="akun" class="w-full flex flex-col items-center gap-1.5 px-0.5 py-3 rounded-2xl hover:bg-cream transition">
           <img src="assets/img/web/icon-user.svg" alt="" width="26" height="26" />
           <span class="text-xs font-semibold text-ink-2">Akun</span>
         </a>
@@ -214,7 +215,7 @@
             <span class="flex-1 min-w-0 text-base font-bold">Bagaimana cara mengubah biodata atau kata sandi?</span>
             <img src="assets/img/web/bantuan-icon-plus.svg" alt="" width="22" height="22" class="shrink-0" />
           </button>
-          <p class="hidden text-[15px] leading-[1.5] text-ink-2">Klik menu <a href="akun.html" class="font-bold text-teal-dark hover:underline">Akun</a> di sidebar kiri, lalu pilih <strong>Ubah biodata</strong> untuk memperbarui data Anda.</p>
+          <p class="hidden text-[15px] leading-[1.5] text-ink-2">Klik menu <a href="akun" class="font-bold text-teal-dark hover:underline">Akun</a> di sidebar kiri, lalu pilih <strong>Ubah biodata</strong> untuk memperbarui data Anda.</p>
         </div>
       </div>
     </div>
